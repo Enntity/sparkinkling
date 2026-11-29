@@ -8,6 +8,7 @@
   "LD_LIBRARY_PATH": "/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64",
   "PATH": "/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
   "ATLAS_QWEN4EXP_AUX_PINNED": "1",
+  "ATLAS_GLM_PC_EVICT": "1",
   "ATLAS_GLM_PC_BRANCH": "1",
   "ATLAS_GLM_PC_BRANCH_MIN": "512",
   "ATLAS_BF16_GEMM_CUTLASS": "1",

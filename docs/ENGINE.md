@@ -3,11 +3,15 @@
 
 SparkInkling runs [Atlas](https://github.com/Atlas-Inf/atlas), built from
 [Enntity/atlas](https://github.com/Enntity/atlas)
-`inkling2/rc-0.5.1-20261126` at
+`inkling2/rc-0.5.2-20261128` at
 the commit pinned in [`install/atlas-source.json`](../install/atlas-source.json):
-`a4dbba378` (tree `1db6e155`), which is `inkling2/rc-0.5.0-20261124`
-(`1559aa4bc`) plus one opt-in commit, LoopCD (below), and nine speed commits
-(prefill kernels, Spark decode projections, the prefill scheduler; below), for the kernel target `inkling-2-mini`
+`85be50cd4` (tree `c6199ce5`), which builds on `inkling2/rc-0.5.1-20261126`
+(`a4dbba378`) with five concurrent SWA-KV snapshot-pin fixes and the 0.5.2
+high-concurrency batched DFlash2 speculative decoding engine (up to 128
+simultaneous sequences / 1,024 verify rows, Cascade shared-prefix attention,
+Spark NVFP4 experts on layers 20-23 in decode/verify, grouped W4A4 MoE above
+four sequences, vectorized ops, and contiguous uniform-k sub-batching for ragged
+verify batches; below), for the kernel target `inkling-2-mini`
 (`ATLAS_TARGET_HW=gb10`, `ATLAS_TARGET_QUANT=nvfp4`, model type
 `inkling2_loop`). [`install/build.sh`](../install/build.sh) fetches exactly that
 commit, refuses any other tree, and takes the kernel target from the same

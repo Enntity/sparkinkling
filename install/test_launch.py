@@ -54,7 +54,7 @@ class Launch(unittest.TestCase):
 
     def test_every_shipped_profile_has_the_standard_flags(self):
         names = sorted(p.stem for p in (HERE/'profiles').glob('*.json'))
-        self.assertEqual(names, ['default', 'max', 'saver', 'swarm'])
+        self.assertEqual(names, ['default', 'max', 'saver', 'swarm', 'swarm128'])
         for name in names:
             p = json.loads((HERE/'profiles'/f'{name}.json').read_text())
             argv, env = serve.launch({'MODEL_PATH': CHECKPOINT, 'DRAFTER_PATH': DRAFTER}, p)
@@ -64,6 +64,7 @@ class Launch(unittest.TestCase):
             self.assertEqual(flag(argv, '--max-num-seqs'), flag(argv, '--max-batch-size'), name)
             self.assertGreater(int(flag(argv, '--ssm-cache-slots')), 16, name)
             self.assertEqual(env['ATLAS_QWEN4EXP_AUX_PINNED'], '1', name)
+            self.assertEqual(env['ATLAS_GLM_PC_EVICT'], '1', name)
             # prefill's large BF16 projections on Atlas's CUTLASS tiles, in both modes
             self.assertEqual(env['ATLAS_BF16_GEMM_CUTLASS'], '1', name)
             # one chunk size: the engine runs a busy prompt one chunk a tick, no separate cap
@@ -125,24 +126,35 @@ class Launch(unittest.TestCase):
         self.assertEqual(flag(argv, '--draft-model'), DRAFTER)
         self.assertEqual(flag(argv, '--dflash-gamma'), '8')
         self.assertEqual(flag(argv, '--num-drafts'), '7')
-        # Strict: seven drafts alone, three each for two requests; verifies sized by the drafter's
-        # confidence; drafts off per sequence below one accepted a block, not by the gate
-        self.assertEqual(env['ATLAS_DFLASH_BATCH_DEPTH'], '1:7,2:3,1000000:0')
+        # Strict: seven drafts alone, three each up to 128 requests; verifies sized by the drafter's
+        # confidence; drafts off per sequence below one accepted a block, not by the gate; D-Cut off
+        self.assertEqual(env['ATLAS_DFLASH_BATCH_DEPTH'], '1:7,128:3,1000000:0')
+        self.assertEqual(env['ATLAS_MTP_MAX_SEQS'], '8')
         self.assertEqual(env['ATLAS_DFLASH_ADAPTIVE'], '1')
         self.assertEqual(env['ATLAS_DFLASH_ADAPTIVE_MIN'], '1.0')
         self.assertEqual(env['ATLAS_DFLASH_CONF_WIDTH'], '1')
         self.assertEqual(env['ATLAS_MTP_GATE_FORCE'], '1')
+        self.assertEqual(env['ATLAS_NO_MTP_DCUT'], '1')
         with self.assertRaises(ValueError):
             launch(DRAFTER_PATH='relative/dir')
 
     def test_spark_drafts_for_up_to_two_requests(self):
         _, env = launch()  # Spark is the default
-        # Spark: seven drafts alone, three each for two requests, plain from three
-        self.assertEqual(env['ATLAS_DFLASH_BATCH_DEPTH'], '1:7,2:3,1000000:0')
+        # Spark: seven drafts alone, three up to 4 (C1..C4 bit-exact), four up to 128
+        self.assertEqual(env['ATLAS_DFLASH_BATCH_DEPTH'], '1:7,4:3,128:4,1000000:0')
+        self.assertEqual(env['ATLAS_MTP_MAX_SEQS'], '8')
         self.assertEqual(env['ATLAS_DFLASH_ADAPTIVE'], '1')
         self.assertNotIn('ATLAS_DFLASH_ADAPTIVE_MIN', env)  # the engine's 2.0
         self.assertEqual(env['ATLAS_DFLASH_CONF_WIDTH'], '1')
         self.assertEqual(env['ATLAS_MTP_GATE_FORCE'], '1')
+        self.assertEqual(env['ATLAS_NO_MTP_DCUT'], '1')
+        swarm = json.loads((HERE/'profiles'/'swarm.json').read_text())
+        _, swarm_env = serve.launch({'MODEL_PATH': CHECKPOINT, 'DRAFTER_PATH': DRAFTER}, swarm)
+        self.assertEqual(swarm_env['ATLAS_MTP_MAX_SEQS'], '64')
+        swarm128 = json.loads((HERE/'profiles'/'swarm128.json').read_text())
+        _, swarm128_env = serve.launch({'MODEL_PATH': CHECKPOINT, 'DRAFTER_PATH': DRAFTER}, swarm128)
+        self.assertEqual(swarm128_env['ATLAS_MTP_MAX_SEQS'], '128')
+        self.assertEqual(swarm128_env['ATLAS_DFLASH_CTX_WINDOW'], '2048')
 
     def test_prefix_caching_with_pinned_snapshots(self):
         for mode in ('strict', 'spark'):
@@ -173,10 +185,11 @@ class Launch(unittest.TestCase):
             launch(SPARKINKLING_DRAFTER='eagle')
 
     def test_profiles_serve_the_window_bounded_limits(self):
-        # (requests, request limit, GPU memory share): every profile but swarm serves the
-        # model's whole 1,048,576-token window; swarm trades length for requests.
+        # (requests, request limit, GPU memory share): every profile but swarm/swarm128 serves the
+        # model's whole 1,048,576-token window; swarm profiles trade length for requests.
         shapes = {'default': ('8', '1048576', '0.80'), 'max': ('32', '1048576', '0.90'),
-                  'saver': ('8', '1048576', '0.60'), 'swarm': ('64', '131072', '0.88')}
+                  'saver': ('8', '1048576', '0.60'), 'swarm': ('64', '131072', '0.88'),
+                  'swarm128': ('128', '131072', '0.88')}
         for name, (seqs, window, util) in shapes.items():
             p = json.loads((HERE/'profiles'/f'{name}.json').read_text())
             argv = serve.launch({'MODEL_PATH': CHECKPOINT, 'DRAFTER_PATH': DRAFTER}, p)[0]
