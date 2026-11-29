@@ -6,7 +6,7 @@ on the one Spark that serves.
 
 | Component | Pin |
 |---|---|
-| Engine | [`Enntity/atlas`](https://github.com/Enntity/atlas) `inkling2/rc-0.5.1-20261126` at `a4dbba378` ([`install/atlas-source.json`](../install/atlas-source.json), [ENGINE](ENGINE.md)) |
+| Engine | [`Enntity/atlas`](https://github.com/Enntity/atlas) `inkling2/rc-0.5.2-20261128` at `2cf600544` ([`install/atlas-source.json`](../install/atlas-source.json), [ENGINE](ENGINE.md)) |
 | Model | [`thinkingmachines/Inkling-2-Mini`](https://huggingface.co/thinkingmachines/Inkling-2-Mini) @ `ed40e7da625f594fc9c4990f5f66be24873c22d7` ([`install/checkpoint.json`](../install/checkpoint.json)) |
 | Spark overlay | [`Enntity/Inkling-2-Mini-Spark-NVFP4`](https://huggingface.co/Enntity/Inkling-2-Mini-Spark-NVFP4) @ `e9df93dceea2fbf0927caf178104e868452a6292` |
 | Build dependencies | CUTLASS `cf064d2e`, NCCL 2.31.2, Rust 1.93.1, CUDA 13.0 |
@@ -112,11 +112,12 @@ spark serve --model-from-path=<model dir> --gpu-memory-utilization=0.80 \
 ```
 
 with the drafter's settings in its environment: in both modes
-`ATLAS_DFLASH_CONF_WIDTH=1`, `ATLAS_DFLASH_ADAPTIVE=1` and
-`ATLAS_MTP_GATE_FORCE=1`; Spark adds `ATLAS_DFLASH_BATCH_DEPTH=1:7,1000000:0`
-(seven drafts alone, plain decode from two requests), Strict
-`ATLAS_DFLASH_BATCH_DEPTH=1:7,2:3,1000000:0` (three each for two requests) and
-`ATLAS_DFLASH_ADAPTIVE_MIN=1.0` ([ENGINE](ENGINE.md) says what each does).
+`ATLAS_DFLASH_CONF_WIDTH=1`, `ATLAS_DFLASH_ADAPTIVE=1`, `ATLAS_MTP_GATE_FORCE=1`
+and `ATLAS_NO_MTP_DCUT=1`; Spark adds
+`ATLAS_DFLASH_BATCH_DEPTH=1:7,4:3,128:4,1000000:0`, Strict
+`ATLAS_DFLASH_BATCH_DEPTH=1:7,128:3,1000000:0` and
+`ATLAS_DFLASH_ADAPTIVE_MIN=1.0`, and `ATLAS_MTP_MAX_SEQS` matches the profile's
+`--max-num-seqs` ([ENGINE](ENGINE.md) says what each does).
 `-e SPARKINKLING_DRAFTER=none` drops the four drafter flags.
 `-e SPARKINKLING_LOOPCD=on` (or `skip-thinking`) adds `--loopcd`
 ([LOOPCD](LOOPCD.md)); unset or `off` leaves it out.
@@ -127,7 +128,7 @@ the container is capped at 114 GiB because a host that runs out of memory
 hangs instead of killing a process.
 
 **Profile.** `-e SPARKINKLING_PROFILE=<name>` picks a file in the image's
-`/opt/atlas/profiles/` (`default`, `max`, `saver`); to run your own, mount a JSON file at
+`/opt/atlas/profiles/` (`default`, `max`, `saver`, `swarm`, `swarm128`); to run your own, mount a JSON file at
 `/opt/atlas/profiles/custom.json` and name `custom`. A profile must keep one
 `--kernel-target=inkling-2-mini`, BF16 KV and one rank, and may not configure
 speculation (that is `SPARKINKLING_DRAFTER`).

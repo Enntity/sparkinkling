@@ -1,0 +1,114 @@
+{
+  "suite": "2b9ce8ce5ec1ddb495dc94b8b31ec610ef044d80",
+  "protocol": {
+    "version": 1,
+    "decode_runs": 5,
+    "decode_cap": 8192,
+    "prefill_depths": [
+      8192,
+      32768,
+      65536,
+      131072,
+      262144
+    ],
+    "prefill_pairs": 3,
+    "c4": {
+      "depth": 16384,
+      "output": 400,
+      "interval_s": 1,
+      "repetitions": 3
+    },
+    "quality_tasks": [
+      "python-expiry",
+      "go-transfer-ledger",
+      "payment-recovery",
+      "evidence-revisions"
+    ],
+    "task_seconds": 300,
+    "task_output_cap": 8192,
+    "concurrency": {
+      "levels": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "rounds": 3,
+      "output": 256,
+      "workload": "code",
+      "seed": 20260905
+    }
+  },
+  "upstreams": {
+    "rigmark": "946394fa53db83a6865f6e3ae56594e1c299fb2a",
+    "rigmark-quality": "ea6788ff15ee39550577c829a46ee7ed3a79a976"
+  },
+  "model": "inkling-2-mini-atlas",
+  "appliance": {
+    "hardware": "1x NVIDIA DGX Spark (GB10, 128 GB)",
+    "topology": "TP1, single Spark",
+    "negotiated_link_speed": "not applicable",
+    "kv_cache_dtype": "auto (bf16), window-bounded: the 40 sliding-window visits keep their last 1,024 tokens",
+    "serving_engine": "SparkInkling 0.5.2 (Atlas, Enntity/atlas inkling2/rc-0.5.2-20261128 @ 2cf600544)",
+    "serving_image": "ghcr.io/enntity/atlas-sparkinkling:2f45498d2661 (built on this Spark via install/build.sh)",
+    "context_limit": 1048576,
+    "scheduler": "SparkInkling default profile: max-num-seqs 8, gpu-memory-utilization 0.80, prefill chunks 8192, CUDA graphs, programmatic dependent launch, CUTLASS BF16 prefill projections (ATLAS_BF16_GEMM_CUTLASS=1), prefix caching with conv-state snapshots (--enable-prefix-caching, --ssm-cache-slots=264), chain eviction (ATLAS_GLM_PC_EVICT=1) and branch checkpoints (ATLAS_GLM_PC_BRANCH=1, ATLAS_GLM_PC_BRANCH_MIN=512), --request-timeout=3600, --tool-max-tokens=32768, LoopCD off",
+    "competing_traffic": "none (other services suspended through LLooM for the window)",
+    "model": "thinkingmachines/Inkling-2-Mini",
+    "model_revision": "ed40e7da625f594fc9c4990f5f66be24873c22d7 + Enntity/Inkling-2-Mini-Spark-NVFP4 @ e9df93dc",
+    "quantisation": "Spark: calibrated GPTQ NVFP4 attention, lm_head and L20-23 experts over the shipped checkpoint, for decode and verify rows (ATLAS_SKINNY_MMA=1); grouped W4A4 MoE and flash_decode above 4 sequences; prefill reads the checkpoint's own tensors (W4A4 / W8A8)",
+    "drafter": "DFlash2 (incoai/Inkling-2-Mini-DFlash2 @ 4f9088ea66c2), greedy drafts: 7 alone, 3 each for 2-4 requests, 4 each for 5-128 requests (ATLAS_DFLASH_BATCH_DEPTH=1:7,4:3,128:4,1000000:0), ATLAS_DFLASH_CONF_WIDTH=1, ATLAS_DFLASH_ADAPTIVE=1, ATLAS_MTP_GATE_FORCE=1, ATLAS_NO_MTP_DCUT=1"
+  },
+  "trial": "3d04a5383eb360c175a23cbe",
+  "comparison_id": "sparkinkling-0.5.2",
+  "effort": "low",
+  "portable": false,
+  "requested": [
+    "concurrency"
+  ],
+  "lanes": {
+    "concurrency": {
+      "1": {
+        "aggregate_tokens_s": 64.201,
+        "stream_tokens_s": 67.925,
+        "stream_ttft_s": 0.227,
+        "output_tokens": [
+          256,
+          256,
+          256
+        ]
+      },
+      "2": {
+        "aggregate_tokens_s": 85.069,
+        "stream_tokens_s": 45.734,
+        "stream_ttft_s": 0.382,
+        "output_tokens": [
+          512,
+          512,
+          512
+        ]
+      },
+      "4": {
+        "aggregate_tokens_s": 113.224,
+        "stream_tokens_s": 31.591,
+        "stream_ttft_s": 0.789,
+        "output_tokens": [
+          1024,
+          1024,
+          1024
+        ]
+      },
+      "8": {
+        "aggregate_tokens_s": 176.002,
+        "stream_tokens_s": 25.657,
+        "stream_ttft_s": 1.444,
+        "output_tokens": [
+          2048,
+          2048,
+          2048
+        ]
+      }
+    }
+  },
+  "errors": {}
+}

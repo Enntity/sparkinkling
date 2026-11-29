@@ -128,10 +128,10 @@ class Card:
 
 
 PINK = (255, 70, 120)
-# SparkInkling 0.5.1, SparkModelBench (RigMark protocol 1.3.0), low effort,
-# medians, tok/s (results/2026-11-27-rc-0.5.1): label, Spark (the default),
+# SparkInkling 0.5.2, SparkModelBench (RigMark protocol 1.3.0), low effort,
+# medians, tok/s (results/2026-11-29-release-0.5.2): label, Spark (the default),
 # Strict. 8 REQUESTS is the concurrency lane's aggregate code rate.
-SCORES = [("CODE", "88.2", "68.7"), ("STRUCTURED", "129.9", "102.3"), ("8 REQUESTS", "144.1", "126.4")]
+SCORES = [("CODE", "89.8", "66.5"), ("STRUCTURED", "135.1", "103.3"), ("8 REQUESTS", "176.0", "143.6")]
 
 
 def scores(card, x0, y, k, ky):
@@ -159,9 +159,9 @@ def scores(card, x0, y, k, ky):
 
 
 LINES = (["Atlas engine", "DFlash2 drafter", "1M context"],
-         ["Reasoning, tools, images", "tool-call guard on"],
-         ["32K prefill 5,024 tok/s", "15/15 output gates"])
-SOURCE = ["0.5.1 benchmarks", "SparkModelBench", "low effort"]
+         ["128 agents 1,130 tok/s", "pure BF16 KV"],
+         ["32K prefill 4,882 tok/s", "15/15 output gates"])
+SOURCE = ["0.5.2 benchmarks", "SparkModelBench", "low effort"]
 URL = "github.com/Enntity/sparkinkling"
 
 
@@ -169,7 +169,7 @@ def banner(base, font, out):
     c = Card(base, font)
     c.clear_warm((1062, 60, 1540, 244), (1075, 70, 1480, 240))  # the old version
     c.clear((75, 92, 1062, 244), stars=False)  # the old title
-    c.clear((75, 244, 1430, 520))         # subtitle and lanes
+    c.clear((75, 244, 1520, 520))         # subtitle and lanes
     c.clear((150, 521, 1200, 700))        # supporting lines (icons stay)
     c.clear((1550, 636, 2110, 688), stars=False)  # the URL (the GitHub mark stays)
     c.title((88, 112), [("Spark", SPARK), ("Inkling", INKLING)], 112)
@@ -191,7 +191,7 @@ def social(base, font, out):
     c.clear_warm((1185, 250, 1202, 260))
     c.clear_warm((1160, 268, 1174, 280))
     c.clear((70, 150, 880, 292), stars=False)  # the old title
-    c.clear((70, 292, 1136, 585))         # subtitle and lanes
+    c.clear((70, 292, 1175, 585))         # subtitle and lanes
     c.clear((150, 596, 1050, 815))        # supporting lines (icons stay)
     c.clear((1140, 784, 1690, 830), stars=False)  # the URL (the GitHub mark stays)
     c.title((80, 178), [("Spark", SPARK), ("Inkling", INKLING)], 86)

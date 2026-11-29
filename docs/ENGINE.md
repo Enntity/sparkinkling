@@ -3,11 +3,15 @@
 
 SparkInkling runs [Atlas](https://github.com/Atlas-Inf/atlas), built from
 [Enntity/atlas](https://github.com/Enntity/atlas)
-`inkling2/rc-0.5.1-20261126` at
+`inkling2/rc-0.5.2-20261128` at
 the commit pinned in [`install/atlas-source.json`](../install/atlas-source.json):
-`a4dbba378` (tree `1db6e155`), which is `inkling2/rc-0.5.0-20261124`
-(`1559aa4bc`) plus one opt-in commit, LoopCD (below), and nine speed commits
-(prefill kernels, Spark decode projections, the prefill scheduler; below), for the kernel target `inkling-2-mini`
+`2cf600544` (tree `a665be9d`), which builds on `inkling2/rc-0.5.1-20261126`
+(`a4dbba378`) with five concurrent SWA-KV snapshot-pin fixes and the 0.5.2
+high-concurrency batched DFlash2 speculative decoding engine (up to 128
+simultaneous sequences / 1,024 verify rows, Cascade shared-prefix attention,
+Spark NVFP4 experts on layers 20-23 in decode/verify, grouped W4A4 MoE above
+four sequences, vectorized ops, and contiguous uniform-k sub-batching for ragged
+verify batches; below), for the kernel target `inkling-2-mini`
 (`ATLAS_TARGET_HW=gb10`, `ATLAS_TARGET_QUANT=nvfp4`, model type
 `inkling2_loop`). [`install/build.sh`](../install/build.sh) fetches exactly that
 commit, refuses any other tree, and takes the kernel target from the same
@@ -31,6 +35,22 @@ that let the image's test suite run `the_baked_attestation_reproduces_from_the_t
 for this one-model build instead of skipping it. The build fetches by commit.
 
 ## What the branch adds
+
+**High-concurrency speculation and SWA-KV pins (0.5.2).** Lifts Inkling 2's
+model-scoped verify row cap to 1,024 (`VERIFY_ROW_BUDGET` 1,024, leaving all
+other models byte-identical) and scales batched DFlash2 propose and verify up to
+128 simultaneous sequences: batched conv journaling and rollback, batched DFlash
+tap capture scatter, a 512-thread 2-pass batched candidate selector, bit-exact
+multi-row decode attention (`mr2`/`mr3`/`mr4`), double-buffered parallel-warp
+`inkling2_flash_decode` with Cascade shared-prefix FlashAttention
+(`inkling2_flash_prefix`), Spark NVFP4 experts on layers 20-23 during batched
+decode/verify (prefill chunks keep checkpoint MXFP8), grouped W4A4 MoE +
+`flash_decode` above four sequences (keeping C1-C4 greedy parity bit-exact),
+vectorized `uint4`/`float4` RMSNorm/softcap/journal ops, 1-gate-per-CTA fused
+message gates, `w4a16_gemm_t_m128_ldb` for wide target LM heads, and contiguous
+uniform-`k` sub-batching for ragged verify batches so shared cross-visit
+block-residual buffers are never clobbered across sequences. Also merges five
+concurrent SWA-KV snapshot-pin eviction and merge fixes (`ATLAS_GLM_PC_EVICT=1`).
 
 **Speed (nine commits, 0.5.1).** Spark decode's projections run on Atlas's
 row-invariant tensor-core kernels, each row computed as the one-row kernel

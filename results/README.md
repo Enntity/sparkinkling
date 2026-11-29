@@ -37,3 +37,8 @@ Measure the baseline on the same Spark, and put its receipts in `raw/` too.
 - [`2026-11-27-smb-competitors`](2026-11-27-smb-competitors/RESULT.md): vLLM
   with its DSpark drafter and knapcio's SGLang recipe v2.9.7 on
   SparkModelBench, on the same Spark, beside 0.5.1.
+- [`2026-11-29-release-0.5.2`](2026-11-29-release-0.5.2/RESULT.md): the 0.5.2
+  image (high-concurrency batched DFlash2 up to 128 sequences, Cascade
+  shared-prefix attention, Spark NVFP4 L20-23 MoE, ragged-verify fix, SWA-KV
+  snapshot-pin fixes, `swarm128` profile), both modes on SparkModelBench, all
+  five measured profile KV pools, functional smoke, and 128-agent swarm results.
