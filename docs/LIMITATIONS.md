@@ -2,36 +2,32 @@
 # Limitations
 
 What to know before relying on SparkInkling, on one DGX Spark. This page
-describes 0.5.1. Figures are from SparkModelBench on one Spark: the 0.5.1 run
-([`results/2026-11-27-rc-0.5.1`](../results/2026-11-27-rc-0.5.1/RESULT.md))
+describes 0.5.2. Figures are from SparkModelBench on one Spark: the 0.5.2 run
+([`results/2026-11-29-release-0.5.2`](../results/2026-11-29-release-0.5.2/RESULT.md))
 and vLLM and knapcio's recipe beside it
 ([`results/2026-11-27-smb-competitors`](../results/2026-11-27-smb-competitors/RESULT.md)),
-unless they name 0.5.0 (RigMark 1.1.0,
-[`results/2026-11-25-release-0.5.0`](../results/2026-11-25-release-0.5.0/RESULT.md))
-or a development build.
+unless they name an earlier release or development build.
 
 ## Speed
 
-- **knapcio's SGLang recipe is faster.** On the same Spark,
+- **knapcio's SGLang recipe still leads single-stream and C8 RigMark.** On the
+  same Spark,
   [knapcio/Inkling-2-Mini-1x-DGX-Spark](https://github.com/knapcio/Inkling-2-Mini-1x-DGX-Spark)
   v2.9.7 decodes code at 97.8 tok/s, prose at 59.7 and structured output at
-  147.7 (Spark 88.2, 57.0, 129.9), prefills 32K at 5,399 tok/s (Spark 5,024;
-  level at 256K) and reaches 68.9 / 99.2 / 152.0 / 243.4 tok/s at one, two,
-  four and eight requests (Spark 63.2 / 81.9 / 104.7 / 144.1). The gap grows
-  with concurrency, where SparkInkling stops drafting.
-- **Drafts help one or two requests at a time.** From three live requests the
-  engine decodes plainly, in a batch (0.5.0's Spark from two).
-  On RigMark's short requests (256 tokens, reasoning low) drafting in a batch
-  lost: Strict three drafts each at four requests read 76.3 tok/s against 86.0
-  plain, Spark three each at two 70.2 against 77.4, on a development build of
-  the pinned engine. On longer answers the same settings gained (Strict up to
-  six requests, Spark two;
-  [tuning](../results/2026-11-25-dflash2-tuning/RESULT.md)); the engine's
-  per-sequence threshold does not yet weigh a draft against how cheap a plain
-  batched step is. vLLM's Inkling 2 Mini image drafts under load and is ahead
-  at four and eight requests: 106.6 and 156.4 tok/s against Spark's 104.7 and
-  144.1 and Strict's 85.6 and 126.4
-  ([issue 1](https://github.com/Enntity/sparkinkling/issues/1)).
+  147.7 (Spark 0.5.2: 89.8, 58.3, 135.1), prefills 32K at 5,399 tok/s (Spark
+  4,882) and reaches 68.9 / 99.2 / 152.0 / 243.4 tok/s at 1/2/4/8 requests
+  (Spark 0.5.2: 64.2 / 85.1 / 113.2 / 176.0). Spark 0.5.2 now leads vLLM +
+  DSpark across every decode workload, prefill depth, and concurrency level C1
+  through C8, starts cached prompts 12x sooner than knapcio, serves 1M-token
+  context, and scales batched drafting to 128 agents (`swarm128`: 1,130 tok/s
+  sustained, pure BF16 KV).
+- **Exactness boundary at high concurrency.** C1-C4 verify keeps the bit-exact
+  decode path (`8/8` exact greedy parity in Spark and Strict); above four
+  concurrent requests, batched verify takes grouped W4A4/W8A8 MoE and
+  tensor-core `flash_decode` for throughput. At 128 concurrent agents on
+  `swarm128`, Spark answered `64/64` math and `64/64` tool-calling prompts
+  accurately, though greedy text above C4 is not bit-identical to serial C1
+  decode.
 - **Drafts help prose little.** The target accepts about one draft in two on
   prose. Strict keeps drafting there (a block that accepts one token is worth
   it against Strict's slower plain step), and in 0.5.0 its prose decode rose

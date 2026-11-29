@@ -36,6 +36,22 @@ for this one-model build instead of skipping it. The build fetches by commit.
 
 ## What the branch adds
 
+**High-concurrency speculation and SWA-KV pins (0.5.2).** Lifts Inkling 2's
+model-scoped verify row cap to 1,024 (`VERIFY_ROW_BUDGET` 1,024, leaving all
+other models byte-identical) and scales batched DFlash2 propose and verify up to
+128 simultaneous sequences: batched conv journaling and rollback, batched DFlash
+tap capture scatter, a 512-thread 2-pass batched candidate selector, bit-exact
+multi-row decode attention (`mr2`/`mr3`/`mr4`), double-buffered parallel-warp
+`inkling2_flash_decode` with Cascade shared-prefix FlashAttention
+(`inkling2_flash_prefix`), Spark NVFP4 experts on layers 20-23 during batched
+decode/verify (prefill chunks keep checkpoint MXFP8), grouped W4A4 MoE +
+`flash_decode` above four sequences (keeping C1-C4 greedy parity bit-exact),
+vectorized `uint4`/`float4` RMSNorm/softcap/journal ops, 1-gate-per-CTA fused
+message gates, `w4a16_gemm_t_m128_ldb` for wide target LM heads, and contiguous
+uniform-`k` sub-batching for ragged verify batches so shared cross-visit
+block-residual buffers are never clobbered across sequences. Also merges five
+concurrent SWA-KV snapshot-pin eviction and merge fixes (`ATLAS_GLM_PC_EVICT=1`).
+
 **Speed (nine commits, 0.5.1).** Spark decode's projections run on Atlas's
 row-invariant tensor-core kernels, each row computed as the one-row kernel
 computes it, so drafted and plain greedy text still match. Prefill attention

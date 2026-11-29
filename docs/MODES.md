@@ -57,10 +57,10 @@ directory, `<model root>/incoai--Inkling-2-Mini-DFlash2`. It reads the same
 four taps of the target as the checkpoint's bundled DSpark draft model
 (`mtp.safetensors`) and accepts more of its drafts; 0.5.0 replaces DSpark
 with it. The engine verifies every draft against the mode's own weights, so
-the drafter changes speed and not the model. Both modes draft for one or two
-live requests; from there the engine decodes plainly,
-which delivers more. `DRAFTER=none` turns
-drafting off.
+the drafter changes speed and not the model. From 0.5.2, both modes run batched
+DFlash2 propose and verify across all live requests up to 128 (Spark: 7 alone,
+3 each for 2–4 requests, 4 each for 5–128 requests; Strict: 7 alone, 3 each up
+to 128 requests). `DRAFTER=none` turns drafting off.
 
 Drafting pays on predictable text (code, structured output, math) and less
 on prose, where fewer drafts are accepted; see the results for both.

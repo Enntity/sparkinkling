@@ -1,0 +1,241 @@
+{
+  "requests": [
+    {
+      "stream": 0,
+      "scheduled_s": 0,
+      "start_s": 0.0001688641496002674,
+      "events": [
+        {
+          "s": 26.741921802982688,
+          "visible": true
+        },
+        {
+          "s": 26.741947547066957,
+          "visible": true
+        },
+        {
+          "s": 26.741962955333292,
+          "visible": true
+        },
+        {
+          "s": 26.851937970146537,
+          "visible": true
+        },
+        {
+          "s": 26.851963698398322,
+          "visible": true
+        },
+        {
+          "s": 26.851978034246713,
+          "visible": true
+        },
+        {
+          "s": 26.9661129321903,
+          "visible": true
+        },
+        {
+          "s": 26.96614021109417,
+          "visible": true
+        },
+        {
+          "s": 27.078498014248908,
+          "visible": true
+        },
+        {
+          "s": 27.078523982316256,
+          "visible": true
+        },
+        {
+          "s": 27.190663371235132,
+          "visible": true
+        },
+        {
+          "s": 27.29919852130115,
+          "visible": true
+        },
+        {
+          "s": 27.40815520612523,
+          "visible": true
+        },
+        {
+          "s": 27.525396024342626,
+          "visible": true
+        },
+        {
+          "s": 27.525421512313187,
+          "visible": true
+        },
+        {
+          "s": 27.637604469433427,
+          "visible": true
+        },
+        {
+          "s": 27.63763168407604,
+          "visible": true
+        },
+        {
+          "s": 27.63764642039314,
+          "visible": true
+        },
+        {
+          "s": 27.637658772058785,
+          "visible": true
+        },
+        {
+          "s": 27.749929056037217,
+          "visible": true
+        },
+        {
+          "s": 27.862242460250854,
+          "visible": true
+        },
+        {
+          "s": 27.862258716020733,
+          "visible": true
+        },
+        {
+          "s": 27.862264988012612,
+          "visible": true
+        },
+        {
+          "s": 27.97521989233792,
+          "visible": true
+        },
+        {
+          "s": 27.975235236342996,
+          "visible": true
+        },
+        {
+          "s": 28.086262678261846,
+          "visible": true
+        },
+        {
+          "s": 28.18741909833625,
+          "visible": true
+        },
+        {
+          "s": 28.187439034227282,
+          "visible": true
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 15471,
+        "completion_tokens": 400,
+        "total_tokens": 15871,
+        "prompt_tokens_details": {
+          "cached_tokens": 16,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 368,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 258,
+          "rejected_prediction_tokens": 0
+        },
+        "time_to_first_token_ms": 3133.5616800000003,
+        "response_token/s": 15.938636319835256
+      },
+      "done": true,
+      "prompt_sha256": "0c31fc1f68f51ed853affb7bff7dad487ec16beb5459b3ee3239994a3717935a",
+      "finish_reason": "length",
+      "end_s": 28.197668582201004,
+      "ttft_s": 26.741752938833088,
+      "max_visible_gap_s": 0.11724081821739674,
+      "complete": true
+    },
+    {
+      "stream": 1,
+      "scheduled_s": 1,
+      "start_s": 1.0001756739802659,
+      "events": [],
+      "usage": {
+        "prompt_tokens": 15474,
+        "completion_tokens": 400,
+        "total_tokens": 15874,
+        "prompt_tokens_details": {
+          "cached_tokens": 32,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 399,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 247,
+          "rejected_prediction_tokens": 0
+        },
+        "time_to_first_token_ms": 6276.525888,
+        "response_token/s": 20.518174747728192
+      },
+      "done": true,
+      "prompt_sha256": "12963e48bbd69c30b1f6373ad2242020259e99cf500a90a2c90dc530371725d4",
+      "finish_reason": "length",
+      "end_s": 28.985696321353316,
+      "ttft_s": null,
+      "max_visible_gap_s": null,
+      "complete": false
+    },
+    {
+      "stream": 2,
+      "scheduled_s": 2,
+      "start_s": 2.000238456297666,
+      "events": [],
+      "usage": {
+        "prompt_tokens": 15474,
+        "completion_tokens": 400,
+        "total_tokens": 15874,
+        "prompt_tokens_details": {
+          "cached_tokens": 32,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 399,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 254,
+          "rejected_prediction_tokens": 0
+        },
+        "time_to_first_token_ms": 6356.312313,
+        "response_token/s": 22.851899198988804
+      },
+      "done": true,
+      "prompt_sha256": "2aead2fd2b5d8c7b68b05913fdb9d185471f36bc4034162518d69197cc0befd4",
+      "finish_reason": "length",
+      "end_s": 28.618761187419295,
+      "ttft_s": null,
+      "max_visible_gap_s": null,
+      "complete": false
+    },
+    {
+      "stream": 3,
+      "scheduled_s": 3,
+      "start_s": 3.000171720981598,
+      "events": [],
+      "usage": {
+        "prompt_tokens": 15475,
+        "completion_tokens": 400,
+        "total_tokens": 15875,
+        "prompt_tokens_details": {
+          "cached_tokens": 32,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 399,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 263,
+          "rejected_prediction_tokens": 0
+        },
+        "time_to_first_token_ms": 6501.055258,
+        "response_token/s": 26.12813425975553
+      },
+      "done": true,
+      "prompt_sha256": "7dd7778f1c41d8f39b079cefca9bf6c1c3c7d92f605e3771f0d17314b08d5e36",
+      "finish_reason": "length",
+      "end_s": 28.102083223406225,
+      "ttft_s": null,
+      "max_visible_gap_s": null,
+      "complete": false
+    }
+  ],
+  "salt": "2ecab68553d241fbfb9609aa-2",
+  "portable": false,
+  "complete": false,
+  "wall_s": 28.985527457203716
+}
