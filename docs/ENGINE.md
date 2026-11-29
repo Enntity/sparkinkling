@@ -5,7 +5,7 @@ SparkInkling runs [Atlas](https://github.com/Atlas-Inf/atlas), built from
 [Enntity/atlas](https://github.com/Enntity/atlas)
 `inkling2/rc-0.5.2-20261128` at
 the commit pinned in [`install/atlas-source.json`](../install/atlas-source.json):
-`85be50cd4` (tree `c6199ce5`), which builds on `inkling2/rc-0.5.1-20261126`
+`2cf600544` (tree `a665be9d`), which builds on `inkling2/rc-0.5.1-20261126`
 (`a4dbba378`) with five concurrent SWA-KV snapshot-pin fixes and the 0.5.2
 high-concurrency batched DFlash2 speculative decoding engine (up to 128
 simultaneous sequences / 1,024 verify rows, Cascade shared-prefix attention,
