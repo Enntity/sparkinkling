@@ -1,0 +1,333 @@
+{
+  "requests": [
+    {
+      "stream": 0,
+      "scheduled_s": 0,
+      "start_s": 8.431868627667427e-05,
+      "events": [
+        {
+          "s": 21.706612514797598,
+          "visible": true
+        },
+        {
+          "s": 21.706650354899466,
+          "visible": true
+        },
+        {
+          "s": 21.706666658632457,
+          "visible": true
+        },
+        {
+          "s": 21.706683586817235,
+          "visible": true
+        },
+        {
+          "s": 21.706698210909963,
+          "visible": true
+        },
+        {
+          "s": 21.706710353959352,
+          "visible": true
+        },
+        {
+          "s": 21.814365801867098,
+          "visible": true
+        },
+        {
+          "s": 21.814394729677588,
+          "visible": true
+        },
+        {
+          "s": 21.922228881623596,
+          "visible": true
+        },
+        {
+          "s": 21.922253601718694,
+          "visible": true
+        },
+        {
+          "s": 22.028451213613153,
+          "visible": true
+        },
+        {
+          "s": 22.134922824800014,
+          "visible": true
+        },
+        {
+          "s": 22.13495589699596,
+          "visible": true
+        },
+        {
+          "s": 22.134970760904253,
+          "visible": true
+        },
+        {
+          "s": 22.134983320720494,
+          "visible": true
+        },
+        {
+          "s": 22.250929160043597,
+          "visible": true
+        },
+        {
+          "s": 22.356676724739373,
+          "visible": true
+        },
+        {
+          "s": 22.46318907290697,
+          "visible": true
+        },
+        {
+          "s": 22.46321542467922,
+          "visible": true
+        },
+        {
+          "s": 22.57006919477135,
+          "visible": true
+        },
+        {
+          "s": 22.57011210685596,
+          "visible": true
+        },
+        {
+          "s": 22.676407670602202,
+          "visible": true
+        },
+        {
+          "s": 22.782121556811035,
+          "visible": true
+        },
+        {
+          "s": 22.78214891673997,
+          "visible": true
+        },
+        {
+          "s": 22.78215806884691,
+          "visible": true
+        },
+        {
+          "s": 22.888439424801618,
+          "visible": true
+        },
+        {
+          "s": 22.888463616836816,
+          "visible": true
+        },
+        {
+          "s": 22.888471904676408,
+          "visible": true
+        },
+        {
+          "s": 22.999245503917336,
+          "visible": true
+        },
+        {
+          "s": 22.999262703582644,
+          "visible": true
+        },
+        {
+          "s": 22.99926990363747,
+          "visible": true
+        },
+        {
+          "s": 22.999275855720043,
+          "visible": true
+        },
+        {
+          "s": 23.11023878166452,
+          "visible": true
+        },
+        {
+          "s": 23.110277629923075,
+          "visible": true
+        },
+        {
+          "s": 23.219303905963898,
+          "visible": true
+        },
+        {
+          "s": 23.219332545995712,
+          "visible": true
+        },
+        {
+          "s": 23.219339745584875,
+          "visible": true
+        },
+        {
+          "s": 23.328554020728916,
+          "visible": true
+        },
+        {
+          "s": 23.328580436762422,
+          "visible": true
+        },
+        {
+          "s": 23.43686149874702,
+          "visible": true
+        },
+        {
+          "s": 23.436886250972748,
+          "visible": true
+        },
+        {
+          "s": 23.54324023099616,
+          "visible": true
+        },
+        {
+          "s": 23.649761122651398,
+          "visible": true
+        },
+        {
+          "s": 23.64977792277932,
+          "visible": true
+        },
+        {
+          "s": 23.649785762652755,
+          "visible": true
+        },
+        {
+          "s": 23.649791202973574,
+          "visible": true
+        },
+        {
+          "s": 23.760034050792456,
+          "visible": true
+        },
+        {
+          "s": 23.760060322936624,
+          "visible": true
+        },
+        {
+          "s": 23.760067314840853,
+          "visible": true
+        },
+        {
+          "s": 23.869510437827557,
+          "visible": true
+        },
+        {
+          "s": 23.869526837952435,
+          "visible": true
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 15477,
+        "completion_tokens": 400,
+        "total_tokens": 15877,
+        "prompt_tokens_details": {
+          "cached_tokens": 32,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 345,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 255,
+          "rejected_prediction_tokens": 0
+        },
+        "time_to_first_token_ms": 2150.834108,
+        "response_token/s": 18.381221438690627
+      },
+      "done": true,
+      "prompt_sha256": "3f508140a052206237333a83e911f92b9ee14836655f32c2f5700e666528f31e",
+      "finish_reason": "length",
+      "end_s": 23.87692004768178,
+      "ttft_s": 21.70652819611132,
+      "max_visible_gap_s": 0.11594583932310343,
+      "complete": true
+    },
+    {
+      "stream": 1,
+      "scheduled_s": 1,
+      "start_s": 1.00047339592129,
+      "events": [],
+      "usage": {
+        "prompt_tokens": 15480,
+        "completion_tokens": 400,
+        "total_tokens": 15880,
+        "prompt_tokens_details": {
+          "cached_tokens": 48,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 399,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 237,
+          "rejected_prediction_tokens": 0
+        },
+        "time_to_first_token_ms": 4420.088045,
+        "response_token/s": 21.24806429195711
+      },
+      "done": true,
+      "prompt_sha256": "3c248ecb219e757dfa7f19a84bf1fb2a2ad4e99b491e5b8b8af96b3926472f48",
+      "finish_reason": "length",
+      "end_s": 25.459019425790757,
+      "ttft_s": null,
+      "max_visible_gap_s": null,
+      "complete": false
+    },
+    {
+      "stream": 2,
+      "scheduled_s": 2,
+      "start_s": 2.000160333700478,
+      "events": [],
+      "usage": {
+        "prompt_tokens": 15480,
+        "completion_tokens": 400,
+        "total_tokens": 15880,
+        "prompt_tokens_details": {
+          "cached_tokens": 48,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 399,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 243,
+          "rejected_prediction_tokens": 0
+        },
+        "time_to_first_token_ms": 4474.338817,
+        "response_token/s": 23.048118405011106
+      },
+      "done": true,
+      "prompt_sha256": "d892eb8885be5d7142854d06583e79f408e46f673ef9d9515b6b611b916b2b5c",
+      "finish_reason": "length",
+      "end_s": 25.13539322698489,
+      "ttft_s": null,
+      "max_visible_gap_s": null,
+      "complete": false
+    },
+    {
+      "stream": 3,
+      "scheduled_s": 3,
+      "start_s": 3.0007513356395066,
+      "events": [],
+      "usage": {
+        "prompt_tokens": 15481,
+        "completion_tokens": 400,
+        "total_tokens": 15881,
+        "prompt_tokens_details": {
+          "cached_tokens": 48,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 399,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 242,
+          "rejected_prediction_tokens": 0
+        },
+        "time_to_first_token_ms": 4475.256746999999,
+        "response_token/s": 24.417718468799016
+      },
+      "done": true,
+      "prompt_sha256": "10b95eb53ec934085872dfb10880a5441e3b986a4f0a08b49da96920e944f45e",
+      "finish_reason": "length",
+      "end_s": 25.32957732398063,
+      "ttft_s": null,
+      "max_visible_gap_s": null,
+      "complete": false
+    }
+  ],
+  "salt": "dff8a5a27d38d2b2c29eb6c6-1",
+  "portable": false,
+  "complete": false,
+  "wall_s": 25.45893510710448
+}

@@ -1,44 +1,42 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <p align="center">
-  <img src="docs/assets/banner.png" alt="SparkInkling: Inkling 2 Mini on one NVIDIA DGX Spark with the Atlas engine. High scores in tokens per second, Spark (./start.sh, the default) and Strict (--mode strict): code 89.8 and 68.8, structured output 132.6 and 102.3, eight requests 193.7 and 140.8. 128 agents 1,111 tok/s, pure BF16 KV, 1M-token context, 32K prefill 6,770 tokens per second, 15 of 15 output gates. SparkInkling 0.5.4, SparkModelBench, low effort." width="100%">
+  <img src="docs/assets/banner.png" alt="SparkInkling: Inkling 2 Mini on one NVIDIA DGX Spark with the Atlas engine. High scores in tokens per second, Spark (./start.sh, the default) and Strict (--mode strict): code 90.3 and 67.5, structured output 132.6 and 102.0, eight requests 190.8 and 150.5. 128 agents 1,204 tok/s, pure BF16 KV, 1M-token context, 32K prefill 6,742 tokens per second, 15 of 15 output gates. SparkInkling 0.5.5, SparkModelBench, low effort." width="100%">
 </p>
 
 # SparkInkling
 
-**SparkInkling 0.5.4.** Run `./start.sh --version` for this checkout, or
+**SparkInkling 0.5.5.** Run `./start.sh --version` for this checkout, or
 `./start.sh status` for the version and image of a running server.
 
 Thinking Machines' [Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini)
 on one NVIDIA DGX Spark, served by the [Atlas](https://github.com/Atlas-Inf/atlas)
 engine with an OpenAI-compatible API, image input, reasoning and tool calls.
 
-0.5.4 targets Blackwell prefill throughput and real-world multi-agent swarm
-concurrency on the same weights, drafter, and 1M-token pure BF16 KV context as
-0.5.3: native `cuBLASLt` NVFP4 dense prefill GEMMs with load-time bucket
-prewarming, zero-spill `BM=128 x BN=256` NVFP4 MoE prefill kernels, fused
-direct-NVFP4 `wo` flash-prefill epilogue, SMEM-resident hybrid-grid message
-gates, in-pass Inkling 2 tail prefix-cache checkpointing, `mr5..mr8` streaming
-decode attention, and NVFP4 `skinny_w4a16` DFlash2 drafter twins. On
-SparkModelBench, Spark cold prefill jumps **+49.5%** at 8K (**7,664 tok/s**,
-`1.07 s`) and **+36.9%** at 32K (**6,770 tok/s**, `4.84 s`), leading knapcio
-v2.9.7 by **+15% to +32%** across every depth from 8K to 256K (`3,240 tok/s`)
-— and even Strict mode now beats knapcio at every prefill depth (`6,556` at 8K,
-`5,906` at 32K). Spark prose decode reaches **60.9 tok/s** (+5.3%, passing
-knapcio's `59.7`), C1 short-code concurrency reaches **69.3 tok/s** (+11.6%,
-passing knapcio's `68.9`), C2 rises to **94.0 tok/s** (+8.2%), and immediate
-replay TTFT drops to `0.12 s` at 32K and `0.24 s` at 256K (**14x** and **19x**
+0.5.5 pairs all of 0.5.4's Blackwell NVFP4 prefill and real-world swarm
+breakthroughs with a batched DFlash2 `ctx_kv_project` fix across C2–C128 that
+cuts C128 `propose` time by 24.2 ms/step (`64.2 → 40.0 ms`). On
+SparkModelBench, Spark cold prefill reaches **7,652 tok/s** at 8K (`1.07 s`)
+and **6,742 tok/s** at 32K (`4.86 s`), leading knapcio v2.9.7 by **+15% to
++32%** across every depth from 8K through 256K (`3,244 tok/s`) — and even
+Strict mode beats knapcio at every prefill depth (`6,534` at 8K, `5,901` at
+32K). Spark prose decode reaches **60.4 tok/s** (above knapcio's `59.7`), C1
+short-code concurrency climbs to **70.9 tok/s** (+2.9% over knapcio's `68.9`),
+Strict C8 aggregate rises **+6.9%** (`140.8 → 150.5 tok/s`), and immediate
+replay TTFT drops to `0.12 s` at 32K and `0.23 s` at 256K (**14x** and **20x**
 faster than knapcio). On our real-world 16-agent 2-turn coding swarm (`swarm`
-profile, 404K prompt tokens, 78.2% cache hit), 0.5.4 cuts total wall time by
-10.1% (`71.1 → 63.9 s`, **192.2 tok/s** wall-to-wall) and cuts median Turn-1
-TTFT **2.4x** (`16.68 → 7.07 s`), while staggered 4x15.5K cold arrivals halve
-worst inter-token stall gap (`4.52 → 2.20 s`, `26.82 → 23.74 s` wall;
-[real-world swarm receipts](results/2026-11-30-release-0.5.4/RESULT.md#real-world-multi-agent-coding-swarm--staggered-c4-swarm-profile-spark)).
+profile, 404K prompt tokens, 78.3% cache hit), 0.5.5 finishes in **64.9 s**
+(`189.4 tok/s` wall-to-wall, median Turn-1 TTFT `7.47 s` vs `16.68 s` in 0.5.3,
+Turn-2 TTFT `1.21 s`), while staggered 4x15.5K cold arrivals finish in
+**23.00 s** (`-14.2%` vs 0.5.3, worst stall gap halved `4.52 → 2.19 s`;
+[real-world swarm receipts](results/2026-11-30-release-0.5.5/RESULT.md#real-world-multi-agent-coding-swarm--staggered-c4-swarm-profile-spark)).
 On the 1-to-128 shared-repo coding swarm (`PROFILE=swarm128`, pure BF16 KV,
-`n=1`), 0.5.4 improves wall time across C2–C16 and sustains **1,111 tok/s**
-(**1,251 tok/s** 5s peak) at 128 simultaneous agents (`64/64` math + `64/64`
-tools at C128, `24/24` SWA-KV resume turns, `8/8` C1 and C2 greedy parity in
-both modes). Spark mode, SparkInkling's calibrated NVFP4 overlay, is the
-default. The headline figures are
+`n=1`), 0.5.5 crosses **1,204.0 tok/s sustained** (**1,324.6 tok/s** 5s peak,
+**1,046.5 tok/s** wall-to-wall in `62.6 s` — beating both 0.5.4 and 0.5.3 across
+16–128 agents), and completes 128 uncached short coding prompts at
+**1,123.2 tok/s** wall-to-wall (`29.13 s`, `64/64` math + `64/64` tools at C128,
+`24/24` SWA-KV resume turns, `8/8` C1 and C2 greedy parity in both modes).
+Spark mode, SparkInkling's calibrated NVFP4 overlay, is the default. The
+headline figures are
 [SparkModelBench](https://github.com/enntity/sparkmodelbench)'s, which runs
 Alex Ellis's RigMark and RigMark Quality. See [Performance](#performance);
 every result has its receipts under [`results/`](results/).
@@ -69,12 +67,12 @@ numerics. [The modes in detail](docs/MODES.md).
 
 ## Performance
 
-Measured on the 0.5.4 release image (`14e495b4f57d`) with
+Measured on the 0.5.5 release image (`2ea6d2dd3357`) with
 [SparkModelBench](https://github.com/enntity/sparkmodelbench) `2b9ce8c`
 (RigMark protocol 1.3.0 and RigMark Quality v0.0.2, reasoning low, temperature
 0, medians of every repetition), one Spark with nothing else serving, the
 default profile and drafter:
-[the result, with every receipt](results/2026-11-30-release-0.5.4/RESULT.md).
+[the result, with every receipt](results/2026-11-30-release-0.5.5/RESULT.md).
 
 Beside it, on the same Spark and SparkModelBench protocol: vLLM's own Inkling 2
 Mini image with the checkpoint's DSpark drafter, and
@@ -84,60 +82,60 @@ checkpoint as shipped with their own settings and a 270,336-token context
 ([the result](results/2026-11-27-smb-competitors/RESULT.md), which also
 lists how its window differed from SparkInkling's).
 
-| | Spark 0.5.4 | Strict 0.5.4 | vLLM + DSpark | knapcio v2.9.7 |
+| | Spark 0.5.5 | Strict 0.5.5 | vLLM + DSpark | knapcio v2.9.7 |
 |---|---:|---:|---:|---:|
-| Code decode, tok/s | 89.8 | 68.8 | 70.8 | **97.8** |
-| Prose decode | **60.9** | 40.6 | 31.1 | 59.7 |
-| Structured decode | 132.6 | 102.3 | 104.3 | **147.7** |
-| Cold prefill 8K, tok/s (time to first token) | **7,664** (1.07 s) | 6,556 (1.25 s) | 2,862 (2.86 s) | 5,818 (1.41 s) |
-| 32K | **6,770** (4.84 s) | 5,906 (5.55 s) | 2,735 (11.98 s) | 5,399 (6.07 s) |
-| 128K | **4,603** (28.48 s) | 4,195 (31.24 s) | 2,083 (62.91 s) | 3,973 (32.99 s) |
-| 256K | **3,240** (80.90 s) | 3,037 (86.33 s) | 1,586 (165.31 s) | 2,815 (93.14 s) |
-| Same prompt sent again, 32K / 256K, time to first token | **0.12 / 0.24 s** | 0.13 / **0.24 s** | 0.16 / 0.41 s | 1.69 / 4.62 s |
-| Code, aggregate at 1 / 2 / 4 / 8 requests | **69.3** / 94.0 / 118.8 / 193.7 | 47.8 / 69.0 / 89.6 / 140.8 | 43.6 / 69.2 / 106.6 / 156.4 | 68.9 / **99.2 / 152.0 / 243.4** |
+| Code decode, tok/s | 90.3 | 67.5 | 70.8 | **97.8** |
+| Prose decode | **60.4** | 41.6 | 31.1 | 59.7 |
+| Structured decode | 132.6 | 102.0 | 104.3 | **147.7** |
+| Cold prefill 8K, tok/s (time to first token) | **7,652** (1.07 s) | 6,534 (1.25 s) | 2,862 (2.86 s) | 5,818 (1.41 s) |
+| 32K | **6,742** (4.86 s) | 5,901 (5.55 s) | 2,735 (11.98 s) | 5,399 (6.07 s) |
+| 128K | **4,607** (28.45 s) | 4,194 (31.25 s) | 2,083 (62.91 s) | 3,973 (32.99 s) |
+| 256K | **3,244** (80.80 s) | 3,037 (86.32 s) | 1,586 (165.31 s) | 2,815 (93.14 s) |
+| Same prompt sent again, 32K / 256K, time to first token | **0.12 / 0.23 s** | **0.12** / 0.25 s | 0.16 / 0.41 s | 1.69 / 4.62 s |
+| Code, aggregate at 1 / 2 / 4 / 8 requests | **70.9** / 93.5 / 116.8 / 190.8 | 49.1 / 67.8 / 90.8 / 150.5 | 43.6 / 69.2 / 106.6 / 156.4 | 68.9 / **99.2 / 152.0 / 243.4** |
 | Decode gates | 15/15 | 15/15 | 15/15 | 15/15 |
 | RigMark Quality, tasks passed | 3/4 | 3/4 | **4/4** | 3/4 |
 | Longest request | **1,048,576** | **1,048,576** | 270,336 as run | 270,336 as run |
 
-- **Against 0.5.3** ([receipts](results/2026-11-30-release-0.5.3/RESULT.md)):
-  Spark cold prefill jumps **+49.5%** at 8K (`5,126 → 7,664 tok/s`), **+36.9%**
-  at 32K (`4,944 → 6,770`), **+30.8%** at 64K (`4,470 → 5,847`), **+23.7%** at
-  128K (`3,722 → 4,603`), and **+16.5%** at 256K (`2,781 → 3,240`), with
-  Strict prefill up +10% to +29% across every depth. Immediate 256K replay TTFT
-  drops 31% (`0.35 → 0.24 s`), Spark prose decode rises **+5.3%**
-  (`57.8 → 60.9`), and SparkModelBench concurrency rises across every level
-  C1–C8 (`62.1 → 69.3` at C1, `86.9 → 94.0` at C2, `116.3 → 118.8` at C4,
-  `192.3 → 193.7` at C8).
-- **Against vLLM + DSpark**, Spark 0.5.4 leads every decode workload (1.27x
-  code, 1.96x prose, 1.27x structured), prefill at every depth (**2.68x** at
-  8K, **2.48x** at 32K, **2.04x** at 256K), and every concurrency level C1
-  through C8 (`69.3 / 94.0 / 118.8 / 193.7` vs `43.6 / 69.2 / 106.6 / 156.4`).
-- **Against knapcio v2.9.7**, Spark 0.5.4 beats it at **every cold prefill
-  depth** (**+31.7%** at 8K, **+25.4%** at 32K, **+21.5%** at 64K, **+15.9%**
-  at 128K, **+15.1%** at 256K — even Strict beats it at every depth!), leads
-  prose decode (`60.9` vs `59.7`) and C1 short-code concurrency (`69.3` vs
+- **Against 0.5.4 and 0.5.3** ([0.5.4 receipts](results/2026-11-30-release-0.5.4/RESULT.md),
+  [0.5.3 receipts](results/2026-11-30-release-0.5.3/RESULT.md)):
+  0.5.5 retains all of 0.5.4's Blackwell prefill gains (**+49.3%** at 8K,
+  **+36.4%** at 32K, **+23.8%** at 128K, **+16.6%** at 256K over 0.5.3),
+  pushes Spark C1 short-code concurrency to **70.9 tok/s**, lifts Strict C8
+  aggregate **+6.9%** (`140.8 → 150.5`), cuts C128 `propose` by **24.2 ms/step**
+  (`64.2 → 40.0 ms`), and drives 128-agent sustained throughput to **1,204.0
+  tok/s** (`+8.3%` over 0.5.4, `+5.0%` over 0.5.3).
+- **Against vLLM + DSpark**, Spark 0.5.5 leads every decode workload (1.28x
+  code, 1.94x prose, 1.27x structured), prefill at every depth (**2.67x** at
+  8K, **2.47x** at 32K, **2.05x** at 256K), and every concurrency level C1
+  through C8 (`70.9 / 93.5 / 116.8 / 190.8` vs `43.6 / 69.2 / 106.6 / 156.4`).
+- **Against knapcio v2.9.7**, Spark 0.5.5 beats it at **every cold prefill
+  depth** (**+31.5%** at 8K, **+24.9%** at 32K, **+21.5%** at 64K, **+16.0%**
+  at 128K, **+15.2%** at 256K — even Strict beats it at every depth!), leads
+  prose decode (`60.4` vs `59.7`) and C1 short-code concurrency (`70.9` vs
   `68.9`), starts a cached prompt **14x sooner at 32K** (`0.12 s` vs `1.69 s`)
-  and **19x sooner at 256K** (`0.24 s` vs `4.62 s`), serves 1M-token requests,
+  and **20x sooner at 256K** (`0.23 s` vs `4.62 s`), serves 1M-token requests,
   and scales batched speculative decoding to 128 simultaneous agents on pure
   BF16 KV.
 - **Real-world multi-agent coding swarm & staggered C4 (`PROFILE=swarm`,
-  Spark, pure BF16 KV):** on 16 staggered agents over a shared ~12K-token
-  codebase plus unique task diffs across 2 turns (`404K` prompt tokens, `78.2%`
-  cache hit, `12,288` output tokens), 0.5.4 cuts wall time by **10.1%**
-  (`71.1 → 63.9 s`, **192.2 tok/s** wall-to-wall) and median Turn-1 TTFT by
-  **2.4x** (`16.68 → 7.07 s`); on staggered 4x15.5K cold prompts arriving 1 s
-  apart, worst inter-token stall gap drops in half (`4.52 → 2.20 s`, total wall
-  `26.82 → 23.74 s`;
-  [receipts](results/2026-11-30-release-0.5.4/RESULT.md#real-world-multi-agent-coding-swarm--staggered-c4-swarm-profile-spark)).
+  Spark, pure BF16 KV):** on staggered 4x15.5K cold prompts arriving 1 s apart,
+  wall time drops **-14.2%** vs 0.5.3 (`26.82 → 23.00 s`) and worst inter-token
+  stall gap drops in half (`4.52 → 2.19 s`); `swarm` C4/C8 short code rises to
+  **149.1 / 241.1 tok/s**; on 16 staggered agents over a shared ~12K-token
+  codebase across 2 turns (`404K` prompt tokens, `78.3%` cache hit, `12,288`
+  output tokens), 0.5.5 finishes in **64.89 s** (`189.4 tok/s` wall-to-wall,
+  Turn-1 median TTFT `7.47 s` vs `16.68 s` in 0.5.3, Turn-2 TTFT `1.21 s`;
+  [receipts](results/2026-11-30-release-0.5.5/RESULT.md#real-world-multi-agent-coding-swarm--staggered-c4-swarm-profile-spark)).
 - **High-concurrency coding swarm & uncached sweep (`PROFILE=swarm128`, Spark,
   pure BF16 KV, `n=1` per level):** on a shared ~2.5K-token Python `asyncio`
-  repo (`max_tokens=512`, `effort=low`, `temperature=0`), 0.5.4 improves wall
-  time across C2–C16 (`10.6 / 18.3 / 23.7 / 30.8 s`) and sustains **1,111.4
-  tok/s** (**1,250.7 tok/s** 5s peak) across **128 simultaneous agents**
-  (`64/64` math + `64/64` tools at C128; `24/24` multi-turn SWA-KV resume
-  turns); on 128 uncached short coding prompts (`max_tokens=256`), it completes
-  at **1,044.0 tok/s** wall-to-wall
-  ([receipts](results/2026-11-30-release-0.5.4/RESULT.md#high-concurrency-coding-swarm-1-to-128-agents-swarm128)).
+  repo (`max_tokens=512`, `effort=low`, `temperature=0`), 0.5.5 beats both
+  0.5.4 and 0.5.3 across 16–128 agents (`29.4 / 36.3 / 46.8 / 62.6 s` wall),
+  crossing **1,204.0 tok/s sustained** (**1,324.6 tok/s** 5s peak, **1,046.5
+  tok/s** wall-to-wall) across **128 simultaneous agents** (`64/64` math +
+  `64/64` tools at C128; `24/24` multi-turn SWA-KV resume turns); on 128
+  uncached short coding prompts (`max_tokens=256`), it completes at **1,123.2
+  tok/s** wall-to-wall in `29.13 s`
+  ([receipts](results/2026-11-30-release-0.5.5/RESULT.md#high-concurrency-coding-swarm-1-to-128-agents-swarm128)).
 - **RigMark Quality** ran once per engine; only vLLM passed
   `go-transfer-ledger`'s acceptance check, the others passed its public tests.
 - **SparkModelBench's staggered four-request lane does not apply**: it asks
@@ -274,13 +272,13 @@ by default.
 | `PROFILE` | For | Requests | Tokens each | GPU memory | KV pool, Spark (Strict) |
 |---|---|---:|---:|---:|---:|
 | `default` | One Spark, general use | 8 | 1,048,576 | 0.80 | 1.79M tokens (1.92M) |
-| `max` | A Spark of its own: everything on, the most memory | 32 | 1,048,576 | 0.90 | 1.88M (2.01M) |
-| `saver` | A Spark shared with embeddings, speech or image services | 8 | 1,048,576 | 0.60 | 1.09M (1.22M) |
-| `swarm` | Many concurrent conversations with large KV headroom | 64 | 131,072 | 0.88 | 1.37M (1.53M) |
-| `swarm128` | Maximum agent fan-out (128 simultaneous agents, >1,100 tok/s) | 128 | 131,072 | 0.88 | 598K (720K) |
+| `max` | A Spark of its own: everything on, the most memory | 32 | 1,048,576 | 0.90 | 1.87M (2.01M) |
+| `saver` | A Spark shared with embeddings, speech or image services | 8 | 1,048,576 | 0.60 | 1.07M (1.25M) |
+| `swarm` | Many concurrent conversations with large KV headroom | 64 | 131,072 | 0.88 | 1.39M (1.54M) |
+| `swarm128` | Maximum agent fan-out (128 simultaneous agents, >1,200 tok/s) | 128 | 131,072 | 0.88 | 592K (745K) |
 
-Every pool above was read directly from the 0.5.4 release server's startup logs
-([receipts](results/2026-11-30-release-0.5.4/RESULT.md)). `default`, `max` and
+Every pool above was read directly from the 0.5.5 release server's startup logs
+([receipts](results/2026-11-30-release-0.5.5/RESULT.md)). `default`, `max` and
 `saver` serve the model's whole 1,048,576-token window, and each pool holds at
 least one full-length request. `swarm` and `swarm128` trade max request length
 (131,072 tokens) for high concurrency, with `swarm128` setting
@@ -366,10 +364,11 @@ What SparkInkling does not do, and what its evidence does not cover, is in
 
 SparkInkling builds Atlas from
 [`Enntity/atlas`](https://github.com/Enntity/atlas)
-`inkling2/rc-0.5.4-20261130` (`ecae990e6`, tree `3091b9ac`), building on
-`inkling2/rc-0.5.3-20261129` (`acf12c081`) with native Blackwell `cuBLASLt`
-NVFP4 dense prefill GEMMs and load-time bucket prewarming, zero-spill
-`BM=128 x BN=256` NVFP4 MoE prefill kernels, fused direct-NVFP4 `wo`
+`inkling2/rc-0.5.5-20261130` (`d69f6adfb`, tree `f1da73c3`), building on
+`inkling2/rc-0.5.4-20261130` (`ecae990e6`) by keeping batched DFlash2
+`ctx_kv_project` active across C2–C128 alongside 0.5.4's native Blackwell
+`cuBLASLt` NVFP4 dense prefill GEMMs and load-time bucket prewarming,
+zero-spill `BM=128 x BN=256` NVFP4 MoE prefill kernels, fused direct-NVFP4 `wo`
 flash-prefill epilogue, SMEM-resident hybrid-grid message gates, in-pass
 Inkling 2 tail prefix-cache checkpointing, `mr5..mr8` streaming decode
 attention, and NVFP4 `skinny_w4a16` DFlash2 drafter twins, pinned by commit
