@@ -1,10 +1,10 @@
 {
   "schema": "sparkinkling.atlas-engine-source/v1",
-  "note": "Enntity/atlas inkling2/rc-0.5.2-20261128: builds on 0.5.1 (a4dbba378) with concurrent SWA-KV snapshot-pin eviction and merge fixes (inkling2/swa-kv-concurrent-20261127, 5 commits: chain-eviction policy ATLAS_GLM_PC_EVICT=1, at least one pin per sequence, near-pin merge, batched-prefill tail cut, whole-block superseding) plus high-concurrency DFlash2 speculative decoding up to 128 simultaneous sequences / 1,024 verify rows (model-scoped verify row cap and buffers, batched conv journaling/rollback, batched DFlash tap scatter and 2-pass candidate selector, bit-exact multi-row decode attention mr2/mr3/mr4, double-buffered parallel-warp inkling2_flash_decode with Cascade shared-prefix FlashAttention inkling2_flash_prefix, Spark NVFP4 experts on layers 20-23 during batched decode/verify, grouped W4A4 MoE + flash_decode above 4 sequences keeping C1..C4 greedy parity bit-exact, vectorized uint4/float4 RMSNorm/softcap/journal ops, 1-gate-per-CTA fused message gate, w4a16_gemm_t_m128_ldb for wide LM heads, and contiguous uniform-k sub-batching for ragged Inkling 2 verify batches so cross-visit block-residual buffers are never clobbered across sequences).",
+  "note": "Enntity/atlas inkling2/rc-0.5.3-20261129: builds on 0.5.2 (2cf600544) with lossless W4A16 dense GEMM (inkling2_dense_gemm_w4a16, BM=64 BN=64 BK=64) for wide Spark NVFP4 non-prefill projections, 2-part fused skinny_w4a16 (wq+gate, wk+wv), small-N BF16 Tensor Core GEMMs (sink, dyn_k/v, router) on wide non-prefill batches, multi-sequence prefill (Inkling2Layer::prefill_multi) for C5+ prompts and cached-prefix suffixes with exact block-aligned shared-prefix branch seeding and batched LM head, slot-independent Inkling 2 batched verify CUDA graphs with Cascade-in-graph device bounds and fixed 4 KB staged DFlash capture scatter map, zero-copy commit_ctx_from_slot, host-mapped DFlash batch_tokens readback, single-pass batched DFlash bootstrap, and pre-allocated pooled sequence conv/journal states with stream fencing.",
   "repository": "https://github.com/Enntity/atlas.git",
-  "branch": "inkling2/rc-0.5.2-20261128",
-  "commit": "2cf60054425202211107050071aad5ea609ab239",
-  "tree": "a665be9d17d6de818532bcc6fe3192b2d3d0a0f3",
+  "branch": "inkling2/rc-0.5.3-20261129",
+  "commit": "391792694828746ab978d5c1149063ae89dbfb6e",
+  "tree": "74c602be4ace4225888bf767c63b71d01748df4d",
   "kernel_target": "inkling-2-mini",
   "model_type": "inkling2_loop",
   "license": "AGPL-3.0-only"
