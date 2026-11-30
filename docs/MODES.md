@@ -68,10 +68,11 @@ on prose, where fewer drafts are accepted; see the results for both.
 ## Choosing a mode
 
 Spark is the default. It decodes faster than Strict in every measured cell
-(up to 1.42x on prose in 0.5.0) for a KL of 0.0081 to Strict's weights, and
-prefills exactly as Strict does (both read the checkpoint's own tensors
-there). Strict serves the checkpoint's own numerics: its weights as shipped,
-and in prefill its experts' inputs quantized as its `hf_quant_config.json`
-declares (decode still gives the experts BF16 inputs). Both answered the
+for a KL of 0.0081 to Strict's weights, and from 0.5.4 also runs prefill
+attention projections on Blackwell `cuBLASLt` NVFP4 Tensor Cores (plus NVFP4
+DFlash2 twins for speculative drafting up to 64 rows). Strict serves the
+checkpoint's own numerics: its weights as shipped, BF16 attention projections
+in both prefill and decode, and in prefill its experts' inputs quantized as its
+`hf_quant_config.json` declares (decode still gives the experts BF16 inputs). Both answered the
 0.5.0 task probe (30 arithmetic problems, 10 tool calls) without a miss. Neither mode promises identical text
 to another engine or numerical reference.
