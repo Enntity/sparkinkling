@@ -3,8 +3,8 @@
   "note": "Enntity/atlas inkling2/rc-0.5.3-20261129: builds on 0.5.2 (2cf600544) with lossless W4A16 dense GEMM (inkling2_dense_gemm_w4a16, BM=64 BN=64 BK=64) for wide Spark NVFP4 non-prefill projections, 2-part fused skinny_w4a16 (wq+gate, wk+wv), small-N BF16 Tensor Core GEMMs (sink, dyn_k/v, router) on wide non-prefill batches, multi-sequence prefill (Inkling2Layer::prefill_multi) for C5+ prompts and cached-prefix suffixes with exact block-aligned shared-prefix branch seeding and batched LM head, slot-independent Inkling 2 batched verify CUDA graphs with Cascade-in-graph device bounds and fixed 4 KB staged DFlash capture scatter map, zero-copy commit_ctx_from_slot, host-mapped DFlash batch_tokens readback, single-pass batched DFlash bootstrap, and pre-allocated pooled sequence conv/journal states with stream fencing.",
   "repository": "https://github.com/Enntity/atlas.git",
   "branch": "inkling2/rc-0.5.3-20261129",
-  "commit": "391792694828746ab978d5c1149063ae89dbfb6e",
-  "tree": "74c602be4ace4225888bf767c63b71d01748df4d",
+  "commit": "a605e71ceb10d8118f58eb8eff5ea7aab3de9b1f",
+  "tree": "2c2d05fb56758fd4009707828a6e7a183f97afee",
   "kernel_target": "inkling-2-mini",
   "model_type": "inkling2_loop",
   "license": "AGPL-3.0-only"
