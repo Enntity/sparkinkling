@@ -55,7 +55,15 @@ _DRAFT_COMMON = {
 }
 DRAFT_ENV = {
     'strict': {**_DRAFT_COMMON, 'ATLAS_DFLASH_BATCH_DEPTH': '1:7,128:3,1000000:0', 'ATLAS_DFLASH_ADAPTIVE_MIN': '1.0'},
-    'spark': {**_DRAFT_COMMON, 'ATLAS_DFLASH_BATCH_DEPTH': '1:7,4:3,128:4,1000000:0'},
+    'spark': {
+        **_DRAFT_COMMON,
+        'ATLAS_DFLASH_BATCH_DEPTH': '1:7,4:3,128:4,1000000:0',
+        'ATLAS_DFLASH_NVFP4_TC': '1',
+        'ATLAS_DFLASH_CTX_NVFP4': '1',
+        'ATLAS_DFLASH_CONV_TWIN': 'nvfp4',
+        'ATLAS_DFLASH_CTX_ASYNC_POS': '1',
+        'ATLAS_DFLASH_ASYNC_UPLOADS': '1',
+    },
 }
 # Spark's NVFP4 projections and vocabulary head on the engine's row-invariant
 # tensor-core kernels (ATLAS_SKINNY_MMA): a row's bits do not depend on how many

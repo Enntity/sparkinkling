@@ -1,10 +1,10 @@
 {
   "schema": "sparkinkling.atlas-engine-source/v1",
-  "note": "Enntity/atlas inkling2/rc-0.5.3-20261129: builds on 0.5.2 (2cf600544) with lossless W4A16 dense GEMM (inkling2_dense_gemm_w4a16, BM=64 BN=64 BK=64) for wide Spark NVFP4 non-prefill projections, 2-part fused skinny_w4a16 (wq+gate, wk+wv), small-N BF16 Tensor Core GEMMs (sink, dyn_k/v, router) on wide non-prefill batches, multi-sequence prefill (Inkling2Layer::prefill_multi) for C5+ prompts and cached-prefix suffixes with exact block-aligned shared-prefix branch seeding and batched LM head, slot-independent Inkling 2 batched verify CUDA graphs with Cascade-in-graph device bounds and fixed 4 KB staged DFlash capture scatter map, zero-copy commit_ctx_from_slot, host-mapped DFlash batch_tokens readback, single-pass batched DFlash bootstrap, and pre-allocated pooled sequence conv/journal states with stream fencing.",
+  "note": "Enntity/atlas inkling2/rc-0.5.4-20261130: builds on 0.5.3 (acf12c081) with native Blackwell cuBLASLt NVFP4 dense prefill GEMMs and load-time bucket prewarming, zero-spill BM=128 x BN=256 STAGES=2 NVFP4 MoE prefill kernels (fused gate_up and contiguous-A down), fused direct-NVFP4 wo epilogue in inkling2_flash_prefill, SMEM-resident hybrid-grid inkling2_msg_gate_norm_r16_smem, MAX_Q=1 inkling2_block_res_row_q1, single-pass fused kv-conv-norm-cache and moe-reduce-sconv, in-pass Inkling 2 tail prefix-cache checkpointing with pre-trim SWA KV window pinning, multi-row decode attention mr5..mr8 with L1::no_allocate streaming KV loads, balanced skinny_w4a16_t1_k2304/k3072 warps, and DFlash2 NVFP4 skinny_w4a16 twin dispatch (capped at m <= 64) plus dense_gemv_tc.",
   "repository": "https://github.com/Enntity/atlas.git",
-  "branch": "inkling2/rc-0.5.3-20261129",
-  "commit": "acf12c08187dc650a87635e654ae8eb176c6d3d8",
-  "tree": "30b7e67a8fc2f7afa1cbddfc9952f8aac0d20c56",
+  "branch": "inkling2/rc-0.5.4-20261130",
+  "commit": "ecae990e6e8ec80f33c76d437234c3ef89ab5037",
+  "tree": "3091b9acafb42b7e449084f4bcd529b80aee1a6a",
   "kernel_target": "inkling-2-mini",
   "model_type": "inkling2_loop",
   "license": "AGPL-3.0-only"

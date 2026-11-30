@@ -3,13 +3,15 @@
 
 SparkInkling runs [Atlas](https://github.com/Atlas-Inf/atlas), built from
 [Enntity/atlas](https://github.com/Enntity/atlas)
-`inkling2/rc-0.5.3-20261129` at
+`inkling2/rc-0.5.4-20261130` at
 the commit pinned in [`install/atlas-source.json`](../install/atlas-source.json):
-`acf12c081` (tree `30b7e67a`), which builds on `inkling2/rc-0.5.2-20261128`
-(`2cf600544`) with multi-sequence Inkling 2 prefill (`prefill_multi` for C5+),
-slot-independent batched verify CUDA graphs with Cascade-in-graph device bounds,
-lossless W4A16 dense GEMM and 2-part fused `skinny_w4a16` projections, and
-pre-allocated pooled conv/journal sequence states (below), for the kernel target
+`ecae990e6` (tree `3091b9ac`), which builds on `inkling2/rc-0.5.3-20261129`
+(`acf12c081`) with native Blackwell cuBLASLt NVFP4 dense prefill GEMMs and
+load-time bucket prewarming, zero-spill `BM=128 x BN=256` NVFP4 MoE prefill
+kernels, fused direct-NVFP4 `wo` flash-prefill epilogue, SMEM-resident
+hybrid-grid `msg_gate_norm`, `MAX_Q=1` `block_res_row_q1`, in-pass Inkling 2
+tail prefix-cache checkpointing, `mr5..mr8` streaming decode attention, and
+DFlash2 NVFP4 `skinny_w4a16` twins (below), for the kernel target
 `inkling-2-mini` (`ATLAS_TARGET_HW=gb10`, `ATLAS_TARGET_QUANT=nvfp4`, model type
 `inkling2_loop`). [`install/build.sh`](../install/build.sh) fetches exactly that
 commit, refuses any other tree, and takes the kernel target from the same
@@ -33,6 +35,27 @@ that let the image's test suite run `the_baked_attestation_reproduces_from_the_t
 for this one-model build instead of skipping it. The build fetches by commit.
 
 ## What the branch adds
+
+**Blackwell NVFP4 prefill, BM128xBN256 MoE, in-pass tail checkpointing, and DFlash2 NVFP4 twins (0.5.4).**
+Moves Spark prefill dense projections (`wq/wk/wv/wr/gate` and `wo`) onto native
+Blackwell `cuBLASLt` NVFP4 Tensor Core GEMMs (`cublaslt/nvfp4.rs`, `128x4`
+swizzled block scales) with load-time algorithm prewarming across `M` buckets
+(`512/2048/8192`) so Request #1 pays zero cold autotune latency. Upgrades NVFP4
+MoE prefill (`inkling2_moe_bm256.cu`) to zero-spill `BM=128 x BN=256 STAGES=2`
+kernels (fused `gate_up` and contiguous-A `down`), fuses direct NVFP4
+activation + swizzled-scale output into `inkling2_flash_prefill` for any
+`rows >= 128` (eliminating BF16 `s.gated` round-trips and 48 quantize launches),
+adds SMEM-resident hybrid-grid `inkling2_msg_gate_norm_r16_smem`, single-pass
+fused `kv_conv_norm_cache` and `moe_reduce_sconv`, and `MAX_Q=1`
+`inkling2_block_res_row_q1`. Replaces the ~100 ms tail-split forward pass on
+cold prompts >= 512 tokens with in-pass Inkling 2 tail conv-state checkpointing
+(`tail_ckpt.rs`, `inkling2_ckpt.rs`) and pre-trim sliding-window KV block
+pinning (`kv_window::queue_pin_at`). Extends decode attention with `mr5..mr8`,
+`L1::no_allocate` streaming KV loads, and shift-mask unpacking; adds balanced
+`skinny_w4a16_t1_k2304/k3072` warps; and dispatches Spark DFlash2 layers,
+context `fc`/`fused_kv`, and dynamic conv projections onto NVFP4
+`skinny_w4a16` twins (capped at `m <= 64` so C16..C128 stay on cuBLASLt BF16
+GEMMs) alongside `dense_gemv_tc` and async host-to-device draft uploads.
 
 **Multi-sequence prefill, batched verify CUDA graphs, and dense W4A16 GEMM (0.5.3).**
 Batches concurrent Inkling 2 prefills at C5+ through `Inkling2Layer::prefill_multi`

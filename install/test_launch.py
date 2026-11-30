@@ -135,6 +135,7 @@ class Launch(unittest.TestCase):
         self.assertEqual(env['ATLAS_DFLASH_CONF_WIDTH'], '1')
         self.assertEqual(env['ATLAS_MTP_GATE_FORCE'], '1')
         self.assertEqual(env['ATLAS_NO_MTP_DCUT'], '1')
+        self.assertNotIn('ATLAS_DFLASH_NVFP4_TC', env)
         with self.assertRaises(ValueError):
             launch(DRAFTER_PATH='relative/dir')
 
@@ -148,6 +149,11 @@ class Launch(unittest.TestCase):
         self.assertEqual(env['ATLAS_DFLASH_CONF_WIDTH'], '1')
         self.assertEqual(env['ATLAS_MTP_GATE_FORCE'], '1')
         self.assertEqual(env['ATLAS_NO_MTP_DCUT'], '1')
+        self.assertEqual(env['ATLAS_DFLASH_NVFP4_TC'], '1')
+        self.assertEqual(env['ATLAS_DFLASH_CTX_NVFP4'], '1')
+        self.assertEqual(env['ATLAS_DFLASH_CONV_TWIN'], 'nvfp4')
+        self.assertEqual(env['ATLAS_DFLASH_CTX_ASYNC_POS'], '1')
+        self.assertEqual(env['ATLAS_DFLASH_ASYNC_UPLOADS'], '1')
         swarm = json.loads((HERE/'profiles'/'swarm.json').read_text())
         _, swarm_env = serve.launch({'MODEL_PATH': CHECKPOINT, 'DRAFTER_PATH': DRAFTER}, swarm)
         self.assertEqual(swarm_env['ATLAS_MTP_MAX_SEQS'], '64')

@@ -9,6 +9,31 @@ From 0.5.1, SparkInkling is measured with
 Alex Ellis, OpenFaaS Ltd (MIT), with fixed settings, and adds Enntity's
 staggered four-request field guide. Its README describes every lane.
 
+## Results (0.5.4, SparkModelBench)
+
+From [`results/2026-11-30-release-0.5.4`](../results/2026-11-30-release-0.5.4/RESULT.md),
+the 0.5.4 release image (`14e495b4f57d`), default profile and drafter (DFlash2);
+medians over all repetitions.
+
+| Mode | Code decode | Prose decode | Structured | Cold prefill 8K / 32K / 64K / 128K / 256K | Code aggregate C1 / C2 / C4 / C8 | Gates | Quality |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Spark 0.5.4 | 89.8 | **60.9** | 132.6 | **7,664 / 6,770 / 5,847 / 4,603 / 3,240** | **69.3** / 94.0 / 118.8 / 193.7 | 15/15 | 3/4 |
+| Strict 0.5.4 | 68.8 | 40.6 | 102.3 | 6,556 / 5,906 / 5,194 / 4,195 / 3,037 | 47.8 / 69.0 / 89.6 / 140.8 | 15/15 | 3/4 |
+| Spark 0.5.3 | 92.6 | 57.8 | 134.7 | 5,126 / 4,944 / 4,470 / 3,722 / 2,781 | 62.1 / 86.9 / 116.3 / 192.3 | 15/15 | 3/4 |
+| Strict 0.5.3 | 68.7 | 39.7 | 103.2 | 5,093 / 4,932 / 4,447 / 3,715 / 2,763 | 50.5 / 65.0 / 86.5 / 151.8 | 15/15 | 3/4 |
+| vLLM + DSpark | 70.8 | 31.1 | 104.3 | 2,862 / 2,735 / 2,480 / 2,083 / 1,586 | 43.6 / 69.2 / 106.6 / 156.4 | 15/15 | 4/4 |
+| knapcio v2.9.7 | **97.8** | 59.7 | **147.7** | 5,818 / 5,399 / 4,812 / 3,973 / 2,815 | 68.9 / **99.2 / 152.0 / 243.4** | 15/15 | 3/4 |
+
+In `PROFILE=swarm` (Spark, pure BF16 KV), a real-world 16-agent 2-turn coding
+swarm (`404K` prompt tokens, `78.2%` cache hit, `12,288` output tokens) finishes
+in **63.94 s** (**192.2 tok/s** wall-to-wall, median Turn-1 TTFT **7.07 s** vs
+`16.68 s` in 0.5.3), and staggered 4x15.5K cold arrivals halve worst
+inter-token stall gap (`4.52 → 2.20 s`, wall `26.82 → 23.74 s`). In
+`PROFILE=swarm128` (`n=1` per level), 0.5.4 improves wall time across C2–C16
+and sustains **1,111.4 tok/s** (**1,250.7 tok/s** 5s peak) at 128 simultaneous
+agents, and **1,044.0 tok/s** wall-to-wall across 128 uncached short coding
+prompts ([`results/2026-11-30-release-0.5.4`](../results/2026-11-30-release-0.5.4/RESULT.md)).
+
 ## Results (0.5.3, SparkModelBench)
 
 From [`results/2026-11-30-release-0.5.3`](../results/2026-11-30-release-0.5.3/RESULT.md),
