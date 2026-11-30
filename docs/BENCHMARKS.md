@@ -9,6 +9,30 @@ From 0.5.1, SparkInkling is measured with
 Alex Ellis, OpenFaaS Ltd (MIT), with fixed settings, and adds Enntity's
 staggered four-request field guide. Its README describes every lane.
 
+## Results (0.5.3, SparkModelBench)
+
+From [`results/2026-11-30-release-0.5.3`](../results/2026-11-30-release-0.5.3/RESULT.md),
+the 0.5.3 release image (`85fe08437612`), default profile and drafter (DFlash2);
+medians over all repetitions.
+
+| Mode | Code decode | Prose decode | Structured | Cold prefill 8K / 32K / 64K / 128K / 256K | Code aggregate C1 / C2 / C4 / C8 | Gates | Quality |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Spark 0.5.3 | **92.6** | 57.8 | 134.7 | **5,126 / 4,944 / 4,470 / 3,722 / 2,781** | 62.1 / **86.9 / 116.3 / 192.3** | 15/15 | 3/4 |
+| Strict 0.5.3 | 68.7 | 39.7 | 103.2 | 5,093 / 4,932 / 4,447 / 3,715 / 2,763 | 50.5 / 65.0 / 86.5 / 151.8 | 15/15 | 3/4 |
+| Spark 0.5.2 | 89.8 | **58.3** | **135.1** | 5,050 / 4,882 / 4,415 / 3,699 / 2,766 | **64.2** / 85.1 / 113.2 / 176.0 | 15/15 | 3/4 |
+| Strict 0.5.2 | 66.5 | 40.2 | 103.3 | 5,014 / 4,847 / 4,398 / 3,683 / 2,763 | 48.0 / 65.7 / 84.3 / 143.6 | 15/15 | 3/4 |
+| vLLM + DSpark | 70.8 | 31.1 | 104.3 | 2,862 / 2,735 / 2,480 / 2,083 / 1,586 | 43.6 / 69.2 / 106.6 / 156.4 | 15/15 | 4/4 |
+| knapcio v2.9.7 | 97.8 | 59.7 | 147.7 | 5,818 / 5,399 / 4,812 / 3,973 / 2,815 | 68.9 / 99.2 / 152.0 / 243.4 | 15/15 | 3/4 |
+
+In `PROFILE=swarm128` (Spark, pure BF16 KV, `n=1` per level), one Spark sustains
+**1,147.0 tok/s** (**1,284.3 tok/s** 5s peak, **991.2 tok/s** wall-to-wall,
+`4.30 s` max TTFT, `66.1 s` total wall — down from `35.89 s` max TTFT and
+`98.8 s` wall in 0.5.2) across 128 simultaneous coding agents on a shared
+~2.5K-token Python `asyncio` repo (`815.6 tok/s` sustained at 64 agents), and
+**1,104.3 tok/s** wall-to-wall (`2.36 s` max TTFT, `29.54 s` wall) across 128
+uncached short coding prompts with zero prefix-cache reuse
+([`results/2026-11-30-release-0.5.3`](../results/2026-11-30-release-0.5.3/RESULT.md#high-concurrency-coding-swarm-1-to-128-agents-swarm128)).
+
 ## Results (0.5.2, SparkModelBench)
 
 From [`results/2026-11-29-release-0.5.2`](../results/2026-11-29-release-0.5.2/RESULT.md),
