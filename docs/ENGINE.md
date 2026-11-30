@@ -3,16 +3,14 @@
 
 SparkInkling runs [Atlas](https://github.com/Atlas-Inf/atlas), built from
 [Enntity/atlas](https://github.com/Enntity/atlas)
-`inkling2/rc-0.5.2-20261128` at
+`inkling2/rc-0.5.3-20261129` at
 the commit pinned in [`install/atlas-source.json`](../install/atlas-source.json):
-`2cf600544` (tree `a665be9d`), which builds on `inkling2/rc-0.5.1-20261126`
-(`a4dbba378`) with five concurrent SWA-KV snapshot-pin fixes and the 0.5.2
-high-concurrency batched DFlash2 speculative decoding engine (up to 128
-simultaneous sequences / 1,024 verify rows, Cascade shared-prefix attention,
-Spark NVFP4 experts on layers 20-23 in decode/verify, grouped W4A4 MoE above
-four sequences, vectorized ops, and contiguous uniform-k sub-batching for ragged
-verify batches; below), for the kernel target `inkling-2-mini`
-(`ATLAS_TARGET_HW=gb10`, `ATLAS_TARGET_QUANT=nvfp4`, model type
+`acf12c081` (tree `30b7e67a`), which builds on `inkling2/rc-0.5.2-20261128`
+(`2cf600544`) with multi-sequence Inkling 2 prefill (`prefill_multi` for C5+),
+slot-independent batched verify CUDA graphs with Cascade-in-graph device bounds,
+lossless W4A16 dense GEMM and 2-part fused `skinny_w4a16` projections, and
+pre-allocated pooled conv/journal sequence states (below), for the kernel target
+`inkling-2-mini` (`ATLAS_TARGET_HW=gb10`, `ATLAS_TARGET_QUANT=nvfp4`, model type
 `inkling2_loop`). [`install/build.sh`](../install/build.sh) fetches exactly that
 commit, refuses any other tree, and takes the kernel target from the same
 file. The pin moves only in `install/atlas-source.json` and on this page.
@@ -35,6 +33,19 @@ that let the image's test suite run `the_baked_attestation_reproduces_from_the_t
 for this one-model build instead of skipping it. The build fetches by commit.
 
 ## What the branch adds
+
+**Multi-sequence prefill, batched verify CUDA graphs, and dense W4A16 GEMM (0.5.3).**
+Batches concurrent Inkling 2 prefills at C5+ through `Inkling2Layer::prefill_multi`
+with exact block-aligned shared-prefix branch seeding, batched LM head, and
+`copy_d2d_2d_async` DFlash capture while keeping C1-C4 on the single-sequence
+prefill path. Captures slot-independent Inkling 2 batched verify CUDA graphs with
+device-side Cascade prefix bounds, a 4 KB staged DFlash scatter map, zero-copy
+`commit_ctx_from_slot`, mapped host token buffers, single-pass batched DFlash
+bootstrap, and pre-allocated pooled conv/journal states with `default_stream` to
+`prefill_stream` event fences. Adds the PDL-registered lossless W4A16 dense GEMM
+(`inkling2_dense_gemm_w4a16`) and small-N BF16 tensor-core GEMMs (gated off on
+prefill and C1-C4 exact paths) for wide verify batches, plus 2-part fused
+`skinny_w4a16` projections for C1-C4 Spark decode and verify rows.
 
 **High-concurrency speculation and SWA-KV pins (0.5.2).** Lifts Inkling 2's
 model-scoped verify row cap to 1,024 (`VERIFY_ROW_BUDGET` 1,024, leaving all

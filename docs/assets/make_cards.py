@@ -128,10 +128,10 @@ class Card:
 
 
 PINK = (255, 70, 120)
-# SparkInkling 0.5.2, SparkModelBench (RigMark protocol 1.3.0), low effort,
-# medians, tok/s (results/2026-11-29-release-0.5.2): label, Spark (the default),
+# SparkInkling 0.5.3, SparkModelBench (RigMark protocol 1.3.0), low effort,
+# medians, tok/s (results/2026-11-30-release-0.5.3): label, Spark (the default),
 # Strict. 8 REQUESTS is the concurrency lane's aggregate code rate.
-SCORES = [("CODE", "89.8", "66.5"), ("STRUCTURED", "135.1", "103.3"), ("8 REQUESTS", "176.0", "143.6")]
+SCORES = [("CODE", "92.6", "68.7"), ("STRUCTURED", "134.7", "103.2"), ("8 REQUESTS", "192.3", "151.8")]
 
 
 def scores(card, x0, y, k, ky):
@@ -159,9 +159,9 @@ def scores(card, x0, y, k, ky):
 
 
 LINES = (["Atlas engine", "DFlash2 drafter", "1M context"],
-         ["128 agents 1,130 tok/s", "pure BF16 KV"],
-         ["32K prefill 4,882 tok/s", "15/15 output gates"])
-SOURCE = ["0.5.2 benchmarks", "SparkModelBench", "low effort"]
+         ["128 agents 1,147 tok/s", "pure BF16 KV"],
+         ["32K prefill 4,944 tok/s", "15/15 output gates"])
+SOURCE = ["0.5.3 benchmarks", "SparkModelBench", "low effort"]
 URL = "github.com/Enntity/sparkinkling"
 
 

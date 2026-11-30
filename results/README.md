@@ -42,3 +42,9 @@ Measure the baseline on the same Spark, and put its receipts in `raw/` too.
   shared-prefix attention, Spark NVFP4 L20-23 MoE, ragged-verify fix, SWA-KV
   snapshot-pin fixes, `swarm128` profile), both modes on SparkModelBench, all
   five measured profile KV pools, functional smoke, and 128-agent swarm results.
+- [`2026-11-30-release-0.5.3`](2026-11-30-release-0.5.3/RESULT.md): the 0.5.3
+  image (multi-sequence prefill for C5+, slot-independent batched verify CUDA
+  graphs with Cascade-in-graph, lossless W4A16 dense GEMM and 2-part fused
+  `skinny_w4a16` projections), both modes on SparkModelBench, all five measured
+  profile KV pools, functional/parity/SWA-resume/C128-accuracy checks, 1-to-128
+  coding swarm, and uncached short-prompt C1-C128 sweep.
