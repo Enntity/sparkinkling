@@ -48,3 +48,12 @@ Measure the baseline on the same Spark, and put its receipts in `raw/` too.
   `skinny_w4a16` projections), both modes on SparkModelBench, all five measured
   profile KV pools, functional/parity/SWA-resume/C128-accuracy checks, 1-to-128
   coding swarm, and uncached short-prompt C1-C128 sweep.
+- [`2026-11-30-release-0.5.4`](2026-11-30-release-0.5.4/RESULT.md): the 0.5.4
+  image (Blackwell `cuBLASLt` NVFP4 dense prefill + load-time bucket prewarm,
+  zero-spill `BM=128 x BN=256` NVFP4 MoE prefill, fused direct-NVFP4 `wo`
+  flash-prefill epilogue, SMEM-resident hybrid-grid message gates, in-pass
+  Inkling 2 tail prefix-cache checkpointing, `mr5..mr8` streaming decode
+  attention, and NVFP4 `skinny_w4a16` DFlash2 twins), both modes on
+  SparkModelBench, real-world 16-agent 2-turn coding swarm + staggered C4,
+  all five measured profile KV pools, functional/parity/SWA-resume/C128 checks,
+  1-to-128 coding swarm, and uncached short-prompt C1-C128 sweep.
