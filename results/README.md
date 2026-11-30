@@ -57,3 +57,10 @@ Measure the baseline on the same Spark, and put its receipts in `raw/` too.
   SparkModelBench, real-world 16-agent 2-turn coding swarm + staggered C4,
   all five measured profile KV pools, functional/parity/SWA-resume/C128 checks,
   1-to-128 coding swarm, and uncached short-prompt C1-C128 sweep.
+- [`2026-11-30-release-0.5.5`](2026-11-30-release-0.5.5/RESULT.md): the 0.5.5
+  image (keeps batched DFlash2 `ctx_kv_project` active for generic DFlash when
+  `ctx_q4` and `small_m_gemv` are enabled, cutting C128 `propose` from `64.2`
+  to `40.0 ms/step`), crossing **1,204.0 tok/s** sustained (**1,324.6 tok/s**
+  5s peak, **1,046.5 tok/s** wall-to-wall in `62.6 s`) at 128 simultaneous
+  coding agents and **1,123.2 tok/s** uncached C128 alongside all 0.5.4 prefill
+  and real-world swarm wins.

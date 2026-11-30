@@ -1,0 +1,878 @@
+{
+  "requests": [
+    {
+      "stream": 0,
+      "scheduled_s": 0,
+      "start_s": 0.00015654321759939194,
+      "events": [
+        {
+          "s": 26.4782968419604,
+          "visible": true
+        },
+        {
+          "s": 26.47833642596379,
+          "visible": true
+        },
+        {
+          "s": 26.47834565816447,
+          "visible": true
+        },
+        {
+          "s": 26.616708574350923,
+          "visible": true
+        },
+        {
+          "s": 26.616746061947197,
+          "visible": true
+        },
+        {
+          "s": 26.616755901370198,
+          "visible": true
+        },
+        {
+          "s": 26.754066524095833,
+          "visible": true
+        },
+        {
+          "s": 26.754091404378414,
+          "visible": true
+        },
+        {
+          "s": 26.89260473428294,
+          "visible": true
+        },
+        {
+          "s": 26.89264307031408,
+          "visible": true
+        },
+        {
+          "s": 27.030974563211203,
+          "visible": true
+        },
+        {
+          "s": 27.172219468280673,
+          "visible": true
+        },
+        {
+          "s": 27.310374644119292,
+          "visible": true
+        },
+        {
+          "s": 27.453236861154437,
+          "visible": true
+        },
+        {
+          "s": 27.45326284505427,
+          "visible": true
+        },
+        {
+          "s": 27.453277501277626,
+          "visible": true
+        },
+        {
+          "s": 27.453289981000125,
+          "visible": true
+        },
+        {
+          "s": 27.591612258926034,
+          "visible": true
+        },
+        {
+          "s": 27.591637779027224,
+          "visible": true
+        },
+        {
+          "s": 27.591653026174754,
+          "visible": true
+        },
+        {
+          "s": 27.728728452231735,
+          "visible": true
+        },
+        {
+          "s": 27.861193572171032,
+          "visible": true
+        },
+        {
+          "s": 27.861221827100962,
+          "visible": true
+        },
+        {
+          "s": 27.861236883327365,
+          "visible": true
+        },
+        {
+          "s": 27.996853444259614,
+          "visible": true
+        },
+        {
+          "s": 27.996889780275524,
+          "visible": true
+        },
+        {
+          "s": 27.99690651614219,
+          "visible": true
+        },
+        {
+          "s": 27.99691944429651,
+          "visible": true
+        },
+        {
+          "s": 28.131340065039694,
+          "visible": true
+        },
+        {
+          "s": 28.266323640942574,
+          "visible": true
+        },
+        {
+          "s": 28.402581876143813,
+          "visible": true
+        },
+        {
+          "s": 28.538433827925473,
+          "visible": true
+        },
+        {
+          "s": 28.53845533216372,
+          "visible": true
+        },
+        {
+          "s": 28.538463636301458,
+          "visible": true
+        },
+        {
+          "s": 28.538470707368106,
+          "visible": true
+        },
+        {
+          "s": 28.669338388368487,
+          "visible": true
+        },
+        {
+          "s": 28.66935451515019,
+          "visible": true
+        },
+        {
+          "s": 28.66936161927879,
+          "visible": true
+        },
+        {
+          "s": 28.806893394328654,
+          "visible": true
+        },
+        {
+          "s": 28.94202904915437,
+          "visible": true
+        },
+        {
+          "s": 28.942056361120194,
+          "visible": true
+        },
+        {
+          "s": 28.942063817288727,
+          "visible": true
+        },
+        {
+          "s": 29.076218154281378,
+          "visible": true
+        },
+        {
+          "s": 29.076238042209297,
+          "visible": true
+        },
+        {
+          "s": 29.076245866250247,
+          "visible": true
+        },
+        {
+          "s": 29.076251594349742,
+          "visible": true
+        },
+        {
+          "s": 29.2095065000467,
+          "visible": true
+        },
+        {
+          "s": 29.209524100180715,
+          "visible": true
+        },
+        {
+          "s": 29.343612966127694,
+          "visible": true
+        },
+        {
+          "s": 29.480663371272385,
+          "visible": true
+        },
+        {
+          "s": 29.61585006630048,
+          "visible": true
+        },
+        {
+          "s": 29.61587381036952,
+          "visible": true
+        },
+        {
+          "s": 29.75167942699045,
+          "visible": true
+        },
+        {
+          "s": 29.75169667508453,
+          "visible": true
+        },
+        {
+          "s": 29.75170294707641,
+          "visible": true
+        },
+        {
+          "s": 29.75170865934342,
+          "visible": true
+        },
+        {
+          "s": 29.88643603119999,
+          "visible": true
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 15474,
+        "completion_tokens": 400,
+        "total_tokens": 15874,
+        "prompt_tokens_details": {
+          "cached_tokens": 32,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 339,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 250,
+          "rejected_prediction_tokens": 0
+        },
+        "time_to_first_token_ms": 2507.863461,
+        "response_token/s": 14.583408522637297
+      },
+      "done": true,
+      "prompt_sha256": "8a33ca6d66d59ea5ef343b2b2f672e953db5eef1602346a50220e69a8a74d7f8",
+      "finish_reason": "length",
+      "end_s": 29.89855024823919,
+      "ttft_s": 26.4781402987428,
+      "max_visible_gap_s": 0.14286221703514457,
+      "complete": true
+    },
+    {
+      "stream": 1,
+      "scheduled_s": 1,
+      "start_s": 1.0004573999904096,
+      "events": [],
+      "usage": {
+        "prompt_tokens": 15477,
+        "completion_tokens": 400,
+        "total_tokens": 15877,
+        "prompt_tokens_details": {
+          "cached_tokens": 48,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 399,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 229,
+          "rejected_prediction_tokens": 0
+        },
+        "time_to_first_token_ms": 5099.552367,
+        "response_token/s": 16.862999549307936
+      },
+      "done": true,
+      "prompt_sha256": "ee1e186e11f56eaba67f7e4881dd2a64f2fe85b7dd8c6931957c8dd70b53e55f",
+      "finish_reason": "length",
+      "end_s": 31.413273230195045,
+      "ttft_s": null,
+      "max_visible_gap_s": null,
+      "complete": false
+    },
+    {
+      "stream": 2,
+      "scheduled_s": 2,
+      "start_s": 2.000359663274139,
+      "events": [],
+      "usage": {
+        "prompt_tokens": 15477,
+        "completion_tokens": 400,
+        "total_tokens": 15877,
+        "prompt_tokens_details": {
+          "cached_tokens": 48,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 399,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 248,
+          "rejected_prediction_tokens": 0
+        },
+        "time_to_first_token_ms": 5161.00427,
+        "response_token/s": 18.772285786364638
+      },
+      "done": true,
+      "prompt_sha256": "a8410ca60053f4ae1889fc81afc490d04385e0acccd10f9d60ddbc72b4c0cbde",
+      "finish_reason": "length",
+      "end_s": 30.32079051109031,
+      "ttft_s": null,
+      "max_visible_gap_s": null,
+      "complete": false
+    },
+    {
+      "stream": 3,
+      "scheduled_s": 3,
+      "start_s": 3.0007327650673687,
+      "events": [
+        {
+          "s": 23.059260020963848,
+          "visible": true
+        },
+        {
+          "s": 23.059278548229486,
+          "visible": true
+        },
+        {
+          "s": 23.05928627634421,
+          "visible": true
+        },
+        {
+          "s": 23.198208399116993,
+          "visible": true
+        },
+        {
+          "s": 23.198224206920713,
+          "visible": true
+        },
+        {
+          "s": 23.198231711052358,
+          "visible": true
+        },
+        {
+          "s": 23.335729479324073,
+          "visible": true
+        },
+        {
+          "s": 23.33575098309666,
+          "visible": true
+        },
+        {
+          "s": 23.335758007131517,
+          "visible": true
+        },
+        {
+          "s": 23.471479712054133,
+          "visible": true
+        },
+        {
+          "s": 23.471495072357357,
+          "visible": true
+        },
+        {
+          "s": 23.607146411202848,
+          "visible": true
+        },
+        {
+          "s": 23.607167690992355,
+          "visible": true
+        },
+        {
+          "s": 23.60717469919473,
+          "visible": true
+        },
+        {
+          "s": 23.74058204330504,
+          "visible": true
+        },
+        {
+          "s": 23.740602475125343,
+          "visible": true
+        },
+        {
+          "s": 23.740610043052584,
+          "visible": true
+        },
+        {
+          "s": 23.876322085037827,
+          "visible": true
+        },
+        {
+          "s": 24.014083355199546,
+          "visible": true
+        },
+        {
+          "s": 24.01409985125065,
+          "visible": true
+        },
+        {
+          "s": 24.014106843154877,
+          "visible": true
+        },
+        {
+          "s": 24.014112667180598,
+          "visible": true
+        },
+        {
+          "s": 24.15001901332289,
+          "visible": true
+        },
+        {
+          "s": 24.283115978352726,
+          "visible": true
+        },
+        {
+          "s": 24.28314610524103,
+          "visible": true
+        },
+        {
+          "s": 24.41830799402669,
+          "visible": true
+        },
+        {
+          "s": 24.554566704202443,
+          "visible": true
+        },
+        {
+          "s": 24.554582656361163,
+          "visible": true
+        },
+        {
+          "s": 24.691008355934173,
+          "visible": true
+        },
+        {
+          "s": 24.691027523949742,
+          "visible": true
+        },
+        {
+          "s": 24.691034068353474,
+          "visible": true
+        },
+        {
+          "s": 24.82840348733589,
+          "visible": true
+        },
+        {
+          "s": 24.828418447170407,
+          "visible": true
+        },
+        {
+          "s": 24.828425023239106,
+          "visible": true
+        },
+        {
+          "s": 24.96432412136346,
+          "visible": true
+        },
+        {
+          "s": 24.964340072125196,
+          "visible": true
+        },
+        {
+          "s": 24.964347176253796,
+          "visible": true
+        },
+        {
+          "s": 24.964352776296437,
+          "visible": true
+        },
+        {
+          "s": 25.10329896537587,
+          "visible": true
+        },
+        {
+          "s": 25.10331965330988,
+          "visible": true
+        },
+        {
+          "s": 25.24081620806828,
+          "visible": true
+        },
+        {
+          "s": 25.24083507200703,
+          "visible": true
+        },
+        {
+          "s": 25.240842336323112,
+          "visible": true
+        },
+        {
+          "s": 25.24084811192006,
+          "visible": true
+        },
+        {
+          "s": 25.37823962792754,
+          "visible": true
+        },
+        {
+          "s": 25.378263148013502,
+          "visible": true
+        },
+        {
+          "s": 25.51501564634964,
+          "visible": true
+        },
+        {
+          "s": 25.649749252945185,
+          "visible": true
+        },
+        {
+          "s": 25.78321426315233,
+          "visible": true
+        },
+        {
+          "s": 25.783237079158425,
+          "visible": true
+        },
+        {
+          "s": 25.78324424708262,
+          "visible": true
+        },
+        {
+          "s": 25.925613041967154,
+          "visible": true
+        },
+        {
+          "s": 26.065168699249625,
+          "visible": true
+        },
+        {
+          "s": 26.065215833950788,
+          "visible": true
+        },
+        {
+          "s": 26.065230762120336,
+          "visible": true
+        },
+        {
+          "s": 26.200320734176785,
+          "visible": true
+        },
+        {
+          "s": 26.33974530408159,
+          "visible": true
+        },
+        {
+          "s": 26.339773128274828,
+          "visible": true
+        },
+        {
+          "s": 26.339788744226098,
+          "visible": true
+        },
+        {
+          "s": 26.339802152011544,
+          "visible": true
+        },
+        {
+          "s": 26.478434201329947,
+          "visible": true
+        },
+        {
+          "s": 26.47844106517732,
+          "visible": true
+        },
+        {
+          "s": 26.47844620095566,
+          "visible": true
+        },
+        {
+          "s": 26.616833181120455,
+          "visible": true
+        },
+        {
+          "s": 26.616855980362743,
+          "visible": true
+        },
+        {
+          "s": 26.616864492185414,
+          "visible": true
+        },
+        {
+          "s": 26.754158267285675,
+          "visible": true
+        },
+        {
+          "s": 26.75417250720784,
+          "visible": true
+        },
+        {
+          "s": 26.7541799149476,
+          "visible": true
+        },
+        {
+          "s": 26.754196187015623,
+          "visible": true
+        },
+        {
+          "s": 26.892723485361785,
+          "visible": true
+        },
+        {
+          "s": 27.03112584212795,
+          "visible": true
+        },
+        {
+          "s": 27.031140801962465,
+          "visible": true
+        },
+        {
+          "s": 27.031148001085967,
+          "visible": true
+        },
+        {
+          "s": 27.03115414502099,
+          "visible": true
+        },
+        {
+          "s": 27.172329019289464,
+          "visible": true
+        },
+        {
+          "s": 27.172347291372716,
+          "visible": true
+        },
+        {
+          "s": 27.17235861904919,
+          "visible": true
+        },
+        {
+          "s": 27.17236621910706,
+          "visible": true
+        },
+        {
+          "s": 27.310454898979515,
+          "visible": true
+        },
+        {
+          "s": 27.31046841898933,
+          "visible": true
+        },
+        {
+          "s": 27.310475811362267,
+          "visible": true
+        },
+        {
+          "s": 27.310482051223516,
+          "visible": true
+        },
+        {
+          "s": 27.45355020230636,
+          "visible": true
+        },
+        {
+          "s": 27.453573690261692,
+          "visible": true
+        },
+        {
+          "s": 27.453581338282675,
+          "visible": true
+        },
+        {
+          "s": 27.59191771224141,
+          "visible": true
+        },
+        {
+          "s": 27.728947426192462,
+          "visible": true
+        },
+        {
+          "s": 27.728964034002274,
+          "visible": true
+        },
+        {
+          "s": 27.861472001299262,
+          "visible": true
+        },
+        {
+          "s": 27.9971230099909,
+          "visible": true
+        },
+        {
+          "s": 27.997138610109687,
+          "visible": true
+        },
+        {
+          "s": 27.99714528117329,
+          "visible": true
+        },
+        {
+          "s": 28.131470175925642,
+          "visible": true
+        },
+        {
+          "s": 28.131488976068795,
+          "visible": true
+        },
+        {
+          "s": 28.131496015936136,
+          "visible": true
+        },
+        {
+          "s": 28.131502255331725,
+          "visible": true
+        },
+        {
+          "s": 28.266532519366592,
+          "visible": true
+        },
+        {
+          "s": 28.40279283421114,
+          "visible": true
+        },
+        {
+          "s": 28.538591442164034,
+          "visible": true
+        },
+        {
+          "s": 28.538607170339674,
+          "visible": true
+        },
+        {
+          "s": 28.538614258170128,
+          "visible": true
+        },
+        {
+          "s": 28.538620226085186,
+          "visible": true
+        },
+        {
+          "s": 28.66948584234342,
+          "visible": true
+        },
+        {
+          "s": 28.669503937941045,
+          "visible": true
+        },
+        {
+          "s": 28.807033121120185,
+          "visible": true
+        },
+        {
+          "s": 28.80705851316452,
+          "visible": true
+        },
+        {
+          "s": 28.80706603312865,
+          "visible": true
+        },
+        {
+          "s": 28.942168151959777,
+          "visible": true
+        },
+        {
+          "s": 28.94219179917127,
+          "visible": true
+        },
+        {
+          "s": 29.0763793210499,
+          "visible": true
+        },
+        {
+          "s": 29.076397416181862,
+          "visible": true
+        },
+        {
+          "s": 29.076404088176787,
+          "visible": true
+        },
+        {
+          "s": 29.20958326710388,
+          "visible": true
+        },
+        {
+          "s": 29.209600483067334,
+          "visible": true
+        },
+        {
+          "s": 29.34372674115002,
+          "visible": true
+        },
+        {
+          "s": 29.343745524063706,
+          "visible": true
+        },
+        {
+          "s": 29.34375397209078,
+          "visible": true
+        },
+        {
+          "s": 29.343761363998055,
+          "visible": true
+        },
+        {
+          "s": 29.480744602158666,
+          "visible": true
+        },
+        {
+          "s": 29.615991153288633,
+          "visible": true
+        },
+        {
+          "s": 29.616020193323493,
+          "visible": true
+        },
+        {
+          "s": 29.616027663927525,
+          "visible": true
+        },
+        {
+          "s": 29.616033776197582,
+          "visible": true
+        },
+        {
+          "s": 29.75177237018943,
+          "visible": true
+        },
+        {
+          "s": 29.751798258163035,
+          "visible": true
+        },
+        {
+          "s": 29.75180689804256,
+          "visible": true
+        },
+        {
+          "s": 29.75181358633563,
+          "visible": true
+        },
+        {
+          "s": 29.886501982342452,
+          "visible": true
+        },
+        {
+          "s": 29.88651710236445,
+          "visible": true
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 15478,
+        "completion_tokens": 400,
+        "total_tokens": 15878,
+        "prompt_tokens_details": {
+          "cached_tokens": 48,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 266,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 254,
+          "rejected_prediction_tokens": 0
+        },
+        "time_to_first_token_ms": 5152.743625,
+        "response_token/s": 20.475952978009175
+      },
+      "done": true,
+      "prompt_sha256": "af80059b3c2d3216d4d34fcbbc3de8513e4311dfc3f38660deb0f34c457cf1bb",
+      "finish_reason": "length",
+      "end_s": 29.898674311116338,
+      "ttft_s": 20.05852725589648,
+      "max_visible_gap_s": 0.14306815108284354,
+      "complete": true
+    }
+  ],
+  "salt": "3f6a5e5aad42a17787502b72-2",
+  "portable": false,
+  "complete": false,
+  "wall_s": 31.413116686977446
+}

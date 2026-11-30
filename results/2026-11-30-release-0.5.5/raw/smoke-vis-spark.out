@@ -1,0 +1,9 @@
+invoice.png -> [2.83s prompt=184] Invoice 48213 - Harbor Street Bakery
+3 x sourdough loaf 18.75
+12 x almond croissant 41.40
+Delivery to dock 7 6.00
+TOTAL DUE 66.15
+grid.png -> [3.53s prompt=820] Row A: A1 red, A2 green, A3 blue  
+Row B: B1 yellow, B2 blue, B3 red  
+Row C: C1 green, C2 yellow, C3 green
+shapes.png -> [1.38s prompt=41] A red square sits at the upper left and a blue circle at the upper right above a black dashed horizontal line on a white background.

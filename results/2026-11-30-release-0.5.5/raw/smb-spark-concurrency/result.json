@@ -1,0 +1,114 @@
+{
+  "suite": "2b9ce8ce5ec1ddb495dc94b8b31ec610ef044d80",
+  "protocol": {
+    "version": 1,
+    "decode_runs": 5,
+    "decode_cap": 8192,
+    "prefill_depths": [
+      8192,
+      32768,
+      65536,
+      131072,
+      262144
+    ],
+    "prefill_pairs": 3,
+    "c4": {
+      "depth": 16384,
+      "output": 400,
+      "interval_s": 1,
+      "repetitions": 3
+    },
+    "quality_tasks": [
+      "python-expiry",
+      "go-transfer-ledger",
+      "payment-recovery",
+      "evidence-revisions"
+    ],
+    "task_seconds": 300,
+    "task_output_cap": 8192,
+    "concurrency": {
+      "levels": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "rounds": 3,
+      "output": 256,
+      "workload": "code",
+      "seed": 20260905
+    }
+  },
+  "upstreams": {
+    "rigmark": "946394fa53db83a6865f6e3ae56594e1c299fb2a",
+    "rigmark-quality": "ea6788ff15ee39550577c829a46ee7ed3a79a976"
+  },
+  "model": "inkling-2-mini-atlas",
+  "appliance": {
+    "hardware": "1x NVIDIA DGX Spark (GB10, 128 GB)",
+    "topology": "TP1, single Spark",
+    "negotiated_link_speed": "not applicable",
+    "kv_cache_dtype": "auto (bf16), window-bounded: the 40 sliding-window visits keep their last 1,024 tokens",
+    "serving_engine": "SparkInkling 0.5.5 (Atlas, Enntity/atlas inkling2/rc-0.5.5-20261130 @ d69f6adfb)",
+    "serving_image": "ghcr.io/enntity/atlas-sparkinkling:2ea6d2dd3357 (built on this Spark via install/build.sh)",
+    "context_limit": 1048576,
+    "scheduler": "SparkInkling default profile: max-num-seqs 8, gpu-memory-utilization 0.80, prefill chunks 8192, CUDA graphs (including slot-independent Inkling 2 batched verify graphs with Cascade-in-graph), programmatic dependent launch, native Blackwell cuBLASLt NVFP4 dense prefill GEMMs with load-time bucket prewarming, zero-spill BM=128xBN=256 STAGES=2 NVFP4 MoE prefill, fused direct-NVFP4 wo epilogue in flash_prefill, SMEM-resident hybrid-grid msg_gate_norm, MAX_Q=1 block_res_row_q1, multi-sequence prefill for C5+ (prefill_multi), prefix caching with in-pass tail conv-state checkpointing and pre-trim SWA KV window pinning (--enable-prefix-caching, --ssm-cache-slots=264), chain eviction (ATLAS_GLM_PC_EVICT=1) and branch checkpoints (ATLAS_GLM_PC_BRANCH=1, ATLAS_GLM_PC_BRANCH_MIN=512), --request-timeout=3600, --tool-max-tokens=32768, LoopCD off",
+    "competing_traffic": "none (other services suspended through LLooM for the window)",
+    "model": "thinkingmachines/Inkling-2-Mini",
+    "model_revision": "ed40e7da625f594fc9c4990f5f66be24873c22d7 + Enntity/Inkling-2-Mini-Spark-NVFP4 @ e9df93dc",
+    "quantisation": "Spark: calibrated GPTQ NVFP4 attention, lm_head and L20-23 experts over the shipped checkpoint (ATLAS_SKINNY_MMA=1, balanced k2304/k3072 warps, 2-part fused skinny_w4a16 and decode_attn mr2..mr8 at C1-C4, lossless W4A16 dense GEMM + small-N BF16 TC GEMMs + grouped W4A4 MoE + flash_decode above 4 sequences; prefill uses cuBLASLt NVFP4 dense + BM128xBN256 NVFP4 MoE / MXFP8 L20-23)",
+    "drafter": "DFlash2 (incoai/Inkling-2-Mini-DFlash2 @ 4f9088ea66c2), greedy drafts: 7 alone, 3 each for 2-4 requests, 4 each for 5-128 requests (ATLAS_DFLASH_BATCH_DEPTH=1:7,4:3,128:4,1000000:0), NVFP4 skinny_w4a16 twins (ATLAS_DFLASH_NVFP4_TC=1, ATLAS_DFLASH_CTX_NVFP4=1, ATLAS_DFLASH_CONV_TWIN=nvfp4, capped at m<=64), batched ctx_kv_project for C2-C128, async uploads (ATLAS_DFLASH_CTX_ASYNC_POS=1, ATLAS_DFLASH_ASYNC_UPLOADS=1), ATLAS_DFLASH_CONF_WIDTH=1, ATLAS_DFLASH_ADAPTIVE=1, ATLAS_MTP_GATE_FORCE=1, ATLAS_NO_MTP_DCUT=1"
+  },
+  "trial": "27f05236fc4bcb8e202a879d",
+  "comparison_id": "sparkinkling-0.5.5",
+  "effort": "low",
+  "portable": false,
+  "requested": [
+    "concurrency"
+  ],
+  "lanes": {
+    "concurrency": {
+      "1": {
+        "aggregate_tokens_s": 70.873,
+        "stream_tokens_s": 75.357,
+        "stream_ttft_s": 0.233,
+        "output_tokens": [
+          256,
+          256,
+          256
+        ]
+      },
+      "2": {
+        "aggregate_tokens_s": 93.529,
+        "stream_tokens_s": 55.237,
+        "stream_ttft_s": 0.362,
+        "output_tokens": [
+          512,
+          512,
+          512
+        ]
+      },
+      "4": {
+        "aggregate_tokens_s": 116.789,
+        "stream_tokens_s": 32.303,
+        "stream_ttft_s": 0.644,
+        "output_tokens": [
+          1024,
+          1024,
+          1024
+        ]
+      },
+      "8": {
+        "aggregate_tokens_s": 190.773,
+        "stream_tokens_s": 26.72,
+        "stream_ttft_s": 0.736,
+        "output_tokens": [
+          2048,
+          2048,
+          2048
+        ]
+      }
+    }
+  },
+  "errors": {}
+}

@@ -9,6 +9,33 @@ From 0.5.1, SparkInkling is measured with
 Alex Ellis, OpenFaaS Ltd (MIT), with fixed settings, and adds Enntity's
 staggered four-request field guide. Its README describes every lane.
 
+## Results (0.5.5, SparkModelBench)
+
+From [`results/2026-11-30-release-0.5.5`](../results/2026-11-30-release-0.5.5/RESULT.md),
+the 0.5.5 release image (`2ea6d2dd3357`), default profile and drafter (DFlash2);
+medians over all repetitions.
+
+| Mode | Code decode | Prose decode | Structured | Cold prefill 8K / 32K / 64K / 128K / 256K | Code aggregate C1 / C2 / C4 / C8 | Gates | Quality |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Spark 0.5.5 | 90.3 | **60.4** | 132.6 | **7,652 / 6,742 / 5,847 / 4,607 / 3,244** | **70.9** / 93.5 / 116.8 / 190.8 | 15/15 | 3/4 |
+| Strict 0.5.5 | 67.5 | 41.6 | 102.0 | 6,534 / 5,901 / 5,188 / 4,194 / 3,037 | 49.1 / 67.8 / 90.8 / 150.5 | 15/15 | 3/4 |
+| Spark 0.5.4 | 89.8 | 60.9 | 132.6 | 7,664 / 6,770 / 5,847 / 4,603 / 3,240 | 69.3 / 94.0 / 118.8 / 193.7 | 15/15 | 3/4 |
+| Strict 0.5.4 | 68.8 | 40.6 | 102.3 | 6,556 / 5,906 / 5,194 / 4,195 / 3,037 | 47.8 / 69.0 / 89.6 / 140.8 | 15/15 | 3/4 |
+| vLLM + DSpark | 70.8 | 31.1 | 104.3 | 2,862 / 2,735 / 2,480 / 2,083 / 1,586 | 43.6 / 69.2 / 106.6 / 156.4 | 15/15 | 4/4 |
+| knapcio v2.9.7 | **97.8** | 59.7 | **147.7** | 5,818 / 5,399 / 4,812 / 3,973 / 2,815 | 68.9 / **99.2 / 152.0 / 243.4** | 15/15 | 3/4 |
+
+In `PROFILE=swarm` (Spark, pure BF16 KV), staggered 4x15.5K cold arrivals finish
+in **23.00 s** (worst stall gap **2.19 s** vs `4.52 s` in 0.5.3), `swarm` C4/C8
+short code rises to **149.1 / 241.1 tok/s**, and the 16-agent 2-turn coding
+swarm (`404K` prompt tokens, `78.3%` cache hit) finishes in **64.89 s**
+(Turn-1 median TTFT **7.47 s** vs `16.68 s` in 0.5.3; Turn-2 median TTFT
+**1.21 s**). In `PROFILE=swarm128` (`n=1` per level), 0.5.5 crosses **1,204.0
+tok/s** sustained (**1,324.6 tok/s** 5s peak, **1,046.5 tok/s** wall-to-wall in
+`62.6 s`) at 128 simultaneous coding agents — beating both 0.5.4 and 0.5.3 at
+every level from 16 through 128 — and **1,123.2 tok/s** wall-to-wall (`29.13 s`)
+across 128 uncached short coding prompts
+([`results/2026-11-30-release-0.5.5`](../results/2026-11-30-release-0.5.5/RESULT.md)).
+
 ## Results (0.5.4, SparkModelBench)
 
 From [`results/2026-11-30-release-0.5.4`](../results/2026-11-30-release-0.5.4/RESULT.md),

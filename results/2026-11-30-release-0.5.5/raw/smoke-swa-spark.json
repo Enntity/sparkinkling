@@ -1,0 +1,191 @@
+{
+  "conversations": 8,
+  "turns_passed": "24/24",
+  "max_cached_tokens": 2880,
+  "results": [
+    {
+      "cid": 0,
+      "ok": [
+        true,
+        true,
+        true
+      ],
+      "prompt_tokens": [
+        2882,
+        3460,
+        2926
+      ],
+      "cached_tokens": [
+        2320,
+        2880,
+        2880
+      ],
+      "replies": [
+        "OK BRAVO-1000",
+        "ALPHA-9472-OMEGA, BRAVO-1000, CHARLIE-2000",
+        "ALPHA-9472-OMEGA DELTA-3000"
+      ]
+    },
+    {
+      "cid": 1,
+      "ok": [
+        true,
+        true,
+        true
+      ],
+      "prompt_tokens": [
+        2882,
+        3460,
+        2926
+      ],
+      "cached_tokens": [
+        2320,
+        2880,
+        2880
+      ],
+      "replies": [
+        "OK BRAVO-1037",
+        "GLOBAL_ANCHOR_CODE = ALPHA-9472-OMEGA, TURN1_CODE = BRAVO-1037, TURN2_CODE = CHARLIE-2053",
+        "ALPHA-9472-OMEGA DELTA-3071"
+      ]
+    },
+    {
+      "cid": 2,
+      "ok": [
+        true,
+        true,
+        true
+      ],
+      "prompt_tokens": [
+        2882,
+        3460,
+        2926
+      ],
+      "cached_tokens": [
+        2320,
+        2880,
+        2880
+      ],
+      "replies": [
+        "OK BRAVO-1074",
+        "GLOBAL_ANCHOR_CODE = ALPHA-9472-OMEGA, TURN1_CODE = BRAVO-1074, TURN2_CODE = CHARLIE-2106",
+        "ALPHA-9472-OMEGA DELTA-3142"
+      ]
+    },
+    {
+      "cid": 3,
+      "ok": [
+        true,
+        true,
+        true
+      ],
+      "prompt_tokens": [
+        2882,
+        3460,
+        2926
+      ],
+      "cached_tokens": [
+        0,
+        2880,
+        2880
+      ],
+      "replies": [
+        "OK BRAVO-1111",
+        "GLOBAL_ANCHOR_CODE = ALPHA-9472-OMEGA, TURN1_CODE = BRAVO-1111, TURN2_CODE = CHARLIE-2159",
+        "ALPHA-9472-OMEGA DELTA-3213"
+      ]
+    },
+    {
+      "cid": 4,
+      "ok": [
+        true,
+        true,
+        true
+      ],
+      "prompt_tokens": [
+        2882,
+        3460,
+        2926
+      ],
+      "cached_tokens": [
+        2320,
+        2880,
+        2880
+      ],
+      "replies": [
+        "OK BRAVO-1148",
+        "ALPHA-9472-OMEGA, BRAVO-1148, CHARLIE-2212",
+        "ALPHA-9472-OMEGA DELTA-3284"
+      ]
+    },
+    {
+      "cid": 5,
+      "ok": [
+        true,
+        true,
+        true
+      ],
+      "prompt_tokens": [
+        2882,
+        3460,
+        2926
+      ],
+      "cached_tokens": [
+        2320,
+        2880,
+        2880
+      ],
+      "replies": [
+        "OK BRAVO-1185",
+        "GLOBAL_ANCHOR_CODE: ALPHA-9472-OMEGA, TURN1_CODE: BRAVO-1185, TURN2_CODE: CHARLIE-2265",
+        "ALPHA-9472-OMEGA DELTA-3355"
+      ]
+    },
+    {
+      "cid": 6,
+      "ok": [
+        true,
+        true,
+        true
+      ],
+      "prompt_tokens": [
+        2882,
+        3460,
+        2926
+      ],
+      "cached_tokens": [
+        2320,
+        2880,
+        2880
+      ],
+      "replies": [
+        "OK BRAVO-1222",
+        "GLOBAL_ANCHOR_CODE ALPHA-9472-OMEGA, TURN1_CODE BRAVO-1222, TURN2_CODE CHARLIE-2318",
+        "ALPHA-9472-OMEGA DELTA-3426"
+      ]
+    },
+    {
+      "cid": 7,
+      "ok": [
+        true,
+        true,
+        true
+      ],
+      "prompt_tokens": [
+        2882,
+        3460,
+        2926
+      ],
+      "cached_tokens": [
+        2320,
+        2880,
+        2880
+      ],
+      "replies": [
+        "OK BRAVO-1259",
+        "GLOBAL_ANCHOR_CODE ALPHA-9472-OMEGA; TURN1_CODE BRAVO-1259; TURN2_CODE CHARLIE-2371",
+        "ALPHA-9472-OMEGA DELTA-3497"
+      ]
+    }
+  ]
+}

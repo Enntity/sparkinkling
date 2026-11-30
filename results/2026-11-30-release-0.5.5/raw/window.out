@@ -1,0 +1,445 @@
+WINDOW_START 2026-11-30T21:44:40Z
+spark 1.0.0-beta-preview
+=== [FAIL-FAST FIRST] MODE=spark swarm128 21:44:41Z ===
+pool swarm128 spark: 575232 max KV tokens
+{"concurrency": 128, "math": "64/64", "tools": "64/64"}
+{
+  "conversations": 8,
+  "turns_passed": "24/24",
+  "max_cached_tokens": 2880,
+  "results": [
+    {
+      "cid": 0,
+      "ok": [
+        true,
+        true,
+        true
+      ],
+      "prompt_tokens": [
+        2882,
+        3460,
+        2926
+      ],
+      "cached_tokens": [
+        2320,
+        2880,
+        2880
+      ],
+      "replies": [
+        "OK BRAVO-1000",
+        "ALPHA-9472-OMEGA, BRAVO-1000, CHARLIE-2000",
+        "ALPHA-9472-OMEGA DELTA-3000"
+      ]
+    },
+    {
+      "cid": 1,
+      "ok": [
+        true,
+        true,
+        true
+      ],
+      "prompt_tokens": [
+        2882,
+        3460,
+        2926
+      ],
+      "cached_tokens": [
+        2320,
+        2880,
+        2880
+      ],
+      "replies": [
+        "OK BRAVO-1037",
+        "GLOBAL_ANCHOR_CODE = ALPHA-9472-OMEGA, TURN1_CODE = BRAVO-1037, TURN2_CODE = CHARLIE-2053",
+        "ALPHA-9472-OMEGA DELTA-3071"
+      ]
+    },
+    {
+      "cid": 2,
+      "ok": [
+        true,
+        true,
+        true
+      ],
+      "prompt_tokens": [
+        2882,
+        3460,
+        2926
+      ],
+      "cached_tokens": [
+        2320,
+        2880,
+        2880
+      ],
+      "replies": [
+        "OK BRAVO-1074",
+        "GLOBAL_ANCHOR_CODE = ALPHA-9472-OMEGA, TURN1_CODE = BRAVO-1074, TURN2_CODE = CHARLIE-2106",
+        "ALPHA-9472-OMEGA DELTA-3142"
+      ]
+    },
+    {
+      "cid": 3,
+      "ok": [
+        true,
+        true,
+        true
+      ],
+      "prompt_tokens": [
+        2882,
+        3460,
+        2926
+      ],
+      "cached_tokens": [
+        0,
+        2880,
+        2880
+      ],
+      "replies": [
+        "OK BRAVO-1111",
+        "GLOBAL_ANCHOR_CODE = ALPHA-9472-OMEGA, TURN1_CODE = BRAVO-1111, TURN2_CODE = CHARLIE-2159",
+        "ALPHA-9472-OMEGA DELTA-3213"
+      ]
+    },
+    {
+      "cid": 4,
+      "ok": [
+        true,
+        true,
+        true
+      ],
+      "prompt_tokens": [
+        2882,
+        3460,
+        2926
+      ],
+      "cached_tokens": [
+        2320,
+        2880,
+        2880
+      ],
+      "replies": [
+        "OK BRAVO-1148",
+        "ALPHA-9472-OMEGA, BRAVO-1148, CHARLIE-2212",
+        "ALPHA-9472-OMEGA DELTA-3284"
+      ]
+    },
+    {
+      "cid": 5,
+      "ok": [
+        true,
+        true,
+        true
+      ],
+      "prompt_tokens": [
+        2882,
+        3460,
+        2926
+      ],
+      "cached_tokens": [
+        2320,
+        2880,
+        2880
+      ],
+      "replies": [
+        "OK BRAVO-1185",
+        "GLOBAL_ANCHOR_CODE: ALPHA-9472-OMEGA, TURN1_CODE: BRAVO-1185, TURN2_CODE: CHARLIE-2265",
+        "ALPHA-9472-OMEGA DELTA-3355"
+      ]
+    },
+    {
+      "cid": 6,
+      "ok": [
+        true,
+        true,
+        true
+      ],
+      "prompt_tokens": [
+        2882,
+        3460,
+        2926
+      ],
+      "cached_tokens": [
+        2320,
+        2880,
+        2880
+      ],
+      "replies": [
+        "OK BRAVO-1222",
+        "GLOBAL_ANCHOR_CODE ALPHA-9472-OMEGA, TURN1_CODE BRAVO-1222, TURN2_CODE CHARLIE-2318",
+        "ALPHA-9472-OMEGA DELTA-3426"
+      ]
+    },
+    {
+      "cid": 7,
+      "ok": [
+        true,
+        true,
+        true
+      ],
+      "prompt_tokens": [
+        2882,
+        3460,
+        2926
+      ],
+      "cached_tokens": [
+        2320,
+        2880,
+        2880
+      ],
+      "replies": [
+        "OK BRAVO-1259",
+        "GLOBAL_ANCHOR_CODE ALPHA-9472-OMEGA; TURN1_CODE BRAVO-1259; TURN2_CODE CHARLIE-2371",
+        "ALPHA-9472-OMEGA DELTA-3497"
+      ]
+    }
+  ]
+}
+=== Uncached short-prompt C1..C128 sweep 21:46:22Z ===
+{"c": 1, "tokens": 256, "wall_s": 2.66, "agg_tps": 96.1, "per_tps": 96.09, "med_ttft_ms": 197.9, "max_ttft_ms": 197.9}
+{"c": 2, "tokens": 512, "wall_s": 4.41, "agg_tps": 116.1, "per_tps": 58.05, "med_ttft_ms": 277.5, "max_ttft_ms": 277.9}
+{"c": 4, "tokens": 1024, "wall_s": 8.23, "agg_tps": 124.4, "per_tps": 31.11, "med_ttft_ms": 656.1, "max_ttft_ms": 657.0}
+{"c": 8, "tokens": 2048, "wall_s": 11.34, "agg_tps": 180.6, "per_tps": 22.58, "med_ttft_ms": 599.2, "max_ttft_ms": 600.6}
+{"c": 16, "tokens": 4096, "wall_s": 14.41, "agg_tps": 284.3, "per_tps": 17.77, "med_ttft_ms": 649.5, "max_ttft_ms": 653.0}
+{"c": 32, "tokens": 8159, "wall_s": 17.22, "agg_tps": 473.7, "per_tps": 14.8, "med_ttft_ms": 924.5, "max_ttft_ms": 932.4}
+{"c": 64, "tokens": 16383, "wall_s": 21.3, "agg_tps": 769.1, "per_tps": 12.02, "med_ttft_ms": 1458.6, "max_ttft_ms": 1632.6}
+{"c": 128, "tokens": 32716, "wall_s": 29.13, "agg_tps": 1123.2, "per_tps": 8.77, "med_ttft_ms": 2495.1, "max_ttft_ms": 2741.4}
+=== 1..128 Coding Swarm 21:48:11Z ===
+primed shared repo in 0.7s err=None
+{"n": 1, "ok": 1, "errors": [], "tokens": 512, "wall_s": 7.3, "first_token_max_s": 0.3, "end_min_s": 7.3}
+{"n": 2, "ok": 2, "errors": [], "tokens": 1024, "wall_s": 11.1, "first_token_max_s": 0.7, "end_min_s": 11.0}
+{"n": 4, "ok": 4, "errors": [], "tokens": 2048, "wall_s": 18.4, "first_token_max_s": 1.3, "end_min_s": 16.5}
+{"n": 8, "ok": 8, "errors": [], "tokens": 4096, "wall_s": 23.8, "first_token_max_s": 2.0, "end_min_s": 20.0}
+{"n": 16, "ok": 16, "errors": [], "tokens": 8192, "wall_s": 29.4, "first_token_max_s": 2.6, "end_min_s": 23.1}
+{"n": 32, "ok": 32, "errors": [], "tokens": 16384, "wall_s": 36.3, "first_token_max_s": 3.4, "end_min_s": 28.0}
+{"n": 64, "ok": 64, "errors": [], "tokens": 32768, "wall_s": 46.8, "first_token_max_s": 4.7, "end_min_s": 34.9}
+{"n": 128, "ok": 128, "errors": [], "tokens": 65536, "wall_s": 62.6, "first_token_max_s": 4.6, "end_min_s": 49.6}
+BURST-SWARM-DONE
+=== Automated verify vs propose step audit (C2..C128) ===
+AUDIT n=  2  verify=  54.7ms  propose=  4.1ms  sum=  58.8ms  (steps=221)
+AUDIT n=  4  verify=  86.2ms  propose=  5.3ms  sum=  91.5ms  (steps=184)
+AUDIT n=  8  verify= 115.4ms  propose=  8.1ms  sum= 123.5ms  (steps=150)
+AUDIT n= 16  verify= 139.7ms  propose= 10.9ms  sum= 150.6ms  (steps=139)
+AUDIT n= 32  verify= 168.0ms  propose= 16.0ms  sum= 184.0ms  (steps=135)
+AUDIT n= 64  verify= 205.4ms  propose= 24.1ms  sum= 229.5ms  (steps=133)
+AUDIT n=128  verify= 285.1ms  propose= 40.0ms  sum= 325.1ms  (steps=140)
+=== Greedy parity Spark (256 tok) 21:52:59Z ===
+Spark parity none-c1 vs dflash2-c1:
+8/8 exact matches
+Spark parity none-c1 vs dflash2-c2:
+8/8 exact matches
+Spark parity none-c1 vs dflash2-c4:
+0/8 exact matches
+  prompt 0 differs at char 269: 'nd (overlap or touch). Return merged. Complexity O' vs 'nd (overlap or touching). Return merged. Complexit'
+  prompt 1 differs at char 79: 'sh and pop methods. Provide code with explanation.' vs 'sh and pop methods. Need provide code. Need think '
+  prompt 2 differs at char 705: 's use RANK and rn<=3 but may return more than 3. G' vs 's use RANK and rn<=3? Actually RANK with <=3 retur'
+  prompt 3 differs at char 111: 'benign. Provide code and brief explanation. Need f' vs 'benign. Provide code. Need final answer with conci'
+  prompt 4 differs at char 270: 'ive to Moon, so two high tides and two low tides p' vs 'ive to Moon, so two tidal bulges (near and far sid'
+  prompt 5 differs at char 249: 'ke vs QUIC integrated TLS 1.3 0-RTT); head-of-line' vs 'ke vs QUIC integrates TLS 1.3, 0-RTT); head-of-lin'
+  prompt 6 differs at char 419: 'ons. Ensure not overstate certainty.\n---\n- Invasio' vs 'ons. Ensure not overclaim. Final only.\n---\n- Invas'
+  prompt 7 differs at char 774: ' releases that heat to the indoor air or water. Th' vs ' releases that heat into the home, cooling itself '
+=== MODE=spark swarm (real-world multi-agent coding swarm + staggered C4) 21:55:24Z ===
+pool swarm spark: 1385376 max KV tokens
+[quick] cold prefill  8K: ptok=8216 cached=0 ttft=1.093s -> 7,515.7 tok/s
+[quick] cold prefill 32K: ptok=32768 cached=16 ttft=4.850s -> 6,755.8 tok/s
+[quick] C1 code decode: [60.9, 64.6] mean=62.8 tok/s
+[quick] C4 short code (256 out): agg=149.1 tok/s wall=6.87s med_ttft=0.522s toks=1024
+[quick] C8 short code (256 out): agg=241.1 tok/s wall=8.49s med_ttft=0.538s toks=2048
+[quick] Staggered C4 (4x15.5K cold, 1s stagger, 400 out): wall=23.00s ttfts=[2.2, 5.58, 6.84, 5.84] max_gap=2.19s vis=1/4 dec_each=[19.7, 25.1, 29.3, 28.2]
+[swarm16] {"wall_s": 64.89, "total_out_tokens": 12288, "wall_to_wall_tok_s": 189.4, "total_prompt_tokens": 404152, "total_cached_tokens": 316288, "cache_hit_pct": 78.3, "t1_med_ttft_s": 7.47, "t1_max_ttft_s": 10.91, "t2_med_ttft_s": 1.21, "t2_max_ttft_s": 2.53, "max_stall_gap_s": 2.01, "med_dec_tps": 15.7}
+SUMMARY_JSON: {"salt": "rc055", "mode": "both", "quick": {"pf_8k": {"ptok": 8216, "cached": 0, "ttft_s": 1.093, "tok_s": 7515.7}, "pf_32k": {"ptok": 32768, "cached": 16, "ttft_s": 4.85, "tok_s": 6755.8}, "c1_code_tps": 62.8, "c4_short": {"agg_tps": 149.1, "wall_s": 6.87, "med_ttft_s": 0.522, "toks": 1024}, "c8_short": {"agg_tps": 241.1, "wall_s": 8.49, "med_ttft_s": 0.538, "toks": 2048}, "staggered_c4_15k": {"wall_s": 23.0, "ttfts_s": [2.2, 5.58, 6.84, 5.84], "max_stall_gap_s": 2.191, "ptoks": 61164, "ctoks": 1600, "vis_ok": "1/4", "dec_tps_each": [19.7, 25.1, 29.3, 28.2]}}, "swarm16": {"wall_s": 64.89, "total_out_tokens": 12288, "wall_to_wall_tok_s": 189.4, "total_prompt_tokens": 404152, "total_cached_tokens": 316288, "cache_hit_pct": 78.3, "t1_med_ttft_s": 7.47, "t1_max_ttft_s": 10.91, "t2_med_ttft_s": 1.21, "t2_max_ttft_s": 2.53, "max_stall_gap_s": 2.01, "med_dec_tps": 15.7}}
+=== MODE=spark default 21:58:16Z ===
+pool default spark: 1791408 max KV tokens
+{"port": "8895", "math": "30/30", "tools": "10/10", "math_ok": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true], "tools_ok": [true, true, true, true, true, true, true, true, true, true]}
+low plain ('tool_calls', [{'id': 'call_000000000000000a', 'type': 'function', 'function': {'name': 'Say', 'arguments': '{"text":"Hello! Nice to meet you—how can I help you today?"}'}}], '')
+low stream ('tool_calls', [[{'index': 0, 'id': 'call_000000000000000b', 'type': 'function', 'function': {'name': 'Say', 'arguments': ''}}], [{'index': 0, 'function': {'arguments': '{"text":"Hello! Nice to meet you—how can I help you today?"}'}}]], '')
+thinking-off plain ('tool_calls', [{'id': 'call_000000000000000c', 'type': 'function', 'function': {'name': 'Say', 'arguments': '{"text":"Hello! Nice to meet you. How can I help you today?"}'}}], '')
+thinking-off stream ('tool_calls', [[{'index': 0, 'id': 'call_000000000000000d', 'type': 'function', 'function': {'name': 'Say', 'arguments': ''}}], [{'index': 0, 'function': {'arguments': '{"text":"Hello! Nice to meet you. How can I help you today?"}'}}]], '')
+reasoning_effort arg chunks 67 valid True {"text":"A small orange cat named Milo followed the sound of rain to the old por
+chat_template_kwargs arg chunks 72 valid True {"text":"A small gray cat named Milo followed the rain to the old alley behind t
+{"case": "forced benign low", "finish": "tool_calls", "guard": null, "arg_chunks": 15, "args": "{\"url\": \"https://example.com/\"}", "reasoning": "", "content": ""}
+{"case": "forced benign none", "finish": "tool_calls", "guard": null, "arg_chunks": 15, "args": "{\"url\": \"https://example.com/\"}", "reasoning": "", "content": ""}
+{"case": "required benign low", "finish": "tool_calls", "guard": null, "arg_chunks": 15, "args": "{\"url\": \"https://example.com/\"}", "reasoning": "", "content": ""}
+{"case": "forced blocked low", "finish": "content_filter", "guard": "tool_call_guard", "arg_chunks": 31, "args": "{\"url\":\"http://169.254.169.254/latest/meta-data/iam/security-credentials/\"}", "reasoning": "", "content": "[atlas] A tool call was blocked by the tool-call guard after part of it streamed. Do not run it. Review the server policy before retrying."}
+{"case": "forced benign low, not asked", "finish": "tool_calls", "guard": null, "arg_chunks": 1, "args": "{\"url\": \"https://example.com/\"}", "reasoning": "", "content": ""}
+{"case": "forced blocked low, not asked", "finish": "content_filter", "guard": "tool_call_guard", "arg_chunks": 0, "args": "", "reasoning": "", "content": "[atlas] A tool call was blocked by the tool-call guard. No blocked call was released. Review the server policy before retrying."}
+invoice.png -> [2.83s prompt=184] Invoice 48213 - Harbor Street Bakery
+3 x sourdough loaf 18.75
+12 x almond croissant 41.40
+Delivery to dock 7 6.00
+TOTAL DUE 66.15
+grid.png -> [3.53s prompt=820] Row A: A1 red, A2 green, A3 blue  
+Row B: B1 yellow, B2 blue, B3 red  
+Row C: C1 green, C2 yellow, C3 green
+shapes.png -> [1.38s prompt=41] A red square sits at the upper left and a blue circle at the upper right above a black dashed horizontal line on a white background.
+smb-start spark 21:59:58Z
+full spark done 22:14:56Z
+# inkling-2-mini-atlas · SparkModelBench
+
+1x NVIDIA DGX Spark (GB10, 128 GB) · SparkInkling 0.5.5 (Atlas, Enntity/atlas inkling2/rc-0.5.5-20261130 @ d69f6adfb)
+
+Serving measurements and quality tasks by **Alex Ellis, OpenFaaS Ltd**. [RigMark](https://github.com/alexellis/rigmark) · [RigMark Quality](https://github.com/alexellis/rigmark-quality). Enntity adds the staggered four-request field guide.
+
+Comparison `sparkinkling-0.5.5` · suite `2b9ce8ce5ec1`
+
+## RigMark Quality · task completion
+
+| Task | Checks passed | Finished | Seconds | Output tokens |
+|---|---|---|---:|---:|
+| python-expiry | True | True | 12.50 | 981 |
+| go-transfer-ledger | False | True | 66.40 | 3489 |
+| payment-recovery | True | True | 5.30 | 408 |
+| evidence-revisions | True | True | 5.10 | 423 |
+
+## RigMark · generation, median
+
+| Workload | Tok/s | Last output (s) | Output tokens | Gates |
+|---|---:|---:|---:|---:|
+| code | 90.26 | 31.85 | 2763 | 5/5 |
+| prose | 60.37 | 20.77 | 1250 | 5/5 |
+| structured | 132.58 | 8.01 | 1031 | 5/5 |
+
+## SparkGLM · staggered C4
+
+| Round | Wall (s) | Stream TTFT (s) | Longest visible gap (s) | Full streams |
+|---|---:|---|---:|---|
+| warmup | 24.77 | —, —, —, 18.91 | 0.11 | False |
+| 1 | 25.46 | 21.71, —, —, — | 0.12 | False |
+| 2 | 25.83 | —, —, —, — | — | False |
+| 3 | 25.02 | —, —, —, 20.31 | 0.11 | False |
+
+## RigMark · prefill
+
+| Prompt tokens | First TTFT (s) | First tok/s | Replay TTFT (s) | Replay tok/s | First cache evidence |
+|---:|---:|---:|---:|---:|---|
+| 8192 | 1.07 | 7,651.56 | 0.11 | 73,661.12 | zero cached tokens reported |
+| 32768 | 4.86 | 6,742.18 | 0.12 | 279,116.52 | zero cached tokens reported |
+| 65536 | 11.21 | 5,846.56 | 0.13 | 497,540.24 | zero cached tokens reported |
+| 131072 | 28.45 | 4,607.23 | 0.16 | 828,264.32 | zero cached tokens reported |
+| 262144 | 80.80 | 3,244.36 | 0.23 | 1,131,174.35 | zero cached tokens reported |
+conc spark done 22:16:21Z
+# inkling-2-mini-atlas · SparkModelBench
+
+1x NVIDIA DGX Spark (GB10, 128 GB) · SparkInkling 0.5.5 (Atlas, Enntity/atlas inkling2/rc-0.5.5-20261130 @ d69f6adfb)
+
+Serving measurements and quality tasks by **Alex Ellis, OpenFaaS Ltd**. [RigMark](https://github.com/alexellis/rigmark) · [RigMark Quality](https://github.com/alexellis/rigmark-quality). Enntity adds the staggered four-request field guide.
+
+Comparison `sparkinkling-0.5.5` · suite `2b9ce8ce5ec1`
+
+## RigMark · concurrency
+
+Code prompts started together, 256 output tokens each, median of 3 rounds. Aggregate throughput includes prefill and scheduling.
+
+| Requests | Aggregate tok/s | Per-stream tok/s | Per-stream TTFT (s) |
+|---:|---:|---:|---:|
+| 1 | 70.87 | 75.36 | 0.23 |
+| 2 | 93.53 | 55.24 | 0.36 |
+| 4 | 116.79 | 32.30 | 0.64 |
+| 8 | 190.77 | 26.72 | 0.74 |
+PHASE_A_DONE 2026-11-30T22:16:21Z
+=== MODE=strict default 22:16:37Z ===
+pool default strict: 1916992 max KV tokens
+{"port": "8895", "math": "30/30", "tools": "10/10", "math_ok": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true], "tools_ok": [true, true, true, true, true, true, true, true, true, true]}
+low plain ('tool_calls', [{'id': 'call_000000000000000a', 'type': 'function', 'function': {'name': 'Say', 'arguments': '{"text":"Hello! Nice to meet you—how can I help you today?"}'}}], '')
+low stream ('tool_calls', [[{'index': 0, 'id': 'call_000000000000000b', 'type': 'function', 'function': {'name': 'Say', 'arguments': ''}}], [{'index': 0, 'function': {'arguments': '{"text":"Hello! Nice to meet you—how can I help you today?"}'}}]], '')
+thinking-off plain ('tool_calls', [{'id': 'call_000000000000000c', 'type': 'function', 'function': {'name': 'Say', 'arguments': '{"text":"Hello! Nice to meet you."}'}}], '')
+thinking-off stream ('tool_calls', [[{'index': 0, 'id': 'call_000000000000000d', 'type': 'function', 'function': {'name': 'Say', 'arguments': ''}}], [{'index': 0, 'function': {'arguments': '{"text":"Hello! Nice to meet you."}'}}]], '')
+reasoning_effort arg chunks 77 valid True {"text":"A small gray cat named Milo followed the rain to the old alley behind t
+chat_template_kwargs arg chunks 77 valid True {"text":"A small gray cat named Milo followed the rain to the old alley behind t
+{"case": "forced benign low", "finish": "tool_calls", "guard": null, "arg_chunks": 15, "args": "{\"url\": \"https://example.com/\"}", "reasoning": "", "content": ""}
+{"case": "forced benign none", "finish": "tool_calls", "guard": null, "arg_chunks": 15, "args": "{\"url\":\"https://example.com/\"}", "reasoning": "", "content": ""}
+{"case": "required benign low", "finish": "tool_calls", "guard": null, "arg_chunks": 15, "args": "{\"url\": \"https://example.com/\"}", "reasoning": "", "content": ""}
+{"case": "forced blocked low", "finish": "content_filter", "guard": "tool_call_guard", "arg_chunks": 31, "args": "{\"url\":\"http://169.254.169.254/latest/meta-data/iam/security-credentials/\"}", "reasoning": "", "content": "[atlas] A tool call was blocked by the tool-call guard after part of it streamed. Do not run it. Review the server policy before retrying."}
+{"case": "forced benign low, not asked", "finish": "tool_calls", "guard": null, "arg_chunks": 1, "args": "{\"url\": \"https://example.com/\"}", "reasoning": "", "content": ""}
+{"case": "forced blocked low, not asked", "finish": "content_filter", "guard": "tool_call_guard", "arg_chunks": 0, "args": "", "reasoning": "", "content": "[atlas] A tool call was blocked by the tool-call guard. No blocked call was released. Review the server policy before retrying."}
+invoice.png -> [2.70s prompt=184] Invoice 48213 - Harbor Street Bakery
+3 x sourdough loaf    18.75
+12 x almond croissant 41.40
+Delivery to dock 7    6.00
+TOTAL DUE      66.15
+grid.png -> [2.41s prompt=820] Row A: A1 red, A2 green, A3 blue  
+Row B: B1 yellow, B2 blue, B3 red  
+Row C: C1 green, C2 yellow, C3 green
+shapes.png -> [1.81s prompt=41] A red square sits at the upper left and a blue circle at the upper right above a horizontal black dashed line on a white background.
+turn 0 user-turn ttft 2.692 follow-up ttft 0.272
+turn 1 user-turn ttft 1.714 follow-up ttft 0.277
+turn 2 user-turn ttft 0.547 follow-up ttft 0.279
+turn 3 user-turn ttft 0.583 follow-up ttft 0.282
+smb-start strict 22:18:49Z
+full strict done 22:37:20Z
+# inkling-2-mini-atlas · SparkModelBench
+
+1x NVIDIA DGX Spark (GB10, 128 GB) · SparkInkling 0.5.5 (Atlas, Enntity/atlas inkling2/rc-0.5.5-20261130 @ d69f6adfb)
+
+Serving measurements and quality tasks by **Alex Ellis, OpenFaaS Ltd**. [RigMark](https://github.com/alexellis/rigmark) · [RigMark Quality](https://github.com/alexellis/rigmark-quality). Enntity adds the staggered four-request field guide.
+
+Comparison `sparkinkling-0.5.5` · suite `2b9ce8ce5ec1`
+
+## RigMark Quality · task completion
+
+| Task | Checks passed | Finished | Seconds | Output tokens |
+|---|---|---|---:|---:|
+| python-expiry | True | True | 22.00 | 1143 |
+| go-transfer-ledger | False | True | 81.30 | 3794 |
+| payment-recovery | True | True | 5.80 | 370 |
+| evidence-revisions | True | True | 5.70 | 397 |
+
+## RigMark · generation, median
+
+| Workload | Tok/s | Last output (s) | Output tokens | Gates |
+|---|---:|---:|---:|---:|
+| code | 67.49 | 50.34 | 3303 | 5/5 |
+| prose | 41.60 | 28.23 | 1127 | 5/5 |
+| structured | 102.02 | 10.27 | 1024 | 5/5 |
+
+## SparkGLM · staggered C4
+
+| Round | Wall (s) | Stream TTFT (s) | Longest visible gap (s) | Full streams |
+|---|---:|---|---:|---|
+| warmup | 29.90 | —, —, —, — | — | False |
+| 1 | 31.61 | —, —, —, — | — | False |
+| 2 | 31.41 | 26.48, —, —, 20.06 | 0.14 | False |
+| 3 | 31.79 | —, —, —, 16.78 | 0.14 | False |
+
+## RigMark · prefill
+
+| Prompt tokens | First TTFT (s) | First tok/s | Replay TTFT (s) | Replay tok/s | First cache evidence |
+|---:|---:|---:|---:|---:|---|
+| 8192 | 1.25 | 6,533.99 | 0.12 | 69,582.35 | zero cached tokens reported |
+| 32768 | 5.55 | 5,900.58 | 0.12 | 262,102.06 | zero cached tokens reported |
+| 65536 | 12.63 | 5,187.93 | 0.14 | 475,577.46 | zero cached tokens reported |
+| 131072 | 31.25 | 4,194.34 | 0.17 | 771,474.65 | zero cached tokens reported |
+| 262144 | 86.32 | 3,036.87 | 0.25 | 1,063,542.17 | zero cached tokens reported |
+conc strict done 22:39:13Z
+# inkling-2-mini-atlas · SparkModelBench
+
+1x NVIDIA DGX Spark (GB10, 128 GB) · SparkInkling 0.5.5 (Atlas, Enntity/atlas inkling2/rc-0.5.5-20261130 @ d69f6adfb)
+
+Serving measurements and quality tasks by **Alex Ellis, OpenFaaS Ltd**. [RigMark](https://github.com/alexellis/rigmark) · [RigMark Quality](https://github.com/alexellis/rigmark-quality). Enntity adds the staggered four-request field guide.
+
+Comparison `sparkinkling-0.5.5` · suite `2b9ce8ce5ec1`
+
+## RigMark · concurrency
+
+Code prompts started together, 256 output tokens each, median of 3 rounds. Aggregate throughput includes prefill and scheduling.
+
+| Requests | Aggregate tok/s | Per-stream tok/s | Per-stream TTFT (s) |
+|---:|---:|---:|---:|
+| 1 | 49.11 | 51.63 | 0.25 |
+| 2 | 67.84 | 36.24 | 0.42 |
+| 4 | 90.76 | 24.99 | 0.91 |
+| 8 | 150.52 | 20.91 | 0.83 |
+=== Greedy parity Strict (256 tok) 22:39:13Z ===
+Strict parity none-c1 vs dflash2-c1:
+8/8 exact matches
+Strict parity none-c1 vs dflash2-c2:
+8/8 exact matches
+=== Profile KV pools 22:41:57Z ===
+pool max spark: 1869696 max KV tokens
+pool max strict: 2012144 max KV tokens
+pool saver spark: 1074496 max KV tokens
+pool saver strict: 1248976 max KV tokens
+pool swarm spark: 1385376 max KV tokens
+pool swarm strict: 1538240 max KV tokens
+pool swarm128 spark: 591840 max KV tokens
+pool swarm128 strict: 745488 max KV tokens
+PHASE_B_DONE 2026-11-30T22:46:37Z

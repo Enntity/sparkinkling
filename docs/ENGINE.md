@@ -3,10 +3,12 @@
 
 SparkInkling runs [Atlas](https://github.com/Atlas-Inf/atlas), built from
 [Enntity/atlas](https://github.com/Enntity/atlas)
-`inkling2/rc-0.5.4-20261130` at
+`inkling2/rc-0.5.5-20261130` at
 the commit pinned in [`install/atlas-source.json`](../install/atlas-source.json):
-`ecae990e6` (tree `3091b9ac`), which builds on `inkling2/rc-0.5.3-20261129`
-(`acf12c081`) with native Blackwell cuBLASLt NVFP4 dense prefill GEMMs and
+`d69f6adfb` (tree `f1da73c3`), which builds on `inkling2/rc-0.5.4-20261130`
+(`ecae990e6`) by keeping batched DFlash2 `ctx_kv_project` active for generic
+DFlash across C2–C128 when NVFP4 context twins and `small_m_gemv` are enabled,
+alongside 0.5.4's native Blackwell cuBLASLt NVFP4 dense prefill GEMMs and
 load-time bucket prewarming, zero-spill `BM=128 x BN=256` NVFP4 MoE prefill
 kernels, fused direct-NVFP4 `wo` flash-prefill epilogue, SMEM-resident
 hybrid-grid `msg_gate_norm`, `MAX_Q=1` `block_res_row_q1`, in-pass Inkling 2
@@ -35,6 +37,19 @@ that let the image's test suite run `the_baked_attestation_reproduces_from_the_t
 for this one-model build instead of skipping it. The build fetches by commit.
 
 ## What the branch adds
+
+**Batched DFlash2 context projection across C2–C128 (0.5.5).** Fixes a
+regression in 0.5.4 where enabling `dense_gemv_tc` (`small_m_gemv`) and NVFP4
+context twins (`ctx_q4`) hit a Lightning serial-parity guard in
+`batched_ctx.rs`, serializing `precompute_ctx_kv` once per active sequence
+instead of batching all `B` sequences' newly accepted context tokens into one
+`fc + fused_kv` projection and one `ctx_kv_scatter` launch. 0.5.5 keeps batched
+`ctx_kv_project` active for generic DFlash (`!native_batch_authoritative`,
+`pending.len() >= 2`), taking the NVFP4 skinny path up to 32 combined rows and
+one `cuBLASLt` BF16 GEMM above while leaving C1 and Lightning's native parity
+gate untouched — cutting C128 `propose` from `64.2` to `40.0 ms/step` and
+lifting 128-agent sustained throughput to **1,204.0 tok/s** (**1,324.6 tok/s**
+5s peak, **1,046.5 tok/s** wall-to-wall).
 
 **Blackwell NVFP4 prefill, BM128xBN256 MoE, in-pass tail checkpointing, and DFlash2 NVFP4 twins (0.5.4).**
 Moves Spark prefill dense projections (`wq/wk/wv/wr/gate` and `wo`) onto native

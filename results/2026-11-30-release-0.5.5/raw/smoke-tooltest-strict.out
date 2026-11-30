@@ -1,0 +1,4 @@
+low plain ('tool_calls', [{'id': 'call_000000000000000a', 'type': 'function', 'function': {'name': 'Say', 'arguments': '{"text":"Hello! Nice to meet you—how can I help you today?"}'}}], '')
+low stream ('tool_calls', [[{'index': 0, 'id': 'call_000000000000000b', 'type': 'function', 'function': {'name': 'Say', 'arguments': ''}}], [{'index': 0, 'function': {'arguments': '{"text":"Hello! Nice to meet you—how can I help you today?"}'}}]], '')
+thinking-off plain ('tool_calls', [{'id': 'call_000000000000000c', 'type': 'function', 'function': {'name': 'Say', 'arguments': '{"text":"Hello! Nice to meet you."}'}}], '')
+thinking-off stream ('tool_calls', [[{'index': 0, 'id': 'call_000000000000000d', 'type': 'function', 'function': {'name': 'Say', 'arguments': ''}}], [{'index': 0, 'function': {'arguments': '{"text":"Hello! Nice to meet you."}'}}]], '')
