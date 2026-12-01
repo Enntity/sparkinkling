@@ -2,41 +2,45 @@
 # Limitations
 
 What to know before relying on SparkInkling, on one DGX Spark. This page
-describes 0.5.2. Figures are from SparkModelBench on one Spark: the 0.5.2 run
-([`results/2026-11-29-release-0.5.2`](../results/2026-11-29-release-0.5.2/RESULT.md))
+describes 0.5.5. Figures are from SparkModelBench on one Spark: the 0.5.5 run
+([`results/2026-11-30-release-0.5.5`](../results/2026-11-30-release-0.5.5/RESULT.md))
 and vLLM and knapcio's recipe beside it
 ([`results/2026-11-27-smb-competitors`](../results/2026-11-27-smb-competitors/RESULT.md)),
 unless they name an earlier release or development build.
 
 ## Speed
 
-- **knapcio's SGLang recipe still leads single-stream and C8 RigMark.** On the
-  same Spark,
+- **knapcio's SGLang recipe still leads long-form code/structured decode and
+  C2–C8 short-code RigMark.** On the same Spark,
   [knapcio/Inkling-2-Mini-1x-DGX-Spark](https://github.com/knapcio/Inkling-2-Mini-1x-DGX-Spark)
-  v2.9.7 decodes code at 97.8 tok/s, prose at 59.7 and structured output at
-  147.7 (Spark 0.5.2: 89.8, 58.3, 135.1), prefills 32K at 5,399 tok/s (Spark
-  4,882) and reaches 68.9 / 99.2 / 152.0 / 243.4 tok/s at 1/2/4/8 requests
-  (Spark 0.5.2: 64.2 / 85.1 / 113.2 / 176.0). Spark 0.5.2 now leads vLLM +
-  DSpark across every decode workload, prefill depth, and concurrency level C1
-  through C8, starts cached prompts 12x sooner than knapcio, serves 1M-token
-  context, and scales batched drafting to 128 agents (`swarm128`: 1,130 tok/s
-  sustained, pure BF16 KV).
-- **Exactness boundary at high concurrency.** C1-C4 verify keeps the bit-exact
-  decode path (`8/8` exact greedy parity in Spark and Strict); above four
-  concurrent requests, batched verify takes grouped W4A4/W8A8 MoE and
-  tensor-core `flash_decode` for throughput. At 128 concurrent agents on
-  `swarm128`, Spark answered `64/64` math and `64/64` tool-calling prompts
-  accurately, though greedy text above C4 is not bit-identical to serial C1
-  decode.
+  v2.9.7 decodes code at 97.8 tok/s and structured output at 147.7 (Spark
+  0.5.5: 90.3, 132.6) and reaches 99.2 / 152.0 / 243.4 tok/s at 2/4/8 short-code
+  requests (Spark 0.5.5: 93.5 / 116.8 / 190.8). Spark 0.5.5 leads knapcio at
+  **every cold prefill depth** (`7,652` vs `5,818` at 8K, `6,742` vs `5,399` at
+  32K, `4,607` vs `3,973` at 128K, `3,244` vs `2,815` at 256K — even Strict
+  leads knapcio at every depth), leads prose decode (`60.4` vs `59.7`) and C1
+  short-code (`70.9` vs `68.9`), starts cached prompts 14x–20x sooner (`0.12 s`
+  at 32K, `0.23 s` at 256K), serves 1M-token context, leads vLLM + DSpark
+  everywhere, and scales batched drafting to 128 agents (`swarm128`: `1,204`
+  tok/s sustained / `1,325` tok/s 5s peak, pure BF16 KV).
+- **Exactness boundary at high concurrency.** Greedy `dflash2` vs `none` text
+  matches `8/8` identically at C1 and C2 in both Spark and Strict. At C4 in
+  Spark (`swarm128`), batched decode attention split-K rounding and
+  `skinny_w4a16` 16-row tiles produce minor wording differences vs serial C1
+  decode, and above four concurrent requests batched verify switches to grouped
+  W4A4/W8A8 MoE and tensor-core `flash_decode` for throughput. Functional
+  accuracy remains `64/64` math and `64/64` tool calls in one 128-way burst and
+  `24/24` multi-turn SWA-KV resume turns.
 - **Drafts help prose little.** The target accepts about one draft in two on
   prose. Strict keeps drafting there (a block that accepts one token is worth
-  it against Strict's slower plain step), and in 0.5.0 its prose decode rose
-  from 35.3 to 39.6 tok/s (RigMark 1.1.0); Spark turns drafts off on prose, and its prose lead over
-  vLLM comes from its weights, not from drafts.
-- **Strict is slightly behind vLLM's drafter on code and structured
-  output**: 68.7 against 70.8 tok/s on code and 102.3 against 104.3 on
-  structured output, and behind it at two, four and eight requests. It leads
-  vLLM on prose (40.2 against 31.1), at one request and in prefill.
+  it against Strict's slower plain step), reaching 41.6 tok/s in 0.5.5; Spark
+  turns drafts off on prose, and its prose lead over vLLM and knapcio comes
+  from its weights, not from drafts.
+- **Strict trails vLLM's drafter slightly on long code/structured decode and
+  C2–C8 short-code**: 67.5 against 70.8 tok/s on code, 102.0 against 104.3 on
+  structured output, and 67.8 / 90.8 / 150.5 against 69.2 / 106.6 / 156.4 at
+  2/4/8 requests. It leads vLLM on prose (41.6 against 31.1), at one request
+  (49.1 against 43.6) and by ~2x in prefill across every depth.
 - **There is no thinking-off mode.** Inkling 2 Mini always reasons a little:
   `chat_template_kwargs.enable_thinking: false` is read as reasoning effort
   `none`, at which the model still reasons and SparkInkling streams none of
@@ -51,11 +55,11 @@ unless they name an earlier release or development build.
 ## Fidelity
 
 - **Text with drafts matched text without them in our check, not by proof.**
-  A verify run attends exactly as a decode row does, and on 8 prompts of 320
-  tokens (4 code, 4 prose, reasoning low) greedy text on the release image
-  with the drafter on, at one, two and four requests, was identical to one
-  request with it off, in both modes. That is a small sample;
-  `DRAFTER=none` remains the way to rule the drafter out.
+  On 8 prompts of 256 tokens (reasoning low), greedy text on the 0.5.5 release
+  image with the drafter on matched one request with it off `8/8` at one and
+  two requests in both modes (at C4+, batched split-K attention and tile
+  reductions can differ in wording). That is a small sample; `DRAFTER=none`
+  remains the way to rule the drafter out.
 - **Expert inputs in decode are BF16.** The checkpoint declares its experts'
   inputs quantized (NVFP4 rows for layers 0-19, MXFP8 rows for 20-23). Prefill
   follows that; decode and verify rows (fewer than 16 at once) give the
@@ -105,16 +109,16 @@ unless they name an earlier release or development build.
 - **KV is about 32 KiB a token** (the 8 global layer visits; the 40
   sliding-window visits keep only their last 1,024 tokens), so one Spark holds
   the model's 1M-token context. `default`, `max` and `saver` accept requests
-  of up to 1,048,576 tokens over pools of about 1.09M (`saver`, Spark mode)
-  to 2.05M tokens (`max`, Strict), and `swarm` up to 131,072: no profile holds
-  two full-length requests at once, and requests the pool cannot hold wait
-  for blocks. The `max`, `saver` and `swarm` pools are estimates from the
-  engine's budget arithmetic, not read from a running server. The 1M-token
-  recall check is one prompt (a code a third of the way into 1,032,929
-  tokens, Spark mode), not a long-context benchmark.
-- **A 1M-token prompt is slow**: about 21 minutes to answer (1,253 s) (attention over
-  the 8 global visits grows with the square of the context), and decode at
-  that length reads about 32 GiB of KV a token.
+  of up to 1,048,576 tokens over measured pools of 1.07M (`saver`, Spark) to
+  2.01M tokens (`max`, Strict), and `swarm`/`swarm128` up to 131,072 tokens
+  (592K–1.54M tokens across modes): no profile holds two full-length 1M-token
+  requests at once, and requests the pool cannot hold wait for blocks. The
+  1M-token recall check is one prompt (a code a third of the way into 1,032,929
+  tokens, Spark mode, 0.5.0 candidate), not a long-context benchmark.
+- **A 1M-token prompt is slow**: attention over the 8 global visits grows with
+  the square of the context (256K cold prefill takes ~81 s in Spark 0.5.5; the
+  0.5.0 1M-token recall check took 1,253 s), and decode at 1M reads about
+  32 GiB of KV a token.
 - **No disk tier for the prefix cache.** 0.4.x could keep evicted prefix-cache
   KV on disk (`PREFIX_CACHE_DIR`); the engine's disk tier needs full-length KV,
   which would cost 1M-token context, so 0.5.0 removed the setting. A
@@ -126,10 +130,11 @@ unless they name an earlier release or development build.
 - **A host that runs out of memory hangs** instead of killing a process (GB10
   memory is shared with the host). The container is capped at 114 GiB; keep
   builds and other models off the Spark while it serves, or use `saver`.
-- **Cold prefill is about 3,280 tok/s**: a 32K-token prompt waits about 10 s
-  before its first token. A replayed or extended prompt resumes from the
-  prefix cache (about 0.15 s to the first token for an immediate 32K
-  replay).
+- **Long cold prefills are still compute/attention-bound**: in Spark 0.5.5, a
+  32K-token cold prompt takes ~4.9 s (`6,742 tok/s`), 128K takes ~28.5 s
+  (`4,607 tok/s`), and 256K takes ~80.8 s (`3,244 tok/s`). A replayed or
+  extended prompt resumes from the prefix cache (`0.12 s` at 32K, `0.23 s` at
+  256K).
 
 ## Serving
 
