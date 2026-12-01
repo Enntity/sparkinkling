@@ -4,13 +4,44 @@
 From 0.5.1, SparkInkling is measured with
 [SparkModelBench](https://github.com/enntity/sparkmodelbench), currently pinned
 here as [`bench/sparkmodelbench`](../bench/sparkmodelbench) at `144d125`
-(0.5.1–0.5.5 results below were measured at `2b9ce8c`). It runs
+(0.5.1–0.5.6 and 2026-12-01 competitor results below were measured at `2b9ce8c`). It runs
 [RigMark](https://github.com/alexellis/rigmark) (protocol 1.3.0) and
 [RigMark Quality](https://github.com/alexellis/rigmark-quality) (temporarily
 pinned to `Enntity/rigmark-quality@452be9d` for
 [alexellis/rigmark-quality#8](https://github.com/alexellis/rigmark-quality/pull/8))
 by Alex Ellis, OpenFaaS Ltd (MIT), with fixed settings, and adds Enntity's
 staggered four-request field guide. Its README describes every lane.
+
+## Results (0.5.6 & 2026-12-01 competitors, SparkModelBench + swarm suites)
+
+From [`results/2026-12-01-release-0.5.6`](../results/2026-12-01-release-0.5.6/RESULT.md)
+(the 0.5.6 release image `7912e49a6796`, default profile and DFlash2 drafter)
+and the same-day head-to-head run against the top two 1× DGX Spark competitors
+([`results/2026-12-01-competitors`](../results/2026-12-01-competitors/RESULT.md)):
+`Alexintosh/Frankengine` (`c56083ff`, flagship FP8 preset — **lossy** FP8
+KV/dense + NVFP4 LM head) and `knapcio/Inkling-2-Mini-1x-DGX-Spark` (`v2.9.8` @
+`426bc92`, SGLang + DFlash2 + overlays — lossless text default `MM=0`), all on
+the same Spark with nothing else serving.
+
+| Engine / Mode | Code decode | Prose decode | Structured | Cold prefill 8K / 32K / 64K / 128K / 256K | Code aggregate C1 / C2 / C4 / C8 | Gates | Quality |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Spark 0.5.6 | 90.4 | 60.1 | 133.5 | **7,684 / 6,772 / 5,859 / 4,612 / 3,249** | 65.9 / 95.1 / 116.7 / 189.7 | 15/15 | 3/4 |
+| Strict 0.5.6 | 67.0 | 41.3 | 103.1 | 6,599 / 5,938 / 5,224 / 4,210 / 3,033 | 46.8 / 67.3 / 89.2 / 154.5 | 15/15 | 3/4 |
+| Frankengine FP8 *(lossy)* | **107.7** | **70.3** | **156.2** | 404 *(chat: 6,605 / 6,771 @8K/32K)* | **81.0** / 78.4 / 124.6 / 215.7 | 14/15 | 3/4 |
+| knapcio v2.9.8 *(lossless)* | 98.1 | 60.4 | 148.2 | 5,771 / 5,440 / 4,843 / 3,936 / 2,795 | 69.4 / **99.1 / 151.3 / 244.1** | 15/15 | 3/4 |
+
+On the real-world multi-agent coding swarm (`swarm16`, 16 agents × 2 turns,
+404K prompt tokens) and shared-repo coding bursts (`burst_swarm128.py`, C16–C128),
+SparkInkling `0.5.6` (`swarm`: 48 live / 96 warm pins / `1.59M` BF16 KV;
+`swarm128`: 128 live / 64 warm pins / `1.02M` BF16 KV) leads both competitors
+across the board: `swarm16` in **62.26 s** (`1.33 s` Turn-2 TTFT) vs `64.94 s`
+(`1.60 s`) for knapcio and `102.34 s` (`30.23 s`) for Frankengine; C48 burst in
+**43.0 s** (`704.2 tok/s` sustained) vs `57.0 s` knapcio and `67.1 s`
+Frankengine; C128 burst in **64.3 s** (**1,018.8 tok/s** wall-to-wall /
+**1,186.0** sustained / **1,325.1** 5s peak, `5.6 s` max TTFT) vs `154.9 s`
+knapcio (`123.7 s` TTFT) and HTTP `503` on Frankengine flagship (`117.1 s`
+tuned `128×8K` FP8 rings); and **1,134.2 tok/s** uncached short C128 vs
+`703.6 tok/s` for knapcio.
 
 ## Results (0.5.5, SparkModelBench)
 

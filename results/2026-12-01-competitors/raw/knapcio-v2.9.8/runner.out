@@ -1,0 +1,122 @@
+KNAPCIO_SUITE_START 2026-12-01T16:22:49Z
+=== Boot KV pool info ===
+[inkling_prologue] enabled: SWA prefill K conv + L2 clip and V conv + value norm fused (bit-identical to the stock conv + clip / RMSNorm)
+[inkling_attn pid=136] enabled prefill_swa prefill_global
+[inkling_prologue] enabled: SWA prefill K conv + L2 clip and V conv + value norm fused (bit-identical to the stock conv + clip / RMSNorm)
+[inkling_attn pid=138] enabled prefill_swa prefill_global
+[2026-12-01 16:18:01 PID137] Use sliding window memory pool. full_layer_tokens=2171904, swa_layer_tokens=80256
+[2026-12-01 16:18:02 PID137] Mamba Cache is allocated. max_mamba_cache_size: 512, conv_state size: 1.20GB, ssm_state size: 0.00GB intermediate_ssm_state_cache size: 0.00GB intermediate_conv_window_cache size: 0.92GB 
+[2026-12-01 16:18:02 PID137] Warmed fused Mamba slot copy kernel in 99.609 ms
+[2026-12-01 16:18:04 PID137] Full (packed) KV Cache is allocated. dtype: torch.bfloat16, #tokens: 2171904, K size: 50.30 GB, V size: 0.00 GB
+[2026-12-01 16:18:06 PID137] SWA KV Cache is allocated. dtype: torch.bfloat16, #tokens: 80256, K size: 6.13 GB, V size: 6.13 GB
+[2026-12-01 16:18:06 PID137] SWAKVPool mem usage: 62.56 GB, swa size: 80256, full size: 2171904
+[2026-12-01 16:18:06 PID137] Memory pool end. avail mem=20.24 GB
+[2026-12-01 16:18:06 PID137] KV Cache is allocated. dtype: torch.bfloat16, #tokens: 113024, K size: 1.08 GB, V size: 1.08 GB
+[2026-12-01 16:18:06 PID137] Memory pool end. avail mem=18.13 GB
+[2026-12-01 16:18:06 PID137] DFLASH draft KV ring: 2304 rows per request per rank (2304 positions), 49 req_to_token rows, draft pool 113024 rows.
+[inkling_attn pid=137] first gated SWA prefill launch (8192 rows)
+[2026-12-01 16:22:01 PID137] max_total_num_tokens=2171904, chunked_prefill_size=8192, max_prefill_tokens=8192, max_running_requests=48, context_len=270336, available_gpu_mem=8.56 GB
+[2026-12-01 16:22:01 PID137] Init Unified Radix Cache. Components: (<ComponentType.FULL: 0>, <ComponentType.SWA: 1>, <ComponentType.MAMBA: 2>). Tree Core: RustUnifiedTreeCore
+[2026-12-01 16:22:01 PID137] Tree cache initialized: source=default impl=UnifiedRadixCache hybrid_swa=True hybrid_ssm=True hicache_attached=False
+[2026-12-01 16:22:05 PID137] Prefill batch, #new-seq: 1, #new-token: 6, #cached-token: 0, full token usage: 0.00, window_1023 token usage: 0.00, mamba usage: 0.01, #running-req: 0, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 1.55
+[2026-12-01 16:22:07 PID137] Prefill batch, #new-seq: 1, #new-token: 28, #cached-token: 0, full token usage: 0.00, window_1023 token usage: 0.01, mamba usage: 0.01, #running-req: 1, #queue-req: 0, #pending-token: 0, cuda graph: True, input throughput (token/s): 12.14
+=== 1. Task probe (30 math + 10 tools) 16:22:49Z ===
+{"port": "8000", "math": "30/30", "tools": "10/10", "math_ok": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true], "tools_ok": [true, true, true, true, true, true, true, true, true, true]}
+=== 2. SparkModelBench full 16:23:20Z ===
+smb-full done 16:39:53Z
+# inkling-2-mini · SparkModelBench
+
+1x NVIDIA DGX Spark (GB10, 128 GB) · knapcio/Inkling-2-Mini-1x-DGX-Spark v2.9.8 @ 426bc92 (SGLang + DFlash2 + import-time speed overlays, MM=0 text default)
+
+Serving measurements and quality tasks by **Alex Ellis, OpenFaaS Ltd**. [RigMark](https://github.com/alexellis/rigmark) · [RigMark Quality](https://github.com/alexellis/rigmark-quality). Enntity adds the staggered four-request field guide.
+
+Comparison `knapcio-v2.9.8-dflash2` · suite `2b9ce8ce5ec1`
+
+## RigMark Quality · task completion
+
+| Task | Checks passed | Finished | Seconds | Output tokens |
+|---|---|---|---:|---:|
+| python-expiry | True | True | 15.60 | 1031 |
+| go-transfer-ledger | False | True | 67.80 | 4193 |
+| payment-recovery | True | True | 4.40 | 392 |
+| evidence-revisions | True | True | 4.90 | 421 |
+
+## RigMark · generation, median
+
+| Workload | Tok/s | Last output (s) | Output tokens | Gates |
+|---|---:|---:|---:|---:|
+| code | 98.13 | 36.43 | 3613 | 5/5 |
+| prose | 60.35 | 22.10 | 1290 | 5/5 |
+| structured | 148.15 | 7.10 | 1022 | 5/5 |
+
+## SparkGLM · staggered C4
+
+| Round | Wall (s) | Stream TTFT (s) | Longest visible gap (s) | Full streams |
+|---|---:|---|---:|---|
+| warmup | 22.20 | 11.00, 10.00, 9.00, 8.00 | 0.12 | False |
+| 1 | 22.76 | 10.87, 9.87, 8.87, 7.87 | — | False |
+| 2 | 21.93 | 10.88, 9.88, 8.88, 7.88 | — | False |
+| 3 | 23.02 | 10.78, 9.78, 8.78, 7.78 | — | False |
+
+## RigMark · prefill
+
+| Prompt tokens | First TTFT (s) | First tok/s | Replay TTFT (s) | Replay tok/s | First cache evidence |
+|---:|---:|---:|---:|---:|---|
+| 8192 | 1.42 | 5,771.20 | 1.42 | 5,770.90 | unverified |
+| 32768 | 6.02 | 5,439.51 | 1.69 | 19,445.88 | unverified |
+| 65536 | 13.53 | 4,842.64 | 2.05 | 32,037.43 | unverified |
+| 131072 | 33.30 | 3,936.42 | 2.88 | 45,562.21 | unverified |
+| 262144 | 93.78 | 2,795.27 | 4.64 | 56,494.75 | unverified |
+=== 3. SparkModelBench concurrency 16:39:53Z ===
+smb-conc done 16:41:06Z
+# inkling-2-mini · SparkModelBench
+
+1x NVIDIA DGX Spark (GB10, 128 GB) · knapcio/Inkling-2-Mini-1x-DGX-Spark v2.9.8 @ 426bc92 (SGLang + DFlash2 + import-time speed overlays, MM=0 text default)
+
+Serving measurements and quality tasks by **Alex Ellis, OpenFaaS Ltd**. [RigMark](https://github.com/alexellis/rigmark) · [RigMark Quality](https://github.com/alexellis/rigmark-quality). Enntity adds the staggered four-request field guide.
+
+Comparison `knapcio-v2.9.8-dflash2` · suite `2b9ce8ce5ec1`
+
+## RigMark · concurrency
+
+Code prompts started together, 256 output tokens each, median of 3 rounds. Aggregate throughput includes prefill and scheduling.
+
+| Requests | Aggregate tok/s | Per-stream tok/s | Per-stream TTFT (s) |
+|---:|---:|---:|---:|
+| 1 | 69.37 | 73.16 | 0.20 |
+| 2 | 99.12 | 52.80 | 0.26 |
+| 4 | 151.31 | 42.61 | 0.39 |
+| 8 | 244.05 | 34.60 | 0.42 |
+=== 4. Real-world coding swarm & staggered C4 (swarm_real_bench.py) 16:41:06Z ===
+[quick] cold prefill  8K: ptok=8216 cached=0 ttft=1.467s -> 5,601.2 tok/s
+[quick] cold prefill 32K: ptok=32768 cached=0 ttft=6.016s -> 5,447.3 tok/s
+[quick] C1 code decode: [83.3, 69.2] mean=76.2 tok/s
+[quick] C4 short code (256 out): agg=193.6 tok/s wall=5.29s med_ttft=0.325s toks=1024
+[quick] C8 short code (256 out): agg=277.0 tok/s wall=7.39s med_ttft=0.421s toks=2048
+[quick] Staggered C4 (4x15.5K cold, 1s stagger, 400 out): wall=21.10s ttfts=[10.66, 9.65, 8.65, 7.65] max_gap=0.18s vis=4/4 dec_each=[41.2, 38.3, 39.9, 40.8]
+[swarm16] {"wall_s": 64.94, "total_out_tokens": 12288, "wall_to_wall_tok_s": 189.2, "total_prompt_tokens": 403304, "total_cached_tokens": 0, "cache_hit_pct": 0.0, "t1_med_ttft_s": 13.24, "t1_max_ttft_s": 15.49, "t2_med_ttft_s": 1.6, "t2_max_ttft_s": 2.21, "max_stall_gap_s": 1.85, "med_dec_tps": 17.2}
+SUMMARY_JSON: {"salt": "comp056", "mode": "both", "quick": {"pf_8k": {"ptok": 8216, "cached": 0, "ttft_s": 1.467, "tok_s": 5601.2}, "pf_32k": {"ptok": 32768, "cached": 0, "ttft_s": 6.016, "tok_s": 5447.3}, "c1_code_tps": 76.2, "c4_short": {"agg_tps": 193.6, "wall_s": 5.29, "med_ttft_s": 0.325, "toks": 1024}, "c8_short": {"agg_tps": 277.0, "wall_s": 7.39, "med_ttft_s": 0.421, "toks": 2048}, "staggered_c4_15k": {"wall_s": 21.1, "ttfts_s": [10.66, 9.65, 8.65, 7.65], "max_stall_gap_s": 0.178, "ptoks": 61164, "ctoks": 1600, "vis_ok": "4/4", "dec_tps_each": [41.2, 38.3, 39.9, 40.8]}}, "swarm16": {"wall_s": 64.94, "total_out_tokens": 12288, "wall_to_wall_tok_s": 189.2, "total_prompt_tokens": 403304, "total_cached_tokens": 0, "cache_hit_pct": 0.0, "t1_med_ttft_s": 13.24, "t1_max_ttft_s": 15.49, "t2_med_ttft_s": 1.6, "t2_max_ttft_s": 2.21, "max_stall_gap_s": 1.85, "med_dec_tps": 17.2}}
+=== 5. Coding swarm bursts C1..C128 (48 running + SGLang queue) 16:43:07Z ===
+primed shared repo in 0.8s err=None
+{"n": 1, "ok": 1, "errors": [], "tokens": 512, "wall_s": 6.3, "first_token_max_s": 0.6, "end_min_s": 6.3}
+{"n": 2, "ok": 2, "errors": [], "tokens": 1024, "wall_s": 10.7, "first_token_max_s": 1.0, "end_min_s": 10.5}
+{"n": 4, "ok": 4, "errors": [], "tokens": 2048, "wall_s": 15.9, "first_token_max_s": 1.8, "end_min_s": 11.9}
+{"n": 8, "ok": 8, "errors": [], "tokens": 4096, "wall_s": 22.1, "first_token_max_s": 3.2, "end_min_s": 17.8}
+{"n": 16, "ok": 16, "errors": [], "tokens": 8192, "wall_s": 32.0, "first_token_max_s": 6.2, "end_min_s": 24.1}
+{"n": 32, "ok": 32, "errors": [], "tokens": 16384, "wall_s": 44.2, "first_token_max_s": 11.8, "end_min_s": 33.1}
+{"n": 48, "ok": 48, "errors": [], "tokens": 24576, "wall_s": 57.0, "first_token_max_s": 17.5, "end_min_s": 45.5}
+{"n": 64, "ok": 64, "errors": [], "tokens": 32768, "wall_s": 85.1, "first_token_max_s": 58.7, "end_min_s": 43.1}
+{"n": 128, "ok": 128, "errors": [], "tokens": 65536, "wall_s": 154.9, "first_token_max_s": 123.7, "end_min_s": 42.6}
+BURST-SWARM-DONE
+=== 6. Uncached short-prompt C1..C128 sweep 16:50:20Z ===
+{"c": 1, "ok": 1, "tokens": 256, "wall_s": 2.44, "agg_tps": 105.0, "per_tps": 105.01, "med_ttft_ms": 183.5, "max_ttft_ms": 183.5}
+{"c": 2, "ok": 2, "tokens": 512, "wall_s": 3.76, "agg_tps": 136.1, "per_tps": 68.03, "med_ttft_ms": 219.9, "max_ttft_ms": 220.2}
+{"c": 4, "ok": 4, "tokens": 1024, "wall_s": 6.83, "agg_tps": 149.9, "per_tps": 37.46, "med_ttft_ms": 254.6, "max_ttft_ms": 255.3}
+{"c": 8, "ok": 8, "tokens": 2048, "wall_s": 8.77, "agg_tps": 233.6, "per_tps": 29.2, "med_ttft_ms": 277.8, "max_ttft_ms": 278.4}
+{"c": 16, "ok": 16, "tokens": 4096, "wall_s": 11.24, "agg_tps": 364.4, "per_tps": 22.77, "med_ttft_ms": 511.4, "max_ttft_ms": 512.3}
+{"c": 32, "ok": 32, "tokens": 8133, "wall_s": 39.93, "agg_tps": 203.7, "per_tps": 6.37, "med_ttft_ms": 25261.3, "max_ttft_ms": 25270.4}
+{"c": 48, "ok": 48, "tokens": 12269, "wall_s": 18.06, "agg_tps": 679.3, "per_tps": 14.15, "med_ttft_ms": 785.8, "max_ttft_ms": 789.6}
+{"c": 64, "ok": 64, "tokens": 16371, "wall_s": 26.73, "agg_tps": 612.3, "per_tps": 9.57, "med_ttft_ms": 925.5, "max_ttft_ms": 13968.7}
+{"c": 128, "ok": 128, "tokens": 32501, "wall_s": 46.19, "agg_tps": 703.6, "per_tps": 5.5, "med_ttft_ms": 14443.1, "max_ttft_ms": 34459.3}
+MEM[knapcio-end] MemAvailable=8.88 GiB
+KNAPCIO_SUITE_DONE 2026-12-01T16:53:06Z

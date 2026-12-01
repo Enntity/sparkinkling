@@ -1,0 +1,18 @@
+Starting concurrency
+concurrency/1: 3 rounds of code
+  1: aggregate 48.7 tok/s, median stream 51.2 tok/s
+  2: aggregate 46.8 tok/s, median stream 49.0 tok/s
+  3: aggregate 46.7 tok/s, median stream 48.9 tok/s
+concurrency/2: 3 rounds of code
+  1: aggregate 72.1 tok/s, median stream 39.3 tok/s
+  2: aggregate 67.0 tok/s, median stream 36.4 tok/s
+  3: aggregate 67.3 tok/s, median stream 35.6 tok/s
+concurrency/4: 3 rounds of code
+  1: aggregate 89.2 tok/s, median stream 23.9 tok/s
+  2: aggregate 87.5 tok/s, median stream 24.2 tok/s
+  3: aggregate 92.9 tok/s, median stream 26.0 tok/s
+concurrency/8: 3 rounds of code
+  1: aggregate 154.5 tok/s, median stream 21.3 tok/s
+  2: aggregate 151.1 tok/s, median stream 21.2 tok/s
+  3: aggregate 162.0 tok/s, median stream 21.8 tok/s
+/home/enntitysparkadmin/ink-opt/r056/smb-strict-concurrency/result.json

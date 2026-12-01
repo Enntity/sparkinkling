@@ -1,0 +1,128 @@
+{
+  "requests": [
+    {
+      "stream": 0,
+      "scheduled_s": 0,
+      "start_s": 0.0001727510243654251,
+      "events": [],
+      "usage": {
+        "prompt_tokens": 15472,
+        "completion_tokens": 400,
+        "total_tokens": 15872,
+        "prompt_tokens_details": {
+          "cached_tokens": 16,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 399,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 247,
+          "rejected_prediction_tokens": 0
+        },
+        "time_to_first_token_ms": 2482.603392,
+        "response_token/s": 14.548022461481336
+      },
+      "done": true,
+      "prompt_sha256": "bdf4f9464f6b69aa3f1ef1229360d258fb038ae3998855c93cdb058417d62976",
+      "finish_reason": "length",
+      "end_s": 29.938594533130527,
+      "ttft_s": null,
+      "max_visible_gap_s": null,
+      "complete": false
+    },
+    {
+      "stream": 1,
+      "scheduled_s": 1,
+      "start_s": 1.0004737749695778,
+      "events": [],
+      "usage": {
+        "prompt_tokens": 15475,
+        "completion_tokens": 400,
+        "total_tokens": 15875,
+        "prompt_tokens_details": {
+          "cached_tokens": 32,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 399,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 230,
+          "rejected_prediction_tokens": 0
+        },
+        "time_to_first_token_ms": 5052.35726,
+        "response_token/s": 16.91185486853317
+      },
+      "done": true,
+      "prompt_sha256": "f816c6c7218d5c2610445c27271012af5012551ade2c6ede0ffa1c93183a534d",
+      "finish_reason": "length",
+      "end_s": 31.27194817829877,
+      "ttft_s": null,
+      "max_visible_gap_s": null,
+      "complete": false
+    },
+    {
+      "stream": 2,
+      "scheduled_s": 2,
+      "start_s": 2.0004176632501185,
+      "events": [],
+      "usage": {
+        "prompt_tokens": 15475,
+        "completion_tokens": 400,
+        "total_tokens": 15875,
+        "prompt_tokens_details": {
+          "cached_tokens": 32,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 399,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 243,
+          "rejected_prediction_tokens": 0
+        },
+        "time_to_first_token_ms": 5113.456172,
+        "response_token/s": 18.596282542129615
+      },
+      "done": true,
+      "prompt_sha256": "fe0504d33cdbf50b9edcc0e173f24e005586f5788d8d7a13e9819be0f0b66c91",
+      "finish_reason": "length",
+      "end_s": 30.44538670917973,
+      "ttft_s": null,
+      "max_visible_gap_s": null,
+      "complete": false
+    },
+    {
+      "stream": 3,
+      "scheduled_s": 3,
+      "start_s": 3.0004477743059397,
+      "events": [],
+      "usage": {
+        "prompt_tokens": 15476,
+        "completion_tokens": 400,
+        "total_tokens": 15876,
+        "prompt_tokens_details": {
+          "cached_tokens": 32,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 399,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 261,
+          "rejected_prediction_tokens": 0
+        },
+        "time_to_first_token_ms": 5142.483253,
+        "response_token/s": 21.588821525465832
+      },
+      "done": true,
+      "prompt_sha256": "6f9715918290f28cdf16c1bbb724312cf19aba9084728a47bb5f2ac40009476f",
+      "finish_reason": "length",
+      "end_s": 28.811235181055963,
+      "ttft_s": null,
+      "max_visible_gap_s": null,
+      "complete": false
+    }
+  ],
+  "salt": "97134efa32a42c5eab4fc7ce-2",
+  "portable": false,
+  "complete": false,
+  "wall_s": 31.271775427274406
+}

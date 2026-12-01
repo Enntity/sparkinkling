@@ -1,0 +1,66 @@
+[
+  {
+    "target": 8192,
+    "cold": {
+      "ptok": 10403,
+      "cached": 0,
+      "ttft_s": 1.546,
+      "tok_s": 6728.8
+    },
+    "replay": {
+      "ptok": 10403,
+      "cached": 10403,
+      "ttft_s": 0.041,
+      "tok_s": 254166.0
+    }
+  },
+  {
+    "target": 32768,
+    "cold": {
+      "ptok": 39340,
+      "cached": 0,
+      "ttft_s": 5.892,
+      "tok_s": 6676.3
+    },
+    "replay": {
+      "ptok": 39340,
+      "cached": 39340,
+      "ttft_s": 0.045,
+      "tok_s": 878525.5
+    }
+  },
+  {
+    "target": 65536,
+    "cold": {
+      "ptok": 78670,
+      "cached": 0,
+      "ttft_s": 12.894,
+      "tok_s": 6101.3
+    },
+    "replay": {
+      "ptok": 78670,
+      "cached": 78670,
+      "ttft_s": 0.054,
+      "tok_s": 1464044.1
+    }
+  },
+  {
+    "target": 131072,
+    "cold": {
+      "ptok": 157312,
+      "cached": 0,
+      "ttft_s": 30.37,
+      "tok_s": 5179.9
+    },
+    "replay": {
+      "ptok": 157312,
+      "cached": 157312,
+      "ttft_s": 0.068,
+      "tok_s": 2326443.7
+    }
+  },
+  {
+    "target": 260000,
+    "error": "HTTP Error 400: Bad Request"
+  }
+]

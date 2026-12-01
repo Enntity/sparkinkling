@@ -64,3 +64,17 @@ Measure the baseline on the same Spark, and put its receipts in `raw/` too.
   5s peak, **1,046.5 tok/s** wall-to-wall in `62.6 s`) at 128 simultaneous
   coding agents and **1,123.2 tok/s** uncached C128 alongside all 0.5.4 prefill
   and real-world swarm wins.
+- [`2026-12-01-release-0.5.6`](2026-12-01-release-0.5.6/RESULT.md): the 0.5.6
+  image (`ATLAS_KV_WINDOW_PINS` decoupling warm SWA snapshot pins from live
+  decode slots, redesigned `swarm` 48-live/96-pin/262K and `swarm128`
+  128-live/64-pin/131K profiles at `0.90` util, **>1.0M pure BF16 KV on every
+  profile** from `1.02M` to `2.00M`), full SparkModelBench, all 10 KV pools,
+  `swarm16` (`62.26 s`), `bursts-swarm48` (`43.0 s` / `704 tok/s` sust),
+  `bursts-c128` (`64.3 s` / `1,186 tok/s` sust / `1,325` 5s peak), and uncached
+  `short-c128` (`1,134.2 tok/s`).
+- [`2026-12-01-competitors`](2026-12-01-competitors/RESULT.md): same-day
+  head-to-head comparison of SparkInkling 0.5.6 against
+  `Alexintosh/Frankengine` (`c56083ff`, TP=1 flagship FP8 preset + tuned
+  `128×8K` fan-out probe) and `knapcio/Inkling-2-Mini-1x-DGX-Spark` (`v2.9.8`
+  @ `426bc92`, SGLang + DFlash2) on SparkModelBench, `swarm_real_bench.py`,
+  `burst_swarm128.py`, and uncached `short-c128`, all on one clean DGX Spark.

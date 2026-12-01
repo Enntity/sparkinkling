@@ -1,0 +1,122 @@
+#19 205.4     Finished `release` profile [optimized] target(s) in 3m 24s
+#24 214.4     Finished `release` profile [optimized] target(s) in 3m 34s
+#24 214.6 test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 215.2 test result: ok. 231 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+#24 215.2 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 215.2 test result: ok. 16 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 215.2 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 215.2 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 215.2 test result: ok. 0 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 215.2 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 215.3 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+#24 215.3 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 215.3 test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+#24 215.4 test result::tests::failed_carries_the_reason_into_both_verdict_and_log ... ok
+#24 215.4 test result::tests::frames_round_trip_through_json_for_the_history_pane ... ok
+#24 215.4 test result::tests::only_running_is_non_terminal ... ok
+#24 221.3 test result: ok. 833 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.02s
+#24 221.3 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 221.3 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 221.3 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 221.3 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 221.5 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+#24 223.0 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.52s
+#24 223.0 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 223.1 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+#24 223.1 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 223.1 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 223.1 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 223.1 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 223.1 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 223.1 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 223.1 test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 223.1 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 223.1 test result: ok. 0 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 223.2 test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 223.2 test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+#24 223.2 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 223.2 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 223.2 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 223.2 test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+#24 223.2 test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 223.2 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 226.4 test result: ok. 85 passed; 0 failed; 14 ignored; 0 measured; 1 filtered out; finished in 3.22s
+#24 226.6 test factory::build::kv_window::tests::parse_pin_override_clamps_small_values_and_rejects_invalid_ones ... ok
+#24 226.6 test factory::build::kv_window::tests::a_small_budget_still_pins_eight_windows_or_refuses ... ok
+#24 226.6 test factory::build::kv_window::tests::inkling_keeps_forty_window_layers_in_a_bounded_pool ... ok
+#24 226.6 test factory::build::kv_window::tests::every_concurrent_request_can_keep_a_snapshot_window ... ok
+#24 226.6 test factory::build::kv_window::tests::anything_that_assumes_one_block_id_per_row_keeps_full_pools ... ok
+#24 226.6 test factory::build::kv_window::tests::pin_override_decouples_snapshot_pins_from_live_seqs ... ok
+#24 226.6 test factory::build::kv_window::tests::pins_take_an_eighth_of_the_budget_and_the_rest_buys_primary_blocks ... ok
+#24 226.6 test factory::build::kv_window::tests::pin_override_that_overflows_budget_refuses ... ok
+#24 226.9 test model::kv_window::tests::a_pinned_snapshot_window_outlives_its_sequence_for_a_resume ... ok
+#24 226.9 test model::kv_window::tests::a_prefill_chunk_holds_its_rows_then_trims_to_the_window ... ok
+#24 226.9 test model::kv_window::tests::a_rejected_draft_never_loses_a_window_row ... ok
+#24 226.9 test model::kv_window::tests::a_sequence_keeps_its_deepest_snapshot_window_over_its_shallower_ones ... ok
+#24 226.9 test model::kv_window::tests::an_answer_snapshot_window_goes_before_the_prompt_window ... ok
+#24 226.9 test model::kv_window::tests::a_resume_without_its_window_is_refused_lending_nothing ... ok
+#24 226.9 test model::kv_window::tests::cached_chunks_below_a_resume_lend_no_rows ... ok
+#24 226.9 test model::kv_window::tests::decode_holds_the_window_and_lets_go_below_it ... ok
+#24 226.9 test model::kv_window::tests::interleaved_chunked_prefills_keep_both_windows ... ok
+#24 226.9 test model::kv_window::tests::rows_already_written_must_still_be_mapped ... ok
+#24 226.9 test model::kv_window::tests::truncation_releases_the_dropped_blocks_holds ... ok
+#24 226.9 test model::kv_window::tests::the_next_turn_supersedes_the_last_turns_tail_window ... ok
+#24 226.9 test model::kv_window::tests::prefill_blocks_are_reserved_with_their_window ... ok
+#24 238.1 test result: ok. 2537 passed; 0 failed; 180 ignored; 0 measured; 4 filtered out; finished in 11.55s
+#24 238.2 test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 238.3 test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 238.3 test result: ok. 0 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 238.3 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+#24 238.4 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 238.4 test result: ok. 3 passed; 0 failed; 7 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 238.4 test result: ok. 0 passed; 0 failed; 7 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 238.4 test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 238.5 test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 238.5 test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 238.6 test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 238.6 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+#24 238.6 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+#24 238.6 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 238.6 test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 238.7 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 238.7 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 239.6 test result: ok. 606 passed; 0 failed; 18 ignored; 0 measured; 1 filtered out; finished in 0.92s
+#24 239.7 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 239.7 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+#24 239.7 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 239.8 test result: ok. 146 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+#24 240.7 test result: ok. 3259 passed; 0 failed; 14 ignored; 0 measured; 0 filtered out; finished in 0.94s
+#24 240.8 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+#24 240.8 test result: ok. 0 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 241.3 test result: ok. 129 passed; 0 failed; 18 ignored; 0 measured; 0 filtered out; finished in 0.44s
+#24 241.4 test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 241.4 test result: ok. 0 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 241.5 test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 241.5 test result: ok. 0 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 241.6 test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 241.6 test result: ok. 0 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 241.7 test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 241.8 test result: ok. 833 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+#24 241.8 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 241.9 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 242.0 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 242.0 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 242.2 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 242.4 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 242.4 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 242.5 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 242.5 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 242.5 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 242.5 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 242.6 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 245.8 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 245.8 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 246.3 test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 246.4 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 246.5 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#24 246.8 test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+#25 23.09     Finished `dev` profile [unoptimized + debuginfo] target(s) in 21.78s
+#37 exporting manifest sha256:494da79240c3783c9a2297d2ecc9c1e489eab44c916756bb2083c7b1b451e3a3 0.0s done
+#37 exporting manifest list sha256:b04155731cbbefa89b8aae473b54618038b5fa2173f582e9dc35e61f32011a48
+#37 exporting manifest list sha256:b04155731cbbefa89b8aae473b54618038b5fa2173f582e9dc35e61f32011a48 0.0s done
+#37 naming to ghcr.io/enntity/atlas-sparkinkling:7912e49a6796 done

@@ -1,0 +1,15 @@
+{
+ "hardware": "1x NVIDIA DGX Spark (GB10, 128 GB)",
+ "topology": "TP1, single Spark",
+ "negotiated_link_speed": "not applicable",
+ "kv_cache_dtype": "FP8 E4M3 full-attention KV (--kv-fp8), BF16 sliding-window rings; solo slot 270,336 tokens + 32 fixed batch slots x 32,768 tokens",
+ "serving_engine": "Alexintosh/Frankengine main @ c56083ff4656 (Apache-2.0, sm_121a TP=1, scripts/serve_tp1.sh flagship FP8 preset)",
+ "serving_image": "nvidia/cuda@sha256:7d2f6a8c2071d911524f95061a0db363e24d27aa51ec831fcccf9e76eb72bc92 (local sm_121a build)",
+ "context_limit": 270336,
+ "scheduler": "scripts/serve_tp1.sh defaults with MAX_CTX=270336 (only deviation from 262,144 so RigMark 256K prefill + 32 output tokens fits): MAX_BATCH=32, BATCH_CTX=32768, MAX_QUEUE=64, PARK_MB=2048, PREFILL_CHUNK=8192, VISION=1, BATCH_DFLASH2_SHORTLIST=1, BATCH_TC_MOE=0",
+ "competing_traffic": "none (other services suspended through LLooM for the window)",
+ "model": "thinkingmachines/Inkling-2-Mini",
+ "model_revision": "ed40e7da625f594fc9c4990f5f66be24873c22d7",
+ "quantisation": "LOSSY FP8 preset: --dense-fp8 (FP8 E4M3 dense projections), --kv-fp8 (FP8 E4M3 global KV cache), --head-nvfp4 (NVFP4 target LM head), --draft-nvfp4",
+ "drafter": "Hybrid DFlash2 (incoai/Inkling-2-Mini-DFlash2 @ 4f9088ea66c2) + DSpark (--spec --draft-type hybrid --dflash2-adaptive --dflash2-max-ctx 6144 --batch-spec 7 --batch-spec-threshold 0.30 --batch-spec-min 2)"
+}

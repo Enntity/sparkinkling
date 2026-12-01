@@ -1,0 +1,852 @@
+2026-12-01 15:36:38,847 INFO ingine.server: default sampling: temperature 1 top_p 1 top_k 0
+2026-12-01 15:36:38,850 INFO ingine.server: image input: on (at most 4096 tokens per image, 16 images and 32768 image tokens per request)
+2026-12-01 15:36:38,850 INFO ingine.server: serving inkling-2-mini on http://127.0.0.1:8834/v1
+2026-12-01 15:36:39,653 INFO ingine.server: chatcmpl-ce21aad253773688ca1dc19ac2b7ac0c: reuse=none reused=0 spec_rounds=9 drafter=dflash2 interrupted=false
+2026-12-01 15:36:39,653 INFO ingine.server: chatcmpl-ce21aad253773688ca1dc19ac2b7ac0c: prompt=28 completion=47 finish=stop queued=0.000s ttft=0.259s decode=119.5 tok/s
+2026-12-01 15:37:32,544 INFO ingine.server: chatcmpl-20e676f59fe21ebe3891624f1cad52b9: reuse=none reused=0 spec_rounds=16 drafter=dflash2 interrupted=false
+2026-12-01 15:37:32,545 INFO ingine.server: chatcmpl-20e676f59fe21ebe3891624f1cad52b9: prompt=49 completion=77 finish=stop queued=0.000s ttft=0.124s decode=115.8 tok/s
+2026-12-01 15:37:33,240 INFO ingine.server: chatcmpl-7c520d9e745eaf34c0ed734f45a112e9: reuse=none reused=0 spec_rounds=15 drafter=dflash2 interrupted=false
+2026-12-01 15:37:33,241 INFO ingine.server: chatcmpl-7c520d9e745eaf34c0ed734f45a112e9: prompt=49 completion=71 finish=stop queued=0.000s ttft=0.123s decode=122.5 tok/s
+2026-12-01 15:37:33,780 INFO ingine.server: chatcmpl-4dcf3804718bae65a562c6e0e2d55a32: reuse=none reused=0 spec_rounds=10 drafter=dflash2 interrupted=false
+2026-12-01 15:37:33,780 INFO ingine.server: chatcmpl-4dcf3804718bae65a562c6e0e2d55a32: prompt=49 completion=50 finish=stop queued=0.000s ttft=0.122s decode=118.1 tok/s
+2026-12-01 15:37:34,638 INFO ingine.server: chatcmpl-0c5b3743fd260d4e1fc2d0d0af4d6ef0: reuse=none reused=0 spec_rounds=18 drafter=dflash2 interrupted=false
+2026-12-01 15:37:34,638 INFO ingine.server: chatcmpl-0c5b3743fd260d4e1fc2d0d0af4d6ef0: prompt=49 completion=90 finish=stop queued=0.000s ttft=0.125s decode=121.6 tok/s
+2026-12-01 15:37:35,283 INFO ingine.server: chatcmpl-237bc266406a0bf86b6636cd5a1e5c58: reuse=none reused=0 spec_rounds=13 drafter=dflash2 interrupted=false
+2026-12-01 15:37:35,284 INFO ingine.server: chatcmpl-237bc266406a0bf86b6636cd5a1e5c58: prompt=49 completion=60 finish=stop queued=0.000s ttft=0.125s decode=113.6 tok/s
+2026-12-01 15:37:35,904 INFO ingine.server: chatcmpl-4efad9efae696cfe8196ad396e4517f6: reuse=none reused=0 spec_rounds=13 drafter=dflash2 interrupted=false
+2026-12-01 15:37:35,904 INFO ingine.server: chatcmpl-4efad9efae696cfe8196ad396e4517f6: prompt=49 completion=71 finish=stop queued=0.000s ttft=0.123s decode=141.1 tok/s
+2026-12-01 15:37:36,567 INFO ingine.server: chatcmpl-1d600dd144ec2696c6bb2c53fc6609ce: reuse=none reused=0 spec_rounds=13 drafter=dflash2 interrupted=false
+2026-12-01 15:37:36,567 INFO ingine.server: chatcmpl-1d600dd144ec2696c6bb2c53fc6609ce: prompt=49 completion=72 finish=stop queued=0.000s ttft=0.124s decode=132.1 tok/s
+2026-12-01 15:37:37,436 INFO ingine.server: chatcmpl-4854e8a418f0e404864d667e5c0a568b: reuse=none reused=0 spec_rounds=19 drafter=dflash2 interrupted=false
+2026-12-01 15:37:37,436 INFO ingine.server: chatcmpl-4854e8a418f0e404864d667e5c0a568b: prompt=49 completion=91 finish=stop queued=0.000s ttft=0.125s decode=121.2 tok/s
+2026-12-01 15:37:38,097 INFO ingine.server: chatcmpl-583ae9b73ffabe9bd2373d6bd6bf63b3: reuse=none reused=0 spec_rounds=13 drafter=dflash2 interrupted=false
+2026-12-01 15:37:38,097 INFO ingine.server: chatcmpl-583ae9b73ffabe9bd2373d6bd6bf63b3: prompt=49 completion=75 finish=stop queued=0.000s ttft=0.123s decode=138.0 tok/s
+2026-12-01 15:37:39,031 INFO ingine.server: chatcmpl-7636e2d27ffe550c215de97b0b86caf3: reuse=none reused=0 spec_rounds=21 drafter=dflash2 interrupted=false
+2026-12-01 15:37:39,032 INFO ingine.server: chatcmpl-7636e2d27ffe550c215de97b0b86caf3: prompt=49 completion=99 finish=stop queued=0.000s ttft=0.123s decode=120.9 tok/s
+2026-12-01 15:37:39,728 INFO ingine.server: chatcmpl-66ef86a466fd2dfc1710f83eac8e062f: reuse=none reused=0 spec_rounds=14 drafter=dflash2 interrupted=false
+2026-12-01 15:37:39,729 INFO ingine.server: chatcmpl-66ef86a466fd2dfc1710f83eac8e062f: prompt=49 completion=72 finish=stop queued=0.000s ttft=0.124s decode=124.1 tok/s
+2026-12-01 15:37:40,362 INFO ingine.server: chatcmpl-dc767f61b9b2ce1e07e7e14759b2c476: reuse=none reused=0 spec_rounds=12 drafter=dflash2 interrupted=false
+2026-12-01 15:37:40,363 INFO ingine.server: chatcmpl-dc767f61b9b2ce1e07e7e14759b2c476: prompt=49 completion=71 finish=stop queued=0.000s ttft=0.125s decode=138.0 tok/s
+2026-12-01 15:37:41,076 INFO ingine.server: chatcmpl-49618b80d7b6037b5ff6e7372191c1aa: reuse=none reused=0 spec_rounds=15 drafter=dflash2 interrupted=false
+2026-12-01 15:37:41,076 INFO ingine.server: chatcmpl-49618b80d7b6037b5ff6e7372191c1aa: prompt=49 completion=84 finish=stop queued=0.000s ttft=0.124s decode=141.2 tok/s
+2026-12-01 15:37:41,783 INFO ingine.server: chatcmpl-519311d48d062654284a6169633a6fb3: reuse=none reused=0 spec_rounds=15 drafter=dflash2 interrupted=false
+2026-12-01 15:37:41,784 INFO ingine.server: chatcmpl-519311d48d062654284a6169633a6fb3: prompt=49 completion=71 finish=stop queued=0.000s ttft=0.124s decode=120.2 tok/s
+2026-12-01 15:37:42,321 INFO ingine.server: chatcmpl-461a343967be8c1c15e47b806ac94b5c: reuse=none reused=0 spec_rounds=10 drafter=dflash2 interrupted=false
+2026-12-01 15:37:42,322 INFO ingine.server: chatcmpl-461a343967be8c1c15e47b806ac94b5c: prompt=49 completion=50 finish=stop queued=0.000s ttft=0.123s decode=118.4 tok/s
+2026-12-01 15:37:43,092 INFO ingine.server: chatcmpl-4cd739e716fa0ea3c8424f09a9e5c07d: reuse=none reused=0 spec_rounds=17 drafter=dflash2 interrupted=false
+2026-12-01 15:37:43,093 INFO ingine.server: chatcmpl-4cd739e716fa0ea3c8424f09a9e5c07d: prompt=49 completion=81 finish=stop queued=0.000s ttft=0.123s decode=123.8 tok/s
+2026-12-01 15:37:43,835 INFO ingine.server: chatcmpl-f0379eacbef2d04bd4090a28ae5e9b4f: reuse=none reused=0 spec_rounds=16 drafter=dflash2 interrupted=false
+2026-12-01 15:37:43,836 INFO ingine.server: chatcmpl-f0379eacbef2d04bd4090a28ae5e9b4f: prompt=49 completion=72 finish=stop queued=0.000s ttft=0.124s decode=114.9 tok/s
+2026-12-01 15:37:44,632 INFO ingine.server: chatcmpl-e64345f4b1a14bd726a3c2a6c0782113: reuse=none reused=0 spec_rounds=17 drafter=dflash2 interrupted=false
+2026-12-01 15:37:44,633 INFO ingine.server: chatcmpl-e64345f4b1a14bd726a3c2a6c0782113: prompt=49 completion=77 finish=stop queued=0.000s ttft=0.124s decode=113.1 tok/s
+2026-12-01 15:37:45,262 INFO ingine.server: chatcmpl-2896ee1a86609d6da523f5f37655624d: reuse=none reused=0 spec_rounds=13 drafter=dflash2 interrupted=false
+2026-12-01 15:37:45,263 INFO ingine.server: chatcmpl-2896ee1a86609d6da523f5f37655624d: prompt=49 completion=58 finish=stop queued=0.000s ttft=0.123s decode=112.7 tok/s
+2026-12-01 15:37:45,990 INFO ingine.server: chatcmpl-0f3a7f20430603c5365151a74129c684: reuse=none reused=0 spec_rounds=15 drafter=dflash2 interrupted=false
+2026-12-01 15:37:45,991 INFO ingine.server: chatcmpl-0f3a7f20430603c5365151a74129c684: prompt=49 completion=69 finish=stop queued=0.000s ttft=0.122s decode=112.5 tok/s
+2026-12-01 15:37:46,637 INFO ingine.server: chatcmpl-66dfc6f59edd325e31da2c6e61b8f959: reuse=none reused=0 spec_rounds=13 drafter=dflash2 interrupted=false
+2026-12-01 15:37:46,637 INFO ingine.server: chatcmpl-66dfc6f59edd325e31da2c6e61b8f959: prompt=49 completion=67 finish=stop queued=0.000s ttft=0.124s decode=126.5 tok/s
+2026-12-01 15:37:47,391 INFO ingine.server: chatcmpl-47bcc1491076bb55fabbbdd938b64c68: reuse=none reused=0 spec_rounds=16 drafter=dflash2 interrupted=false
+2026-12-01 15:37:47,391 INFO ingine.server: chatcmpl-47bcc1491076bb55fabbbdd938b64c68: prompt=49 completion=82 finish=stop queued=0.000s ttft=0.123s decode=128.7 tok/s
+2026-12-01 15:37:48,120 INFO ingine.server: chatcmpl-8c7e3c337af866cdf0e839b435ab8181: reuse=none reused=0 spec_rounds=15 drafter=dflash2 interrupted=false
+2026-12-01 15:37:48,121 INFO ingine.server: chatcmpl-8c7e3c337af866cdf0e839b435ab8181: prompt=49 completion=75 finish=stop queued=0.000s ttft=0.122s decode=122.0 tok/s
+2026-12-01 15:37:48,742 INFO ingine.server: chatcmpl-d83c8d5bd88539d1a74fe07aaeb077ef: reuse=none reused=0 spec_rounds=12 drafter=dflash2 interrupted=false
+2026-12-01 15:37:48,743 INFO ingine.server: chatcmpl-d83c8d5bd88539d1a74fe07aaeb077ef: prompt=49 completion=70 finish=stop queued=0.000s ttft=0.123s decode=138.7 tok/s
+2026-12-01 15:37:49,313 INFO ingine.server: chatcmpl-38ffa14eb6f81c85862b8ab9e4c1c123: reuse=none reused=0 spec_rounds=11 drafter=dflash2 interrupted=false
+2026-12-01 15:37:49,314 INFO ingine.server: chatcmpl-38ffa14eb6f81c85862b8ab9e4c1c123: prompt=49 completion=55 finish=stop queued=0.000s ttft=0.124s decode=121.0 tok/s
+2026-12-01 15:37:50,026 INFO ingine.server: chatcmpl-deb910a200c9aab3caa7415d43c7cd09: reuse=none reused=0 spec_rounds=15 drafter=dflash2 interrupted=false
+2026-12-01 15:37:50,027 INFO ingine.server: chatcmpl-deb910a200c9aab3caa7415d43c7cd09: prompt=49 completion=77 finish=stop queued=0.000s ttft=0.123s decode=129.2 tok/s
+2026-12-01 15:37:50,595 INFO ingine.server: chatcmpl-36ab09d5e12974c734202db1bc53e248: reuse=none reused=0 spec_rounds=11 drafter=dflash2 interrupted=false
+2026-12-01 15:37:50,595 INFO ingine.server: chatcmpl-36ab09d5e12974c734202db1bc53e248: prompt=49 completion=50 finish=stop queued=0.000s ttft=0.125s decode=110.9 tok/s
+2026-12-01 15:37:51,416 INFO ingine.server: chatcmpl-b085caa695cc05c23ec353386695c05a: reuse=none reused=0 spec_rounds=18 drafter=dflash2 interrupted=false
+2026-12-01 15:37:51,417 INFO ingine.server: chatcmpl-b085caa695cc05c23ec353386695c05a: prompt=49 completion=90 finish=stop queued=0.000s ttft=0.124s decode=127.8 tok/s
+2026-12-01 15:37:52,114 INFO ingine.server: chatcmpl-1247b9df193a90b93ad4df5d8442eebf: reuse=none reused=0 spec_rounds=15 drafter=dflash2 interrupted=false
+2026-12-01 15:37:52,114 INFO ingine.server: chatcmpl-1247b9df193a90b93ad4df5d8442eebf: prompt=49 completion=71 finish=stop queued=0.000s ttft=0.124s decode=122.5 tok/s
+2026-12-01 15:37:52,859 INFO ingine.server: chatcmpl-c66ef6e12811cddfed97591378fae016: reuse=none reused=0 spec_rounds=16 drafter=dflash2 interrupted=false
+2026-12-01 15:37:52,860 INFO ingine.server: chatcmpl-c66ef6e12811cddfed97591378fae016: prompt=49 completion=72 finish=stop queued=0.000s ttft=0.124s decode=114.4 tok/s
+2026-12-01 15:37:53,471 INFO ingine.server: chatcmpl-fe651992870120a494f3b0821c7da7b4: reuse=none reused=0 spec_rounds=10 drafter=dflash2 interrupted=false
+2026-12-01 15:37:53,471 INFO ingine.server: chatcmpl-fe651992870120a494f3b0821c7da7b4: prompt=220 completion=65 finish=tool_calls queued=0.000s ttft=0.167s decode=144.7 tok/s
+2026-12-01 15:37:54,074 INFO ingine.server: chatcmpl-2791784a9705d68bd9b661bffc5982c2: reuse=none reused=0 spec_rounds=10 drafter=dflash2 interrupted=false
+2026-12-01 15:37:54,074 INFO ingine.server: chatcmpl-2791784a9705d68bd9b661bffc5982c2: prompt=220 completion=65 finish=tool_calls queued=0.000s ttft=0.155s decode=142.9 tok/s
+2026-12-01 15:37:54,813 INFO ingine.server: chatcmpl-8163ba90d6d9ff78a5ccd3c29ab2b41f: reuse=none reused=0 spec_rounds=14 drafter=dflash2 interrupted=false
+2026-12-01 15:37:54,813 INFO ingine.server: chatcmpl-8163ba90d6d9ff78a5ccd3c29ab2b41f: prompt=220 completion=66 finish=tool_calls queued=0.000s ttft=0.155s decode=111.6 tok/s
+2026-12-01 15:37:55,387 INFO ingine.server: chatcmpl-3cce8a464e0ef8448e49f70f776ad1ca: reuse=none reused=0 spec_rounds=9 drafter=dflash2 interrupted=false
+2026-12-01 15:37:55,388 INFO ingine.server: chatcmpl-3cce8a464e0ef8448e49f70f776ad1ca: prompt=220 completion=64 finish=tool_calls queued=0.000s ttft=0.154s decode=150.6 tok/s
+2026-12-01 15:37:56,046 INFO ingine.server: chatcmpl-77c683560f67239d50193dae53ed90a2: reuse=none reused=0 spec_rounds=12 drafter=dflash2 interrupted=false
+2026-12-01 15:37:56,047 INFO ingine.server: chatcmpl-77c683560f67239d50193dae53ed90a2: prompt=221 completion=66 finish=tool_calls queued=0.000s ttft=0.155s decode=129.3 tok/s
+2026-12-01 15:37:56,754 INFO ingine.server: chatcmpl-249ca27829535ab4779664868a4226b6: reuse=none reused=0 spec_rounds=13 drafter=dflash2 interrupted=false
+2026-12-01 15:37:56,754 INFO ingine.server: chatcmpl-249ca27829535ab4779664868a4226b6: prompt=217 completion=66 finish=tool_calls queued=0.000s ttft=0.153s decode=117.5 tok/s
+2026-12-01 15:37:57,423 INFO ingine.server: chatcmpl-2c9d455c9ca91c035c09aefb951493a6: reuse=none reused=0 spec_rounds=12 drafter=dflash2 interrupted=false
+2026-12-01 15:37:57,424 INFO ingine.server: chatcmpl-2c9d455c9ca91c035c09aefb951493a6: prompt=217 completion=63 finish=tool_calls queued=0.000s ttft=0.153s decode=120.4 tok/s
+2026-12-01 15:37:58,041 INFO ingine.server: chatcmpl-ea1c805a567b140eaba9a1ca4554b103: reuse=none reused=0 spec_rounds=10 drafter=dflash2 interrupted=false
+2026-12-01 15:37:58,042 INFO ingine.server: chatcmpl-ea1c805a567b140eaba9a1ca4554b103: prompt=217 completion=58 finish=tool_calls queued=0.000s ttft=0.153s decode=123.0 tok/s
+2026-12-01 15:37:58,715 INFO ingine.server: chatcmpl-98f44a8ede9fcf4c12b5133eb9a45a4f: reuse=none reused=0 spec_rounds=12 drafter=dflash2 interrupted=false
+2026-12-01 15:37:58,715 INFO ingine.server: chatcmpl-98f44a8ede9fcf4c12b5133eb9a45a4f: prompt=217 completion=63 finish=tool_calls queued=0.000s ttft=0.153s decode=119.7 tok/s
+2026-12-01 15:37:59,331 INFO ingine.server: chatcmpl-450a9f40db5c55353f5ccb881616bb5a: reuse=none reused=0 spec_rounds=10 drafter=dflash2 interrupted=false
+2026-12-01 15:37:59,331 INFO ingine.server: chatcmpl-450a9f40db5c55353f5ccb881616bb5a: prompt=217 completion=58 finish=tool_calls queued=0.000s ttft=0.153s decode=123.4 tok/s
+2026-12-01 15:38:33,029 INFO ingine.server: chatcmpl-13c28e284ae660ca4a11589bb5ea109f: reuse=none reused=0 spec_rounds=761 drafter=dflash2 interrupted=false
+2026-12-01 15:38:33,030 INFO ingine.server: chatcmpl-13c28e284ae660ca4a11589bb5ea109f: prompt=138 completion=3566 finish=stop queued=0.000s ttft=0.138s decode=110.8 tok/s
+2026-12-01 15:39:03,788 INFO ingine.server: chatcmpl-931c884aeff49a6fff2f226db4446f12: reuse=none reused=0 spec_rounds=744 drafter=dflash2 interrupted=false
+2026-12-01 15:39:03,788 INFO ingine.server: chatcmpl-931c884aeff49a6fff2f226db4446f12: prompt=138 completion=3292 finish=stop queued=0.000s ttft=0.137s decode=107.5 tok/s
+2026-12-01 15:39:36,790 INFO ingine.server: chatcmpl-122a90f959914bc4fb4c1e487c899667: reuse=none reused=0 spec_rounds=793 drafter=dflash2 interrupted=false
+2026-12-01 15:39:36,791 INFO ingine.server: chatcmpl-122a90f959914bc4fb4c1e487c899667: prompt=139 completion=3466 finish=stop queued=0.000s ttft=0.138s decode=105.4 tok/s
+2026-12-01 15:40:04,402 INFO ingine.server: chatcmpl-be3d03db87d27338beb4cc69918c203f: reuse=none reused=0 spec_rounds=662 drafter=dflash2 interrupted=false
+2026-12-01 15:40:04,402 INFO ingine.server: chatcmpl-be3d03db87d27338beb4cc69918c203f: prompt=134 completion=2939 finish=stop queued=0.001s ttft=0.147s decode=107.0 tok/s
+2026-12-01 15:40:38,136 INFO ingine.server: chatcmpl-00f123655e2c37503aa2e1157872a78e: reuse=none reused=0 spec_rounds=814 drafter=dflash2 interrupted=false
+2026-12-01 15:40:38,136 INFO ingine.server: chatcmpl-00f123655e2c37503aa2e1157872a78e: prompt=141 completion=3608 finish=stop queued=0.000s ttft=0.138s decode=107.4 tok/s
+2026-12-01 15:40:56,469 INFO ingine.server: chatcmpl-2b6726680e3252ea09f99caa1e4a9ae6: reuse=none reused=0 spec_rounds=599 drafter=dflash2 interrupted=false
+2026-12-01 15:40:56,470 INFO ingine.server: chatcmpl-2b6726680e3252ea09f99caa1e4a9ae6: prompt=128 completion=1270 finish=stop queued=0.000s ttft=0.132s decode=69.7 tok/s
+2026-12-01 15:41:13,527 INFO ingine.server: chatcmpl-769981afdd439f9530dbf52d19d3d50f: reuse=none reused=0 spec_rounds=563 drafter=dflash2 interrupted=false
+2026-12-01 15:41:13,527 INFO ingine.server: chatcmpl-769981afdd439f9530dbf52d19d3d50f: prompt=127 completion=1170 finish=stop queued=0.000s ttft=0.130s decode=69.1 tok/s
+2026-12-01 15:41:30,356 INFO ingine.server: chatcmpl-bc5928d25687416bc56c3e0be561f4ad: reuse=none reused=0 spec_rounds=554 drafter=dflash2 interrupted=false
+2026-12-01 15:41:30,356 INFO ingine.server: chatcmpl-bc5928d25687416bc56c3e0be561f4ad: prompt=129 completion=1172 finish=stop queued=0.000s ttft=0.131s decode=70.1 tok/s
+2026-12-01 15:41:46,517 INFO ingine.server: chatcmpl-9887a4905197959bbed0a75511a5c960: reuse=none reused=0 spec_rounds=528 drafter=dflash2 interrupted=false
+2026-12-01 15:41:46,517 INFO ingine.server: chatcmpl-9887a4905197959bbed0a75511a5c960: prompt=126 completion=1121 finish=stop queued=0.000s ttft=0.130s decode=69.9 tok/s
+2026-12-01 15:42:04,060 INFO ingine.server: chatcmpl-effef8fb49ee852eeb8dc0ca6df6e67e: reuse=none reused=0 spec_rounds=563 drafter=dflash2 interrupted=false
+2026-12-01 15:42:04,061 INFO ingine.server: chatcmpl-effef8fb49ee852eeb8dc0ca6df6e67e: prompt=128 completion=1224 finish=stop queued=0.000s ttft=0.130s decode=70.2 tok/s
+2026-12-01 15:42:10,776 INFO ingine.server: chatcmpl-f72d021480974575734e629f93326b44: reuse=none reused=0 spec_rounds=140 drafter=dflash2 interrupted=false
+2026-12-01 15:42:10,776 INFO ingine.server: chatcmpl-f72d021480974575734e629f93326b44: prompt=115 completion=1022 finish=stop queued=0.000s ttft=0.129s decode=155.1 tok/s
+2026-12-01 15:42:17,496 INFO ingine.server: chatcmpl-9ae0f436109b5424a13130d1f9cc95f6: reuse=none reused=0 spec_rounds=139 drafter=dflash2 interrupted=false
+2026-12-01 15:42:17,496 INFO ingine.server: chatcmpl-9ae0f436109b5424a13130d1f9cc95f6: prompt=118 completion=1022 finish=stop queued=0.000s ttft=0.130s decode=155.0 tok/s
+2026-12-01 15:42:24,243 INFO ingine.server: chatcmpl-cd7a7857618993d7544203032ce8db16: reuse=none reused=0 spec_rounds=139 drafter=dflash2 interrupted=false
+2026-12-01 15:42:24,244 INFO ingine.server: chatcmpl-cd7a7857618993d7544203032ce8db16: prompt=115 completion=1021 finish=stop queued=0.000s ttft=0.130s decode=154.2 tok/s
+2026-12-01 15:42:31,108 INFO ingine.server: chatcmpl-3736df8afdd4ea12a595f183bc3c0df8: reuse=none reused=0 spec_rounds=141 drafter=dflash2 interrupted=false
+2026-12-01 15:42:31,109 INFO ingine.server: chatcmpl-3736df8afdd4ea12a595f183bc3c0df8: prompt=117 completion=1034 finish=stop queued=0.000s ttft=0.131s decode=153.4 tok/s
+2026-12-01 15:42:37,958 INFO ingine.server: chatcmpl-07819ca6999362dd6fbbc9ad7c03e484: reuse=none reused=0 spec_rounds=140 drafter=dflash2 interrupted=false
+2026-12-01 15:42:37,958 INFO ingine.server: chatcmpl-07819ca6999362dd6fbbc9ad7c03e484: prompt=116 completion=1035 finish=stop queued=0.000s ttft=0.129s decode=153.9 tok/s
+2026-12-01 15:42:40,322 INFO ingine.server: chatcmpl-62b7217386e0f28eaf9ba6388d356928: reuse=none reused=0 spec_rounds=0 drafter=target/dspark interrupted=true
+2026-12-01 15:42:40,438 INFO ingine.server: shared-prefix fork: src_slot=1 cloned=1 lanes at 47 tokens
+2026-12-01 15:43:01,406 INFO ingine.server: chatcmpl-62b7217386e0f28eaf9ba6388d356928: prompt=15474 completion=400 finish=length queued=0.000s ttft=2.218s decode=18.8 tok/s
+2026-12-01 15:43:16,399 INFO ingine.server: chatcmpl-f31a8de83af11e106d13ab66b8133e8a: prompt=15478 completion=400 finish=length queued=0.187s ttft=20.721s decode=27.2 tok/s
+2026-12-01 15:43:16,634 INFO ingine.server: chatcmpl-34ee3cf6914b7c02ae637917835f57b0: prompt=15477 completion=400 finish=length queued=1.307s ttft=24.958s decode=31.5 tok/s
+2026-12-01 15:43:18,261 INFO ingine.server: chatcmpl-eb7a9e326f90278f25643cd1d3d20050: prompt=15477 completion=400 finish=length queued=0.309s ttft=23.959s decode=27.9 tok/s
+2026-12-01 15:43:20,493 INFO ingine.server: chatcmpl-4d4a8a6af6740261d367a6e83d57fef1: reuse=none reused=0 spec_rounds=0 drafter=target/dspark interrupted=true
+2026-12-01 15:43:20,611 INFO ingine.server: shared-prefix fork: src_slot=1 cloned=1 lanes at 47 tokens
+2026-12-01 15:43:40,628 INFO ingine.server: chatcmpl-4d4a8a6af6740261d367a6e83d57fef1: prompt=15474 completion=400 finish=length queued=0.000s ttft=2.216s decode=19.8 tok/s
+2026-12-01 15:43:55,931 INFO ingine.server: chatcmpl-68f342df44050107b54ae3817815c8af: prompt=15477 completion=400 finish=length queued=1.221s ttft=23.025s decode=29.3 tok/s
+2026-12-01 15:43:57,244 INFO ingine.server: chatcmpl-3035a5fbdf4260aff0b871451f8649c0: prompt=15477 completion=400 finish=length queued=0.222s ttft=23.362s decode=29.3 tok/s
+2026-12-01 15:43:57,768 INFO ingine.server: chatcmpl-eafc1f481cc24e58c72e4a68f00c22cf: prompt=15478 completion=400 finish=length queued=0.127s ttft=21.025s decode=25.8 tok/s
+2026-12-01 15:44:00,013 INFO ingine.server: chatcmpl-110577c87322ff96f7761e15bccc2b95: reuse=none reused=0 spec_rounds=0 drafter=target/dspark interrupted=true
+2026-12-01 15:44:00,132 INFO ingine.server: shared-prefix fork: src_slot=1 cloned=1 lanes at 47 tokens
+2026-12-01 15:44:21,456 INFO ingine.server: chatcmpl-110577c87322ff96f7761e15bccc2b95: prompt=15474 completion=400 finish=length queued=0.000s ttft=2.227s decode=18.6 tok/s
+2026-12-01 15:44:36,671 INFO ingine.server: chatcmpl-42070ead8fe72d836127ec759a4cd75f: prompt=15477 completion=400 finish=length queued=1.235s ttft=25.146s decode=31.3 tok/s
+2026-12-01 15:44:37,233 INFO ingine.server: chatcmpl-8b2ebd4a8fa102b223bd07183412367d: prompt=15478 completion=400 finish=length queued=0.164s ttft=23.145s decode=30.0 tok/s
+2026-12-01 15:44:37,914 INFO ingine.server: chatcmpl-601168d24ed808aac7a26dbfb80e0283: prompt=15477 completion=400 finish=length queued=0.233s ttft=22.005s decode=24.7 tok/s
+2026-12-01 15:44:40,161 INFO ingine.server: chatcmpl-b58aa90dcaf4149589af1920ea3341eb: reuse=none reused=0 spec_rounds=0 drafter=target/dspark interrupted=true
+2026-12-01 15:44:40,280 INFO ingine.server: shared-prefix fork: src_slot=1 cloned=1 lanes at 47 tokens
+2026-12-01 15:45:00,532 INFO ingine.server: chatcmpl-b58aa90dcaf4149589af1920ea3341eb: prompt=15474 completion=400 finish=length queued=0.000s ttft=2.228s decode=19.6 tok/s
+2026-12-01 15:45:15,775 INFO ingine.server: chatcmpl-37b1119fea52a19048d3eca55dfda68a: prompt=15477 completion=400 finish=length queued=1.235s ttft=22.842s decode=28.5 tok/s
+2026-12-01 15:45:15,775 INFO ingine.server: chatcmpl-6c59b36d788a78d94282a985c58c2637: prompt=15478 completion=400 finish=length queued=0.164s ttft=21.876s decode=30.8 tok/s
+2026-12-01 15:45:17,298 INFO ingine.server: chatcmpl-355c66d0047fba0a70dc24785721da5f: prompt=15477 completion=400 finish=length queued=0.235s ttft=21.842s decode=25.7 tok/s
+2026-12-01 15:45:18,111 INFO ingine.server: chatcmpl-b58fb1c71a5ff0b136d3a4eec8a545d4: reuse=none reused=0 spec_rounds=8 drafter=dflash2 interrupted=false
+2026-12-01 15:45:18,112 INFO ingine.server: chatcmpl-b58fb1c71a5ff0b136d3a4eec8a545d4: prompt=828 completion=43 finish=tool_calls queued=0.000s ttft=0.370s decode=109.8 tok/s
+2026-12-01 15:45:18,545 INFO ingine.server: chatcmpl-7003f8862ce14b2615e0300e6ec6281f: reuse=extend reused=870 spec_rounds=6 drafter=dflash2 interrupted=false
+2026-12-01 15:45:18,545 INFO ingine.server: chatcmpl-7003f8862ce14b2615e0300e6ec6281f: prompt=891 completion=35 finish=tool_calls queued=0.000s ttft=0.108s decode=105.1 tok/s
+2026-12-01 15:45:19,033 INFO ingine.server: chatcmpl-3e6ce7e41906e33b0d8465cef25908b2: reuse=extend reused=925 spec_rounds=7 drafter=dflash2 interrupted=false
+2026-12-01 15:45:19,033 INFO ingine.server: chatcmpl-3e6ce7e41906e33b0d8465cef25908b2: prompt=960 completion=47 finish=tool_calls queued=0.000s ttft=0.116s decode=124.1 tok/s
+2026-12-01 15:45:20,688 INFO ingine.server: chatcmpl-03b42640dfa95b2f6ffdb0765298e321: reuse=checkpoint reused=960 spec_rounds=34 drafter=dflash2 interrupted=false
+2026-12-01 15:45:20,688 INFO ingine.server: chatcmpl-03b42640dfa95b2f6ffdb0765298e321: prompt=1120 completion=194 finish=tool_calls queued=0.000s ttft=0.145s decode=128.0 tok/s
+2026-12-01 15:45:21,101 INFO ingine.server: chatcmpl-96bffbdb82f24860911a5a86f277c1c0: reuse=extend reused=1313 spec_rounds=6 drafter=dflash2 interrupted=false
+2026-12-01 15:45:21,102 INFO ingine.server: chatcmpl-96bffbdb82f24860911a5a86f277c1c0: prompt=1332 completion=36 finish=tool_calls queued=0.000s ttft=0.103s decode=113.7 tok/s
+2026-12-01 15:45:21,587 INFO ingine.server: chatcmpl-e8a43983c6385a5818a1cb34e822bbe7: reuse=extend reused=1367 spec_rounds=7 drafter=dflash2 interrupted=false
+2026-12-01 15:45:21,588 INFO ingine.server: chatcmpl-e8a43983c6385a5818a1cb34e822bbe7: prompt=1390 completion=49 finish=tool_calls queued=0.000s ttft=0.109s decode=128.1 tok/s
+2026-12-01 15:45:22,184 INFO ingine.server: chatcmpl-0ad606a20e297da67aef0b38aeead76c: reuse=extend reused=1438 spec_rounds=10 drafter=dflash2 interrupted=false
+2026-12-01 15:45:22,185 INFO ingine.server: chatcmpl-0ad606a20e297da67aef0b38aeead76c: prompt=1585 completion=56 finish=tool_calls queued=0.000s ttft=0.137s decode=120.2 tok/s
+2026-12-01 15:45:26,433 INFO ingine.server: chatcmpl-548dafdc4b6af583c48371abd39a2653: reuse=extend reused=1640 spec_rounds=85 drafter=dflash2 interrupted=false
+2026-12-01 15:45:26,433 INFO ingine.server: chatcmpl-548dafdc4b6af583c48371abd39a2653: prompt=1787 completion=597 finish=tool_calls queued=0.000s ttft=0.136s decode=145.1 tok/s
+2026-12-01 15:45:26,798 INFO ingine.server: chatcmpl-6def90c305756f45a4ec2caf5a40dab3: reuse=extend reused=2383 spec_rounds=5 drafter=dflash2 interrupted=false
+2026-12-01 15:45:26,798 INFO ingine.server: chatcmpl-6def90c305756f45a4ec2caf5a40dab3: prompt=2404 completion=24 finish=tool_calls queued=0.000s ttft=0.101s decode=88.2 tok/s
+2026-12-01 15:45:28,124 INFO ingine.server: chatcmpl-d318e803c0e464ef6df48368285bc8da: reuse=extend reused=2427 spec_rounds=17 drafter=dflash2 interrupted=false
+2026-12-01 15:45:28,125 INFO ingine.server: chatcmpl-d318e803c0e464ef6df48368285bc8da: prompt=2646 completion=72 finish=stop queued=0.000s ttft=0.148s decode=101.9 tok/s
+2026-12-01 15:45:29,927 INFO ingine.server: chatcmpl-1159b304fb121da05aeb7d55d8a71597: reuse=none reused=0 spec_rounds=11 drafter=dflash2 interrupted=false
+2026-12-01 15:45:29,928 INFO ingine.server: chatcmpl-1159b304fb121da05aeb7d55d8a71597: prompt=984 completion=75 finish=tool_calls queued=0.000s ttft=0.382s decode=134.5 tok/s
+2026-12-01 15:45:30,724 INFO ingine.server: chatcmpl-694a508bf1f5c87286e8e36cafe9af86: reuse=extend reused=1058 spec_rounds=13 drafter=dflash2 interrupted=false
+2026-12-01 15:45:30,724 INFO ingine.server: chatcmpl-694a508bf1f5c87286e8e36cafe9af86: prompt=1127 completion=91 finish=tool_calls queued=0.000s ttft=0.112s decode=131.8 tok/s
+2026-12-01 15:45:31,335 INFO ingine.server: chatcmpl-4b9eb16e246e70403ad93ff09c2a659c: reuse=checkpoint reused=1127 spec_rounds=8 drafter=dflash2 interrupted=false
+2026-12-01 15:45:31,336 INFO ingine.server: chatcmpl-4b9eb16e246e70403ad93ff09c2a659c: prompt=1944 completion=43 finish=tool_calls queued=0.000s ttft=0.232s decode=111.6 tok/s
+2026-12-01 15:45:31,898 INFO ingine.server: chatcmpl-6118974f0b513525f908a9ff86541820: reuse=extend reused=1986 spec_rounds=8 drafter=dflash2 interrupted=false
+2026-12-01 15:45:31,898 INFO ingine.server: chatcmpl-6118974f0b513525f908a9ff86541820: prompt=2026 completion=48 finish=tool_calls queued=0.000s ttft=0.119s decode=106.5 tok/s
+2026-12-01 15:45:39,802 INFO ingine.server: chatcmpl-213c4ace7df91ea09d92276a513053ad: reuse=extend reused=2073 spec_rounds=194 drafter=dflash2 interrupted=false
+2026-12-01 15:45:39,803 INFO ingine.server: chatcmpl-213c4ace7df91ea09d92276a513053ad: prompt=2288 completion=798 finish=tool_calls queued=0.000s ttft=0.149s decode=102.8 tok/s
+2026-12-01 15:45:58,788 INFO ingine.server: chatcmpl-b69ffc075daa7253ff1865effb591f25: reuse=extend reused=3085 spec_rounds=401 drafter=dflash2 interrupted=false
+2026-12-01 15:45:58,788 INFO ingine.server: chatcmpl-b69ffc075daa7253ff1865effb591f25: prompt=3103 completion=2536 finish=tool_calls queued=0.000s ttft=0.099s decode=134.3 tok/s
+2026-12-01 15:46:00,216 INFO ingine.server: chatcmpl-6884432d37d0afe60506b50d61ba1580: reuse=extend reused=5638 spec_rounds=36 drafter=dflash2 interrupted=false
+2026-12-01 15:46:00,217 INFO ingine.server: chatcmpl-6884432d37d0afe60506b50d61ba1580: prompt=5658 completion=122 finish=tool_calls queued=0.000s ttft=0.098s decode=91.2 tok/s
+2026-12-01 15:46:11,674 INFO ingine.server: chatcmpl-50c793cb1679a754f89cdf82fde79bde: reuse=extend reused=5779 spec_rounds=69 drafter=dflash2 interrupted=false
+2026-12-01 15:46:11,675 INFO ingine.server: chatcmpl-50c793cb1679a754f89cdf82fde79bde: prompt=5826 completion=197 finish=stop queued=0.000s ttft=0.128s decode=78.7 tok/s
+2026-12-01 15:46:29,004 INFO ingine.server: chatcmpl-069750d2ab89b2a8f5a3d2e074cdb953: reuse=none reused=0 spec_rounds=21 drafter=dflash2 interrupted=false
+2026-12-01 15:46:29,005 INFO ingine.server: chatcmpl-069750d2ab89b2a8f5a3d2e074cdb953: prompt=450 completion=135 finish=tool_calls queued=0.000s ttft=0.333s decode=134.2 tok/s
+2026-12-01 15:46:29,628 INFO ingine.server: chatcmpl-15cea1c861361253c8ce1235794565d0: reuse=extend reused=584 spec_rounds=10 drafter=dflash2 interrupted=false
+2026-12-01 15:46:29,629 INFO ingine.server: chatcmpl-15cea1c861361253c8ce1235794565d0: prompt=645 completion=69 finish=tool_calls queued=0.000s ttft=0.125s decode=136.5 tok/s
+2026-12-01 15:46:30,360 INFO ingine.server: chatcmpl-35dd50be530a6745b165f7dd27ba8c2b: reuse=extend reused=713 spec_rounds=12 drafter=dflash2 interrupted=false
+2026-12-01 15:46:30,360 INFO ingine.server: chatcmpl-35dd50be530a6745b165f7dd27ba8c2b: prompt=873 completion=81 finish=tool_calls queued=0.000s ttft=0.132s decode=134.0 tok/s
+2026-12-01 15:46:31,380 INFO ingine.server: chatcmpl-27e477d022094ca140e89f2d1b91fc3f: reuse=extend reused=953 spec_rounds=22 drafter=dflash2 interrupted=false
+2026-12-01 15:46:31,381 INFO ingine.server: chatcmpl-27e477d022094ca140e89f2d1b91fc3f: prompt=1049 completion=84 finish=stop queued=0.000s ttft=0.118s decode=92.1 tok/s
+2026-12-01 15:46:32,045 INFO ingine.server: chatcmpl-c4526dd25bcaaab0c580f07d01af1a2d: reuse=none reused=0 spec_rounds=6 drafter=dflash2 interrupted=false
+2026-12-01 15:46:32,046 INFO ingine.server: chatcmpl-c4526dd25bcaaab0c580f07d01af1a2d: prompt=516 completion=32 finish=tool_calls queued=0.000s ttft=0.330s decode=108.4 tok/s
+2026-12-01 15:46:32,978 INFO ingine.server: chatcmpl-012c395f5af74775b17949120b426c8a: reuse=extend reused=547 spec_rounds=16 drafter=dflash2 interrupted=false
+2026-12-01 15:46:32,979 INFO ingine.server: chatcmpl-012c395f5af74775b17949120b426c8a: prompt=588 completion=109 finish=tool_calls queued=0.000s ttft=0.117s decode=132.7 tok/s
+2026-12-01 15:46:34,189 INFO ingine.server: chatcmpl-54535bc122fc3f8237688993aeaac20d: reuse=extend reused=696 spec_rounds=21 drafter=dflash2 interrupted=false
+2026-12-01 15:46:34,189 INFO ingine.server: chatcmpl-54535bc122fc3f8237688993aeaac20d: prompt=799 completion=145 finish=tool_calls queued=0.000s ttft=0.119s decode=132.2 tok/s
+2026-12-01 15:46:35,308 INFO ingine.server: chatcmpl-6d5a462ac62bb952a8876ea59d60f9b7: reuse=extend reused=943 spec_rounds=23 drafter=dflash2 interrupted=false
+2026-12-01 15:46:35,308 INFO ingine.server: chatcmpl-6d5a462ac62bb952a8876ea59d60f9b7: prompt=1123 completion=112 finish=stop queued=0.000s ttft=0.140s decode=113.6 tok/s
+2026-12-01 15:47:50,125 INFO ingine.server: chatcmpl-e623c7068a4fdc3a204531a91cab9c59: reuse=none reused=0 spec_rounds=89 drafter=dflash2 interrupted=false
+2026-12-01 15:47:50,125 INFO ingine.server: chatcmpl-e623c7068a4fdc3a204531a91cab9c59: prompt=139 completion=256 finish=length queued=0.000s ttft=0.150s decode=84.1 tok/s
+2026-12-01 15:47:53,287 INFO ingine.server: chatcmpl-ac2296cfabeae2d83d9a2bc86bca958b: reuse=none reused=0 spec_rounds=87 drafter=dflash2 interrupted=false
+2026-12-01 15:47:53,287 INFO ingine.server: chatcmpl-ac2296cfabeae2d83d9a2bc86bca958b: prompt=143 completion=256 finish=length queued=0.000s ttft=0.138s decode=84.4 tok/s
+2026-12-01 15:47:56,068 INFO ingine.server: chatcmpl-af537614dc2126edfeb0457677b47040: reuse=none reused=0 spec_rounds=68 drafter=dflash2 interrupted=false
+2026-12-01 15:47:56,069 INFO ingine.server: chatcmpl-af537614dc2126edfeb0457677b47040: prompt=136 completion=256 finish=length queued=0.000s ttft=0.137s decode=96.5 tok/s
+2026-12-01 15:47:59,627 INFO ingine.server: chatcmpl-2001dbf9ad7305f1f695df290d8d9698: reuse=none reused=0 spec_rounds=101 drafter=dflash2 interrupted=false
+2026-12-01 15:47:59,628 INFO ingine.server: chatcmpl-2001dbf9ad7305f1f695df290d8d9698: prompt=141 completion=256 finish=length queued=0.000s ttft=0.138s decode=74.6 tok/s
+2026-12-01 15:48:02,805 INFO ingine.server: chatcmpl-5c42b97526d92226d79422a94da701eb: reuse=none reused=0 spec_rounds=90 drafter=dflash2 interrupted=false
+2026-12-01 15:48:02,805 INFO ingine.server: chatcmpl-5c42b97526d92226d79422a94da701eb: prompt=140 completion=256 finish=length queued=3.555s ttft=3.692s decode=83.8 tok/s
+2026-12-01 15:48:06,159 INFO ingine.server: chatcmpl-33111852218f275bdab42a47c3775c07: reuse=none reused=0 spec_rounds=96 drafter=dflash2 interrupted=false
+2026-12-01 15:48:06,159 INFO ingine.server: chatcmpl-33111852218f275bdab42a47c3775c07: prompt=140 completion=256 finish=length queued=0.000s ttft=0.136s decode=79.3 tok/s
+2026-12-01 15:48:09,308 INFO ingine.server: chatcmpl-4a07bebc46a09392f89c60dbdb2415d5: reuse=none reused=0 spec_rounds=89 drafter=dflash2 interrupted=false
+2026-12-01 15:48:09,309 INFO ingine.server: chatcmpl-4a07bebc46a09392f89c60dbdb2415d5: prompt=138 completion=256 finish=length queued=3.351s ttft=3.487s decode=84.6 tok/s
+2026-12-01 15:48:12,657 INFO ingine.server: chatcmpl-69a7c949afb2d071978d240d6807737e: reuse=none reused=0 spec_rounds=93 drafter=dflash2 interrupted=false
+2026-12-01 15:48:12,657 INFO ingine.server: chatcmpl-69a7c949afb2d071978d240d6807737e: prompt=138 completion=256 finish=length queued=0.000s ttft=0.137s decode=79.5 tok/s
+2026-12-01 15:48:15,841 INFO ingine.server: chatcmpl-eaabbf89d23db9eac9834f8637b600ca: reuse=none reused=0 spec_rounds=86 drafter=dflash2 interrupted=false
+2026-12-01 15:48:15,841 INFO ingine.server: chatcmpl-eaabbf89d23db9eac9834f8637b600ca: prompt=141 completion=256 finish=length queued=3.344s ttft=3.481s decode=83.7 tok/s
+2026-12-01 15:48:15,987 INFO ingine.server: chatcmpl-9dda077186e3cafcac7140edef9e2089: reuse=none reused=0 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 15:48:16,098 INFO ingine.server: shared-prefix fork: src_slot=1 cloned=1 lanes at 44 tokens
+2026-12-01 15:48:16,152 INFO ingine.server: shared-prefix fork: src_slot=3 cloned=1 lanes at 44 tokens
+2026-12-01 15:48:23,306 INFO ingine.server: chatcmpl-033edb8a734b09e070d0699d31eb54b7: prompt=137 completion=256 finish=length queued=0.141s ttft=1.206s decode=40.8 tok/s
+2026-12-01 15:48:23,531 INFO ingine.server: chatcmpl-9dda077186e3cafcac7140edef9e2089: prompt=135 completion=256 finish=length queued=0.000s ttft=0.137s decode=33.8 tok/s
+2026-12-01 15:48:23,740 INFO ingine.server: chatcmpl-42a8cc4917d82a8480948e08e2c901c8: prompt=139 completion=256 finish=length queued=0.141s ttft=1.206s decode=38.1 tok/s
+2026-12-01 15:48:23,909 INFO ingine.server: chatcmpl-fbc1f4a9f4d63510e51188b05deaa5a8: prompt=142 completion=256 finish=length queued=0.141s ttft=1.206s decode=37.2 tok/s
+2026-12-01 15:48:24,055 INFO ingine.server: chatcmpl-61ffac5333881cbd47b3f412b3b6f603: reuse=none reused=0 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 15:48:24,166 INFO ingine.server: shared-prefix fork: src_slot=1 cloned=2 lanes at 44 tokens
+2026-12-01 15:48:31,448 INFO ingine.server: chatcmpl-61ffac5333881cbd47b3f412b3b6f603: prompt=140 completion=256 finish=length queued=0.000s ttft=0.137s decode=34.5 tok/s
+2026-12-01 15:48:31,597 INFO ingine.server: chatcmpl-606f6d15fb23b505dad97448156f6fcf: prompt=137 completion=256 finish=length queued=0.140s ttft=1.188s decode=39.3 tok/s
+2026-12-01 15:48:31,792 INFO ingine.server: chatcmpl-f290f4b016adb6bc7b40d4bbbcd4fcc1: prompt=142 completion=256 finish=length queued=0.140s ttft=1.188s decode=38.1 tok/s
+2026-12-01 15:48:32,224 INFO ingine.server: chatcmpl-2aac4939e1685c3602d69480130967cf: prompt=137 completion=256 finish=length queued=0.142s ttft=1.189s decode=35.8 tok/s
+2026-12-01 15:48:32,339 INFO ingine.server: shared-prefix fork: src_slot=0 cloned=2 lanes at 45 tokens
+2026-12-01 15:48:40,244 INFO ingine.server: chatcmpl-706cdab8e2f7d99e9aa233679f6c5f50: prompt=138 completion=256 finish=length queued=0.000s ttft=0.778s decode=35.2 tok/s
+2026-12-01 15:48:40,320 INFO ingine.server: chatcmpl-a2e25bbac413576979c6b192b70e7889: prompt=141 completion=256 finish=length queued=0.000s ttft=0.778s decode=34.9 tok/s
+2026-12-01 15:48:40,390 INFO ingine.server: chatcmpl-9560842394758c2a3f859105f2d8bd57: prompt=140 completion=256 finish=length queued=0.835s ttft=0.972s decode=35.5 tok/s
+2026-12-01 15:48:40,444 INFO ingine.server: chatcmpl-68e53cf370a4c25c1c8ee4669f4749e0: prompt=139 completion=256 finish=length queued=0.000s ttft=0.778s decode=34.3 tok/s
+2026-12-01 15:48:40,590 INFO ingine.server: chatcmpl-b2cb4e11255df0dda111a038404ca5b0: reuse=none reused=0 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 15:48:40,701 INFO ingine.server: shared-prefix fork: src_slot=1 cloned=1 lanes at 44 tokens
+2026-12-01 15:48:40,755 INFO ingine.server: shared-prefix fork: src_slot=4 cloned=5 lanes at 44 tokens
+2026-12-01 15:48:48,120 INFO ingine.server: chatcmpl-c21a249ed40a5c8cb856d427dafe3fd9: prompt=137 completion=256 finish=length queued=0.140s ttft=1.205s decode=39.4 tok/s
+2026-12-01 15:48:48,976 INFO ingine.server: chatcmpl-fbe549012fe2faa7b3df3b9955223a11: prompt=138 completion=256 finish=length queued=0.140s ttft=1.205s decode=34.8 tok/s
+2026-12-01 15:48:49,177 INFO ingine.server: chatcmpl-a2e534ac0ef26f2e6d7d4db19eafc48d: prompt=138 completion=256 finish=length queued=0.141s ttft=1.206s decode=33.9 tok/s
+2026-12-01 15:48:49,459 INFO ingine.server: chatcmpl-b43a382a33d6ac8628768ba02113f94d: prompt=138 completion=256 finish=length queued=0.139s ttft=1.204s decode=32.7 tok/s
+2026-12-01 15:48:49,815 INFO ingine.server: chatcmpl-b2cb4e11255df0dda111a038404ca5b0: prompt=139 completion=256 finish=length queued=0.000s ttft=0.138s decode=27.6 tok/s
+2026-12-01 15:48:50,101 INFO ingine.server: chatcmpl-a2c0431acd53180ebf5b0dee08dccece: prompt=138 completion=256 finish=length queued=0.142s ttft=1.207s decode=30.2 tok/s
+2026-12-01 15:48:50,219 INFO ingine.server: chatcmpl-9064d0f77f571dfc34e9cbb369b0b939: prompt=138 completion=256 finish=length queued=0.140s ttft=1.205s decode=29.8 tok/s
+2026-12-01 15:48:50,219 INFO ingine.server: chatcmpl-6bd0bd3ab89046000a9eb46b7e12864f: prompt=140 completion=256 finish=length queued=0.140s ttft=1.204s decode=29.8 tok/s
+2026-12-01 15:48:50,366 INFO ingine.server: chatcmpl-d87d3e64f3f28cb6a1723bca1c4559e0: reuse=none reused=0 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 15:48:50,477 INFO ingine.server: shared-prefix fork: src_slot=1 cloned=4 lanes at 44 tokens
+2026-12-01 15:48:50,535 INFO ingine.server: shared-prefix fork: src_slot=2 cloned=2 lanes at 44 tokens
+2026-12-01 15:48:58,808 INFO ingine.server: chatcmpl-1331f905746c568ca2a27395f96821f0: prompt=136 completion=256 finish=length queued=0.142s ttft=1.305s decode=35.0 tok/s
+2026-12-01 15:48:58,984 INFO ingine.server: chatcmpl-a9659872f9f341793c614ecf855b6494: prompt=135 completion=256 finish=length queued=0.142s ttft=1.305s decode=34.2 tok/s
+2026-12-01 15:48:59,172 INFO ingine.server: chatcmpl-d87d3e64f3f28cb6a1723bca1c4559e0: prompt=138 completion=256 finish=length queued=0.000s ttft=0.137s decode=28.9 tok/s
+2026-12-01 15:48:59,172 INFO ingine.server: chatcmpl-fad5474032eb7b00762af42055e04503: prompt=137 completion=256 finish=length queued=0.142s ttft=1.305s decode=33.4 tok/s
+2026-12-01 15:48:59,172 INFO ingine.server: chatcmpl-7436da38632abdd071c26592bf0baffe: prompt=139 completion=256 finish=length queued=0.142s ttft=1.305s decode=33.4 tok/s
+2026-12-01 15:48:59,347 INFO ingine.server: chatcmpl-44c01251b32430346dcab33785762ef4: prompt=139 completion=256 finish=length queued=0.140s ttft=1.303s decode=32.6 tok/s
+2026-12-01 15:48:59,554 INFO ingine.server: chatcmpl-3692f4b8e29ef3641c6c632eae2a8843: prompt=142 completion=256 finish=length queued=0.140s ttft=1.303s decode=31.8 tok/s
+2026-12-01 15:48:59,713 INFO ingine.server: chatcmpl-805160b269ea0b0d228ea88e9ae18cb1: prompt=142 completion=256 finish=length queued=0.142s ttft=1.305s decode=31.2 tok/s
+2026-12-01 15:48:59,858 INFO ingine.server: chatcmpl-67c114e658e278a49f52cf4af0b49b2b: reuse=none reused=0 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 15:48:59,969 INFO ingine.server: shared-prefix fork: src_slot=1 cloned=6 lanes at 44 tokens
+2026-12-01 15:49:08,036 INFO ingine.server: chatcmpl-3be32142e6028170e7f6c2fadd97d423: prompt=142 completion=256 finish=length queued=0.139s ttft=1.267s decode=36.2 tok/s
+2026-12-01 15:49:08,330 INFO ingine.server: chatcmpl-117fd8b3527e4586b869ce1bbb9e8ecb: prompt=139 completion=256 finish=length queued=0.138s ttft=1.266s decode=34.7 tok/s
+2026-12-01 15:49:08,611 INFO ingine.server: chatcmpl-46f6f580cf4bcb19f4925295e3b5939e: prompt=137 completion=256 finish=length queued=0.139s ttft=1.267s decode=33.4 tok/s
+2026-12-01 15:49:08,611 INFO ingine.server: chatcmpl-ea4871f8bfbe69cb1728b8011efcf305: prompt=141 completion=256 finish=length queued=0.139s ttft=1.267s decode=33.4 tok/s
+2026-12-01 15:49:08,611 INFO ingine.server: chatcmpl-94abfc2ad0cfe7f6787e21fb237c1d85: prompt=137 completion=256 finish=length queued=0.139s ttft=1.267s decode=33.4 tok/s
+2026-12-01 15:49:08,850 INFO ingine.server: chatcmpl-e18e2a218673db42c519aa0e22d3f360: prompt=138 completion=256 finish=length queued=0.139s ttft=1.267s decode=32.4 tok/s
+2026-12-01 15:49:08,850 INFO ingine.server: chatcmpl-bbf6f7f3d46f559408870d830da493a0: prompt=138 completion=256 finish=length queued=0.140s ttft=1.268s decode=32.4 tok/s
+2026-12-01 15:49:08,904 INFO ingine.server: chatcmpl-67c114e658e278a49f52cf4af0b49b2b: prompt=135 completion=256 finish=length queued=0.000s ttft=0.136s decode=28.2 tok/s
+2026-12-01 15:49:10,629 INFO ingine.server: chatcmpl-3169a2689f39a60900953b6f362af01f: reuse=none reused=0 spec_rounds=5 drafter=target/dspark interrupted=false
+2026-12-01 15:49:10,630 INFO ingine.server: chatcmpl-3169a2689f39a60900953b6f362af01f: prompt=10403 completion=16 finish=length queued=0.000s ttft=1.492s decode=91.2 tok/s
+2026-12-01 15:49:10,794 INFO ingine.server: chatcmpl-31d13ac6066b7a3e1a54c28d5f98f6f4: reuse=checkpoint reused=10403 spec_rounds=5 drafter=target/dspark interrupted=false
+2026-12-01 15:49:10,795 INFO ingine.server: chatcmpl-31d13ac6066b7a3e1a54c28d5f98f6f4: prompt=10403 completion=16 finish=length queued=0.000s ttft=0.003s decode=93.3 tok/s
+2026-12-01 15:49:16,819 INFO ingine.server: chatcmpl-c21f1dac2416670f808d4aac22658c65: reuse=none reused=0 spec_rounds=5 drafter=target/dspark interrupted=false
+2026-12-01 15:49:16,820 INFO ingine.server: chatcmpl-c21f1dac2416670f808d4aac22658c65: prompt=39340 completion=16 finish=length queued=0.000s ttft=5.840s decode=86.3 tok/s
+2026-12-01 15:49:16,996 INFO ingine.server: chatcmpl-204260b4494606e611d4909c7dc05326: reuse=checkpoint reused=39340 spec_rounds=5 drafter=target/dspark interrupted=false
+2026-12-01 15:49:16,996 INFO ingine.server: chatcmpl-204260b4494606e611d4909c7dc05326: prompt=39340 completion=16 finish=length queued=0.000s ttft=0.002s decode=87.9 tok/s
+2026-12-01 15:49:30,153 INFO ingine.server: chatcmpl-e441f460644270b9312f0cf35c2f913e: reuse=none reused=0 spec_rounds=8 drafter=target/dspark interrupted=false
+2026-12-01 15:49:30,153 INFO ingine.server: chatcmpl-e441f460644270b9312f0cf35c2f913e: prompt=78670 completion=16 finish=length queued=0.000s ttft=12.828s decode=48.9 tok/s
+2026-12-01 15:49:30,465 INFO ingine.server: chatcmpl-a70a757520acba164cb73533232073b1: reuse=checkpoint reused=78670 spec_rounds=8 drafter=target/dspark interrupted=false
+2026-12-01 15:49:30,465 INFO ingine.server: chatcmpl-a70a757520acba164cb73533232073b1: prompt=78670 completion=16 finish=length queued=0.000s ttft=0.003s decode=49.6 tok/s
+2026-12-01 15:50:01,151 INFO ingine.server: chatcmpl-54cd425ea4813748545829363215cf2a: reuse=none reused=0 spec_rounds=8 drafter=target/dspark interrupted=false
+2026-12-01 15:50:01,152 INFO ingine.server: chatcmpl-54cd425ea4813748545829363215cf2a: prompt=157312 completion=16 finish=length queued=0.000s ttft=30.268s decode=40.1 tok/s
+2026-12-01 15:50:01,533 INFO ingine.server: chatcmpl-91422ebfd126466e8e2f09ccbb2dcea1: reuse=checkpoint reused=157312 spec_rounds=8 drafter=target/dspark interrupted=false
+2026-12-01 15:50:01,534 INFO ingine.server: chatcmpl-91422ebfd126466e8e2f09ccbb2dcea1: prompt=157312 completion=16 finish=length queued=0.000s ttft=0.003s decode=40.6 tok/s
+2026-12-01 15:50:01,846 INFO ingine.server: chatcmpl-0991bf4d34222a3145d686c88e32d69c: reuse=none reused=0 spec_rounds=2 drafter=dflash2 interrupted=false
+2026-12-01 15:50:01,847 INFO ingine.server: chatcmpl-0991bf4d34222a3145d686c88e32d69c: prompt=17 completion=8 finish=length queued=0.000s ttft=0.090s decode=84.8 tok/s
+2026-12-01 15:50:03,090 INFO ingine.server: chatcmpl-d2261b67a640ce5c18b7770bd13c12df: reuse=none reused=0 spec_rounds=0 drafter=target/dspark interrupted=false
+2026-12-01 15:50:03,091 INFO ingine.server: chatcmpl-d2261b67a640ce5c18b7770bd13c12df: prompt=8216 completion=1 finish=length queued=0.000s ttft=1.239s decode=-
+2026-12-01 15:50:07,930 INFO ingine.server: chatcmpl-6f335383d4c4233755b38d8b1deafc71: reuse=none reused=0 spec_rounds=0 drafter=target/dspark interrupted=false
+2026-12-01 15:50:07,930 INFO ingine.server: chatcmpl-6f335383d4c4233755b38d8b1deafc71: prompt=32768 completion=1 finish=length queued=0.000s ttft=4.830s decode=-
+2026-12-01 15:50:15,142 INFO ingine.server: chatcmpl-4c1a9d73c0264ac231823ea9384ae5dd: reuse=none reused=0 spec_rounds=237 drafter=dflash2 interrupted=false
+2026-12-01 15:50:15,143 INFO ingine.server: chatcmpl-4c1a9d73c0264ac231823ea9384ae5dd: prompt=46 completion=512 finish=length queued=0.000s ttft=0.159s decode=72.5 tok/s
+2026-12-01 15:50:21,975 INFO ingine.server: chatcmpl-5a9507945cdda1313497ef7c022c05c7: reuse=none reused=0 spec_rounds=219 drafter=dflash2 interrupted=false
+2026-12-01 15:50:21,976 INFO ingine.server: chatcmpl-5a9507945cdda1313497ef7c022c05c7: prompt=48 completion=512 finish=length queued=0.000s ttft=0.125s decode=76.2 tok/s
+2026-12-01 15:50:22,106 INFO ingine.server: chatcmpl-70ae5da7b95f4d4f2be682bbc227736d: reuse=none reused=0 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 15:50:26,980 INFO ingine.server: chatcmpl-058c0cf4f1ae42ef5acc135017158e23: prompt=69 completion=256 finish=length queued=0.115s ttft=0.656s decode=58.8 tok/s
+2026-12-01 15:50:27,922 INFO ingine.server: chatcmpl-004876dd6cedd6e971cd8236f1179e3f: prompt=69 completion=256 finish=length queued=0.114s ttft=0.655s decode=48.3 tok/s
+2026-12-01 15:50:28,249 INFO ingine.server: chatcmpl-70ae5da7b95f4d4f2be682bbc227736d: prompt=69 completion=256 finish=length queued=0.000s ttft=0.111s decode=41.5 tok/s
+2026-12-01 15:50:28,250 INFO ingine.server: chatcmpl-0e6ab7937c1194c6f9d6ef45d5768269: prompt=69 completion=256 finish=length queued=0.114s ttft=0.655s decode=45.5 tok/s
+2026-12-01 15:50:28,367 INFO ingine.server: chatcmpl-463a011586c43dd1831731a472d220cd: reuse=none reused=0 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 15:50:33,705 INFO ingine.server: chatcmpl-d7c948be17450db71e16a21c79c3ccc0: prompt=69 completion=256 finish=length queued=0.112s ttft=0.692s decode=53.6 tok/s
+2026-12-01 15:50:34,138 INFO ingine.server: chatcmpl-1079a42c7266fb17f4ead33feeade1f4: prompt=69 completion=256 finish=length queued=0.114s ttft=0.694s decode=49.1 tok/s
+2026-12-01 15:50:34,138 INFO ingine.server: chatcmpl-8dc213712cb1b1449714e4298c456393: prompt=69 completion=256 finish=length queued=0.115s ttft=0.694s decode=49.1 tok/s
+2026-12-01 15:50:34,428 INFO ingine.server: chatcmpl-fe2681ebe6aa1043f51da5cb0a3bdab9: prompt=69 completion=256 finish=length queued=0.114s ttft=0.694s decode=46.5 tok/s
+2026-12-01 15:50:34,912 INFO ingine.server: chatcmpl-3d3751ceff3ee2c7b05a1fe133a6dcdd: prompt=69 completion=256 finish=length queued=0.113s ttft=0.693s decode=42.8 tok/s
+2026-12-01 15:50:35,070 INFO ingine.server: chatcmpl-91ab4ba46a2b72140e51969742dded41: prompt=69 completion=256 finish=length queued=0.112s ttft=0.692s decode=41.6 tok/s
+2026-12-01 15:50:35,136 INFO ingine.server: chatcmpl-463a011586c43dd1831731a472d220cd: prompt=69 completion=256 finish=length queued=0.000s ttft=0.111s decode=37.6 tok/s
+2026-12-01 15:50:35,328 INFO ingine.server: chatcmpl-55f8e1593fdf6d6eb796c54896eed148: prompt=69 completion=256 finish=length queued=0.112s ttft=0.692s decode=40.0 tok/s
+2026-12-01 15:50:37,491 INFO ingine.server: chatcmpl-72e1025c2ad8582b87631f1f23b5d6b3: reuse=none reused=0 spec_rounds=0 drafter=target/dspark interrupted=true
+2026-12-01 15:50:55,187 INFO ingine.server: chatcmpl-72e1025c2ad8582b87631f1f23b5d6b3: prompt=15291 completion=400 finish=length queued=0.000s ttft=2.150s decode=22.5 tok/s
+2026-12-01 15:51:06,775 INFO ingine.server: chatcmpl-a8eea06636334b0bd0baf5064357929a: prompt=15291 completion=400 finish=length queued=0.014s ttft=19.615s decode=45.2 tok/s
+2026-12-01 15:51:07,169 INFO ingine.server: chatcmpl-784d2a5071a98eca47ebc660f599596e: prompt=15291 completion=400 finish=length queued=0.157s ttft=20.434s decode=42.4 tok/s
+2026-12-01 15:51:07,284 INFO ingine.server: chatcmpl-52913990fdfd2b8c3ecbd9b98d283f73: prompt=15291 completion=400 finish=length queued=1.158s ttft=21.254s decode=41.2 tok/s
+2026-12-01 15:51:08,203 INFO ingine.server: chatcmpl-18131ea5e34e416eaa5bc172be9489a2: reuse=none reused=0 spec_rounds=1 drafter=dflash2 interrupted=false
+2026-12-01 15:51:08,204 INFO ingine.server: chatcmpl-18131ea5e34e416eaa5bc172be9489a2: prompt=5968 completion=4 finish=length queued=0.000s ttft=0.862s decode=54.6 tok/s
+2026-12-01 15:51:09,350 INFO ingine.server: chatcmpl-33aea349ae594c27192074e84e7f7866: reuse=none reused=0 spec_rounds=0 drafter=target/dspark interrupted=true
+2026-12-01 15:51:11,093 INFO ingine.server: shared-prefix fork: src_slot=4 cloned=6 lanes at 5991 tokens
+2026-12-01 15:51:11,093 INFO ingine.server: prefix-anchor saved: src_slot=4 -> anchor_slot=31 at 5991 tokens (pool=1/4)
+2026-12-01 15:51:11,444 INFO ingine.server: shared-prefix fork: src_slot=0 cloned=1 lanes at 9961 tokens
+2026-12-01 15:51:11,444 INFO ingine.server: prefix-anchor saved: src_slot=0 -> anchor_slot=30 at 9961 tokens (pool=2/4)
+2026-12-01 15:51:11,813 INFO ingine.server: prefix-anchor reuse: cloned 4 lane(s) from persistent anchor pool
+2026-12-01 15:51:12,180 INFO ingine.server: shared-prefix fork: src_slot=1 cloned=2 lanes at 9961 tokens
+2026-12-01 15:51:12,180 INFO ingine.server: prefix-anchor saved: src_slot=1 -> anchor_slot=29 at 9961 tokens (pool=3/4)
+2026-12-01 15:51:12,908 INFO ingine.server: shared-prefix fork: src_slot=2 cloned=2 lanes at 9961 tokens
+2026-12-01 15:51:12,908 INFO ingine.server: prefix-anchor saved: src_slot=2 -> anchor_slot=28 at 9961 tokens (pool=4/4)
+2026-12-01 15:51:13,283 INFO ingine.server: prefix-anchor reuse: cloned 4 lane(s) from persistent anchor pool
+2026-12-01 15:51:13,649 INFO ingine.server: shared-prefix fork: src_slot=3 cloned=3 lanes at 9961 tokens
+2026-12-01 15:51:13,649 INFO ingine.server: prefix-anchor saved: src_slot=3 -> anchor_slot=30 at 9961 tokens (pool=4/4)
+2026-12-01 15:51:34,484 INFO ingine.server: chatcmpl-33aea349ae594c27192074e84e7f7866: prompt=11964 completion=384 finish=length queued=0.000s ttft=5.832s decode=18.7 tok/s
+2026-12-01 15:51:44,570 INFO ingine.server: prefix-anchor saved: src_slot=0 -> anchor_slot=29 at 11964 tokens (pool=4/4)
+2026-12-01 15:51:50,718 INFO ingine.server: chatcmpl-883e2b023b1c8639879c06c47367108c: prompt=11964 completion=384 finish=length queued=1.140s ttft=18.796s decode=16.2 tok/s
+2026-12-01 15:51:50,719 INFO ingine.server: chatcmpl-353de7a4583ec611b8708011177040ba: prompt=11964 completion=384 finish=length queued=0.570s ttft=17.168s decode=18.4 tok/s
+2026-12-01 15:51:50,879 INFO ingine.server: prefix-anchor reuse: cloned 2 lane(s) from persistent anchor pool
+2026-12-01 15:51:52,224 INFO ingine.server: chatcmpl-59fe9b1acf77ec9f728f19b03b96bbb2: prompt=11964 completion=384 finish=length queued=0.603s ttft=17.286s decode=16.1 tok/s
+2026-12-01 15:51:52,385 INFO ingine.server: prefix-anchor reuse: cloned 1 lane(s) from persistent anchor pool
+2026-12-01 15:51:52,386 INFO ingine.server: chatcmpl-0c0eeba665f4791fcc3fe27e08a0c189: prompt=11964 completion=384 finish=length queued=0.599s ttft=17.967s decode=16.5 tok/s
+2026-12-01 15:51:52,719 INFO ingine.server: prefix-anchor reuse: cloned 1 lane(s) from persistent anchor pool
+2026-12-01 15:51:52,877 INFO ingine.server: chatcmpl-b9f558027e2e11ba594a332e62546d7c: prompt=11964 completion=384 finish=length queued=0.340s ttft=18.118s decode=15.3 tok/s
+2026-12-01 15:51:53,205 INFO ingine.server: prefix-anchor reuse: cloned 1 lane(s) from persistent anchor pool
+2026-12-01 15:51:53,205 INFO ingine.server: chatcmpl-91bdfb899cedb04c032244d302bec0bb: prompt=11964 completion=384 finish=length queued=1.140s ttft=18.980s decode=14.7 tok/s
+2026-12-01 15:51:53,357 INFO ingine.server: prefix-anchor reuse: cloned 1 lane(s) from persistent anchor pool
+2026-12-01 15:51:53,832 INFO ingine.server: chatcmpl-cdac62df7e1ffa88cb4097bb128c92ca: prompt=11964 completion=384 finish=length queued=0.572s ttft=16.985s decode=15.9 tok/s
+2026-12-01 15:51:54,154 INFO ingine.server: prefix-anchor reuse: cloned 1 lane(s) from persistent anchor pool
+2026-12-01 15:51:54,154 INFO ingine.server: chatcmpl-0a913285f45e2dc4907ef75cecb6457c: prompt=11964 completion=384 finish=length queued=0.342s ttft=17.937s decode=14.4 tok/s
+2026-12-01 15:51:54,292 INFO ingine.server: prefix-anchor reuse: cloned 1 lane(s) from persistent anchor pool
+2026-12-01 15:51:55,042 INFO ingine.server: chatcmpl-796b619021f9c3348faf8608cb7e28e8: prompt=11964 completion=384 finish=length queued=0.573s ttft=16.657s decode=14.9 tok/s
+2026-12-01 15:51:55,168 INFO ingine.server: prefix-anchor reuse: cloned 1 lane(s) from persistent anchor pool
+2026-12-01 15:51:55,169 INFO ingine.server: chatcmpl-86722196da21d1fb5f7e422b38ee1ad1: prompt=11964 completion=384 finish=length queued=0.568s ttft=17.349s decode=15.3 tok/s
+2026-12-01 15:51:55,338 INFO ingine.server: shared-prefix fork: src_slot=14 cloned=2 lanes at 9961 tokens
+2026-12-01 15:51:55,338 INFO ingine.server: prefix-anchor saved: src_slot=14 -> anchor_slot=29 at 9961 tokens (pool=4/4)
+2026-12-01 15:51:55,477 INFO ingine.server: prefix-anchor reuse: cloned 1 lane(s) from persistent anchor pool
+2026-12-01 15:51:55,608 INFO ingine.server: chatcmpl-c09c15923b4c53fa331935e4c22b9fcd: prompt=11964 completion=384 finish=length queued=1.139s ttft=19.163s decode=13.6 tok/s
+2026-12-01 15:51:55,901 INFO ingine.server: prefix-anchor reuse: cloned 1 lane(s) from persistent anchor pool
+2026-12-01 15:51:56,438 INFO ingine.server: chatcmpl-05b835c5fdf074e424362a6663969f1b: prompt=11964 completion=384 finish=length queued=0.601s ttft=17.470s decode=13.8 tok/s
+2026-12-01 15:51:56,438 INFO ingine.server: chatcmpl-148d57d0dec340b206af91028c82be63: prompt=11964 completion=384 finish=length queued=0.340s ttft=18.303s decode=13.5 tok/s
+2026-12-01 15:51:56,708 INFO ingine.server: prefix-anchor reuse: cloned 2 lane(s) from persistent anchor pool
+2026-12-01 15:51:57,454 INFO ingine.server: chatcmpl-927ab8b55fc1c42d181b4c69a267815d: prompt=11964 completion=384 finish=length queued=0.600s ttft=17.786s decode=13.5 tok/s
+2026-12-01 15:51:57,454 INFO ingine.server: chatcmpl-0d44cc7253ad52608e5ec7d1d6d73bb9: prompt=11964 completion=384 finish=length queued=0.339s ttft=18.601s decode=13.1 tok/s
+2026-12-01 15:51:57,504 INFO ingine.server: prefix-anchor reuse: cloned 2 lane(s) from persistent anchor pool
+2026-12-01 15:51:57,679 INFO ingine.server: shared-prefix fork: src_slot=8 cloned=2 lanes at 9961 tokens
+2026-12-01 15:51:57,679 INFO ingine.server: prefix-anchor saved: src_slot=8 -> anchor_slot=31 at 9961 tokens (pool=4/4)
+2026-12-01 15:52:04,378 INFO ingine.server: chatcmpl-21343b57513a7594aa129c45ed7b694a: prompt=13318 completion=384 finish=length queued=0.139s ttft=11.611s decode=21.0 tok/s
+2026-12-01 15:52:04,683 INFO ingine.server: prefix-anchor saved: src_slot=12 -> anchor_slot=29 at 11964 tokens (pool=4/4)
+2026-12-01 15:52:04,993 INFO ingine.server: prefix-anchor saved: src_slot=15 -> anchor_slot=30 at 11964 tokens (pool=4/4)
+2026-12-01 15:52:05,306 INFO ingine.server: prefix-anchor saved: src_slot=3 -> anchor_slot=28 at 11964 tokens (pool=4/4)
+2026-12-01 15:52:05,616 INFO ingine.server: prefix-anchor saved: src_slot=6 -> anchor_slot=31 at 11964 tokens (pool=4/4)
+2026-12-01 15:52:05,925 INFO ingine.server: prefix-anchor saved: src_slot=9 -> anchor_slot=29 at 11964 tokens (pool=4/4)
+2026-12-01 15:52:06,231 INFO ingine.server: prefix-anchor saved: src_slot=7 -> anchor_slot=30 at 11964 tokens (pool=4/4)
+2026-12-01 15:52:06,536 INFO ingine.server: prefix-anchor saved: src_slot=10 -> anchor_slot=28 at 11964 tokens (pool=4/4)
+2026-12-01 15:52:06,784 INFO ingine.server: prefix-anchor saved: src_slot=1 -> anchor_slot=31 at 11964 tokens (pool=4/4)
+2026-12-01 15:52:07,027 INFO ingine.server: prefix-anchor saved: src_slot=14 -> anchor_slot=29 at 11964 tokens (pool=4/4)
+2026-12-01 15:52:07,272 INFO ingine.server: prefix-anchor saved: src_slot=8 -> anchor_slot=30 at 11964 tokens (pool=4/4)
+2026-12-01 15:52:07,519 INFO ingine.server: prefix-anchor saved: src_slot=11 -> anchor_slot=28 at 11964 tokens (pool=4/4)
+2026-12-01 15:52:07,764 INFO ingine.server: prefix-anchor saved: src_slot=2 -> anchor_slot=31 at 11964 tokens (pool=4/4)
+2026-12-01 15:52:08,010 INFO ingine.server: prefix-anchor saved: src_slot=5 -> anchor_slot=29 at 11964 tokens (pool=4/4)
+2026-12-01 15:52:08,258 INFO ingine.server: prefix-anchor saved: src_slot=4 -> anchor_slot=30 at 11964 tokens (pool=4/4)
+2026-12-01 15:52:08,501 INFO ingine.server: prefix-anchor saved: src_slot=13 -> anchor_slot=28 at 11964 tokens (pool=4/4)
+2026-12-01 15:52:35,014 INFO ingine.server: chatcmpl-06976d87766248c5695c0e6e41770640: prompt=13212 completion=384 finish=length queued=0.155s ttft=18.067s decode=14.6 tok/s
+2026-12-01 15:52:42,154 INFO ingine.server: chatcmpl-09f22ddc30e7b83eb3a6d27ee808ada9: prompt=13212 completion=384 finish=length queued=0.155s ttft=25.064s decode=14.5 tok/s
+2026-12-01 15:52:42,650 INFO ingine.server: chatcmpl-5d31e39e656c3cb9e6c43889767578ad: prompt=13212 completion=384 finish=length queued=0.322s ttft=26.128s decode=16.2 tok/s
+2026-12-01 15:52:42,813 INFO ingine.server: chatcmpl-52742dab0e5b0385df5eb293336042b2: prompt=13212 completion=384 finish=length queued=0.327s ttft=26.619s decode=16.1 tok/s
+2026-12-01 15:52:42,963 INFO ingine.server: chatcmpl-67aee33f14e55faa01ddd9f56df1df41: prompt=13212 completion=384 finish=length queued=0.155s ttft=23.559s decode=14.1 tok/s
+2026-12-01 15:52:43,427 INFO ingine.server: chatcmpl-e3b04bd1fee2bbbab559bf73860c6d3f: prompt=13212 completion=384 finish=length queued=0.318s ttft=28.461s decode=18.1 tok/s
+2026-12-01 15:52:47,245 INFO ingine.server: chatcmpl-f8087130d89efeb1b14f3ba674843c33: prompt=13212 completion=384 finish=length queued=0.133s ttft=31.638s decode=17.9 tok/s
+2026-12-01 15:52:47,941 INFO ingine.server: chatcmpl-aa58190da1c4ab8443cad217bf30d88c: prompt=13212 completion=384 finish=length queued=0.121s ttft=30.751s decode=17.3 tok/s
+2026-12-01 15:52:47,941 INFO ingine.server: chatcmpl-5096f5c554a41a2d1c819e8da3e477a2: prompt=13212 completion=384 finish=length queued=0.303s ttft=34.227s decode=20.7 tok/s
+2026-12-01 15:52:48,075 INFO ingine.server: chatcmpl-c360966a7692aa04d3d60a60ab0c765c: prompt=13212 completion=384 finish=length queued=0.146s ttft=29.087s decode=14.9 tok/s
+2026-12-01 15:52:48,329 INFO ingine.server: chatcmpl-a75e4f758405b77d8a11880ec44248c2: prompt=13212 completion=384 finish=length queued=0.288s ttft=33.787s decode=20.2 tok/s
+2026-12-01 15:52:49,429 INFO ingine.server: chatcmpl-43925e9ac13dc4e953e97eb2597f7aad: prompt=13212 completion=384 finish=length queued=0.266s ttft=36.602s decode=23.4 tok/s
+2026-12-01 15:52:49,521 INFO ingine.server: chatcmpl-40b3c9c1a1fcb574d811466e1e6b234c: prompt=13212 completion=384 finish=length queued=0.266s ttft=36.602s decode=23.2 tok/s
+2026-12-01 15:52:49,895 INFO ingine.server: chatcmpl-9487f236ee38bbcaa816b7432e9ec4b2: prompt=13297 completion=384 finish=length queued=0.045s ttft=36.726s decode=24.4 tok/s
+2026-12-01 15:52:50,541 INFO ingine.server: chatcmpl-c46080c38ec455536571561d891c0dce: prompt=13353 completion=384 finish=length queued=0.044s ttft=36.901s decode=23.7 tok/s
+2026-12-01 15:52:51,380 INFO ingine.server: chatcmpl-0a6e813e04ae1941dc7a02d50cb567fc: reuse=none reused=0 spec_rounds=7 drafter=dflash2 interrupted=false
+2026-12-01 15:52:51,380 INFO ingine.server: chatcmpl-0a6e813e04ae1941dc7a02d50cb567fc: prompt=2479 completion=16 finish=length queued=0.000s ttft=0.530s decode=62.1 tok/s
+2026-12-01 15:52:57,898 INFO ingine.server: chatcmpl-854671a7e434c5f3e1f9d4c26d123026: reuse=parked reused=2461 spec_rounds=157 drafter=dflash2 interrupted=false
+2026-12-01 15:52:57,898 INFO ingine.server: chatcmpl-854671a7e434c5f3e1f9d4c26d123026: prompt=2518 completion=512 finish=length queued=0.000s ttft=0.146s decode=85.6 tok/s
+2026-12-01 15:53:04,202 INFO ingine.server: chatcmpl-d81591fe2d058873f3b1b4420f2bdbe4: reuse=parked reused=2461 spec_rounds=147 drafter=dflash2 interrupted=false
+2026-12-01 15:53:04,202 INFO ingine.server: chatcmpl-d81591fe2d058873f3b1b4420f2bdbe4: prompt=2518 completion=512 finish=length queued=0.000s ttft=0.145s decode=88.8 tok/s
+2026-12-01 15:53:09,845 INFO ingine.server: chatcmpl-957c0198f2b75d8147b8524d8fcd1896: reuse=parked reused=2461 spec_rounds=136 drafter=dflash2 interrupted=false
+2026-12-01 15:53:09,845 INFO ingine.server: chatcmpl-957c0198f2b75d8147b8524d8fcd1896: prompt=2520 completion=512 finish=length queued=5.899s ttft=6.050s decode=93.0 tok/s
+2026-12-01 15:53:10,403 INFO ingine.server: chatcmpl-730d283a8356f46f98d14f4f451a3caf: reuse=parked reused=2461 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 15:53:23,626 INFO ingine.server: chatcmpl-730d283a8356f46f98d14f4f451a3caf: prompt=2518 completion=512 finish=length queued=0.000s ttft=0.146s decode=38.6 tok/s
+2026-12-01 15:53:23,808 INFO ingine.server: chatcmpl-237bf9f8755741743f68a72ebb27052f: prompt=2520 completion=512 finish=length queued=0.151s ttft=0.286s decode=38.5 tok/s
+2026-12-01 15:53:25,884 INFO ingine.server: chatcmpl-0ad70daa6e91a7df69bff40c34ad72fd: prompt=2517 completion=512 finish=length queued=0.150s ttft=0.550s decode=33.9 tok/s
+2026-12-01 15:53:26,046 INFO ingine.server: chatcmpl-1bed9cb6183c09acc0582ed147ca8a16: prompt=2513 completion=512 finish=length queued=0.150s ttft=0.849s decode=34.2 tok/s
+2026-12-01 15:53:26,604 INFO ingine.server: chatcmpl-da53f93afc38393bed7372ed3ddf50dc: reuse=parked reused=2461 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 15:53:44,615 INFO ingine.server: chatcmpl-36dd07c7c32fd7a34be1f61efc497253: prompt=2517 completion=512 finish=length queued=0.151s ttft=1.174s decode=30.1 tok/s
+2026-12-01 15:53:44,844 INFO ingine.server: chatcmpl-8115797ed69884b92474b613829b69cf: prompt=2520 completion=512 finish=length queued=0.151s ttft=0.855s decode=29.1 tok/s
+2026-12-01 15:53:44,966 INFO ingine.server: chatcmpl-695375da95143c7e2ea9e0dfceeefb97: prompt=2517 completion=512 finish=length queued=0.152s ttft=0.543s decode=28.4 tok/s
+2026-12-01 15:53:45,386 INFO ingine.server: chatcmpl-e909153a88df01263070781f83139012: prompt=2516 completion=512 finish=length queued=0.150s ttft=1.508s decode=29.3 tok/s
+2026-12-01 15:53:46,688 INFO ingine.server: chatcmpl-da53f93afc38393bed7372ed3ddf50dc: prompt=2518 completion=512 finish=length queued=0.000s ttft=0.148s decode=25.4 tok/s
+2026-12-01 15:53:46,854 INFO ingine.server: chatcmpl-e2876ab7152f7e8c9da0ca64d62ea03b: prompt=2517 completion=512 finish=length queued=0.149s ttft=1.856s decode=27.6 tok/s
+2026-12-01 15:53:46,854 INFO ingine.server: chatcmpl-df11137461d4a76b558b5aa6424e88c1: prompt=2517 completion=512 finish=length queued=0.152s ttft=0.283s decode=25.4 tok/s
+2026-12-01 15:53:48,270 INFO ingine.server: chatcmpl-a2c8432cdac97abe1539d8b8c90d31d0: prompt=2513 completion=512 finish=length queued=0.149s ttft=2.209s decode=26.1 tok/s
+2026-12-01 15:53:48,842 INFO ingine.server: chatcmpl-e7397ac3cd318e6ce4b099ea3f5c7e2c: reuse=parked reused=2461 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 15:54:07,126 INFO ingine.server: chatcmpl-dd239d69ec64d0f8608ea9ee280ac584: prompt=2512 completion=512 finish=length queued=0.150s ttft=1.480s decode=30.1 tok/s
+2026-12-01 15:54:10,253 INFO ingine.server: chatcmpl-e94fb73a741fcb9d98a5cd2c2ea60f3c: prompt=2515 completion=512 finish=length queued=0.148s ttft=3.686s decode=28.6 tok/s
+2026-12-01 15:54:12,798 INFO ingine.server: chatcmpl-e7397ac3cd318e6ce4b099ea3f5c7e2c: prompt=2518 completion=512 finish=length queued=0.000s ttft=0.149s decode=21.3 tok/s
+2026-12-01 15:54:12,949 INFO ingine.server: chatcmpl-761207fbdfb7c439c234368a8926bcdc: prompt=2510 completion=512 finish=length queued=0.149s ttft=2.533s decode=23.5 tok/s
+2026-12-01 15:54:14,273 INFO ingine.server: chatcmpl-7f8de11b6e19e91cae1f0ee1d265a139: prompt=2520 completion=512 finish=length queued=0.148s ttft=3.300s decode=22.9 tok/s
+2026-12-01 15:54:14,553 INFO ingine.server: chatcmpl-4165c7fa621671bd3f8b9b066428ab64: prompt=2517 completion=512 finish=length queued=0.150s ttft=1.170s decode=20.7 tok/s
+2026-12-01 15:54:15,392 INFO ingine.server: chatcmpl-5b4c02147eb5900b20041507c3cb41bf: prompt=2517 completion=512 finish=length queued=0.150s ttft=1.816s decode=20.5 tok/s
+2026-12-01 15:54:15,656 INFO ingine.server: chatcmpl-60adda8f9707353c583b9fd7ca23bb45: prompt=2516 completion=512 finish=length queued=0.149s ttft=2.905s decode=21.2 tok/s
+2026-12-01 15:54:15,656 INFO ingine.server: chatcmpl-f32a1d0ed94c694000f9f06645e3ff62: prompt=2518 completion=512 finish=length queued=0.149s ttft=2.178s decode=20.6 tok/s
+2026-12-01 15:54:16,040 INFO ingine.server: chatcmpl-cd38084d0d9d7187a9f7406b44775d33: prompt=2517 completion=512 finish=length queued=0.147s ttft=4.075s decode=22.0 tok/s
+2026-12-01 15:54:16,157 INFO ingine.server: chatcmpl-c7afe51e33306a638c3740378ba86606: prompt=2516 completion=512 finish=length queued=0.147s ttft=4.889s decode=22.6 tok/s
+2026-12-01 15:54:16,800 INFO ingine.server: chatcmpl-b81f03f9ccb8511e91f91d0e0154ba58: prompt=2517 completion=512 finish=length queued=0.147s ttft=4.468s decode=21.6 tok/s
+2026-12-01 15:54:16,901 INFO ingine.server: chatcmpl-571da51632170e8b5eff1232940328ed: prompt=2520 completion=512 finish=length queued=0.152s ttft=0.549s decode=18.5 tok/s
+2026-12-01 15:54:17,636 INFO ingine.server: chatcmpl-d6ef5a45cfe069733266300a3a50f298: prompt=2511 completion=512 finish=length queued=0.153s ttft=0.284s decode=17.8 tok/s
+2026-12-01 15:54:17,781 INFO ingine.server: chatcmpl-7b94a78ff7cd9fba6d88a5a7de7d5649: prompt=2519 completion=512 finish=length queued=0.150s ttft=0.860s decode=18.1 tok/s
+2026-12-01 15:54:18,846 INFO ingine.server: chatcmpl-841611ff2a2145783bb92ad3c339e07e: prompt=2513 completion=512 finish=length queued=0.147s ttft=5.319s decode=20.6 tok/s
+2026-12-01 15:54:19,411 INFO ingine.server: chatcmpl-fffc5e1b7e5f5ec6408ec05078551243: reuse=parked reused=2461 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 15:54:47,980 INFO ingine.server: chatcmpl-721351fafe63a1d0ab9b5020424e542c: prompt=2512 completion=512 finish=length queued=0.147s ttft=3.237s decode=20.1 tok/s
+2026-12-01 15:54:48,185 INFO ingine.server: chatcmpl-3be1a2134ce6e29b4e3037643ece447b: prompt=2519 completion=512 finish=length queued=0.147s ttft=2.141s decode=19.1 tok/s
+2026-12-01 15:54:49,198 INFO ingine.server: chatcmpl-fffc5e1b7e5f5ec6408ec05078551243: prompt=2518 completion=512 finish=length queued=0.000s ttft=0.147s decode=17.2 tok/s
+2026-12-01 15:54:49,198 INFO ingine.server: chatcmpl-3d2ca12966af08659c0377a21c0dc4c3: prompt=2518 completion=512 finish=length queued=0.147s ttft=2.506s decode=18.6 tok/s
+2026-12-01 15:54:49,794 INFO ingine.server: chatcmpl-1a6da5a59355be63179390bf55ddde47: prompt=2518 completion=512 finish=length queued=0.146s ttft=5.729s decode=20.6 tok/s
+2026-12-01 15:54:49,996 INFO ingine.server: chatcmpl-73195cf33f17dc87312d5eaa34abcb89: prompt=2514 completion=512 finish=length queued=0.149s ttft=0.821s decode=17.1 tok/s
+2026-12-01 15:54:50,194 INFO ingine.server: chatcmpl-0b7daf76000c2e01e18178c8d3528dfa: prompt=2516 completion=512 finish=length queued=0.148s ttft=1.799s decode=17.5 tok/s
+2026-12-01 15:54:51,534 INFO ingine.server: chatcmpl-af195f1fb003a0195a9377999c4389ed: prompt=2516 completion=512 finish=length queued=0.148s ttft=1.135s decode=16.4 tok/s
+2026-12-01 15:54:51,718 INFO ingine.server: chatcmpl-9ce4428859c95a419e16e4dd9ba13431: prompt=2517 completion=512 finish=length queued=0.147s ttft=4.448s decode=18.2 tok/s
+2026-12-01 15:54:51,899 INFO ingine.server: chatcmpl-a6c4bd4fa66dcf3f3a105f69b690ecee: prompt=2515 completion=512 finish=length queued=0.146s ttft=5.287s decode=18.7 tok/s
+2026-12-01 15:54:52,594 INFO ingine.server: chatcmpl-478cb4d1932d88b995de427ea928ba59: prompt=2515 completion=512 finish=length queued=0.147s ttft=4.043s decode=17.4 tok/s
+2026-12-01 15:54:53,295 INFO ingine.server: chatcmpl-c014516ede218e16bec65f4c9c99352f: prompt=2509 completion=512 finish=length queued=0.147s ttft=3.639s decode=16.8 tok/s
+2026-12-01 15:54:53,468 INFO ingine.server: chatcmpl-a171e660039eaebbff68dc21a40ad71b: prompt=2515 completion=512 finish=length queued=0.149s ttft=0.533s decode=15.2 tok/s
+2026-12-01 15:54:54,827 INFO ingine.server: chatcmpl-d14bf8a952814e451118b88c2239ccbf: prompt=2522 completion=512 finish=length queued=0.150s ttft=0.288s decode=14.5 tok/s
+2026-12-01 15:54:56,319 INFO ingine.server: chatcmpl-defaf617fcb56982f8b87fc82a281345: prompt=2518 completion=512 finish=length queued=0.147s ttft=2.870s decode=14.9 tok/s
+2026-12-01 15:54:56,485 INFO ingine.server: chatcmpl-5c50a5af67184b4923ecb8cb000acd28: prompt=2517 completion=512 finish=length queued=0.148s ttft=1.473s decode=14.3 tok/s
+2026-12-01 15:54:56,485 INFO ingine.server: chatcmpl-3c9ccb0b1d8ea1b9a2cdf79eaccafc52: prompt=2515 completion=512 finish=length queued=0.143s ttft=13.242s decode=21.3 tok/s
+2026-12-01 15:54:56,799 INFO ingine.server: chatcmpl-99a9bbc30a46fe0b5fbf55616d642fdf: prompt=2517 completion=512 finish=length queued=0.145s ttft=10.589s decode=19.0 tok/s
+2026-12-01 15:54:56,799 INFO ingine.server: chatcmpl-ab6eb45f60e1f6f507926c386dc7521d: prompt=2520 completion=512 finish=length queued=0.146s ttft=7.586s decode=17.1 tok/s
+2026-12-01 15:54:57,231 INFO ingine.server: chatcmpl-9b7edc36ba03c50a145ec8a02fbb8d17: prompt=2520 completion=512 finish=length queued=0.146s ttft=7.104s decode=16.6 tok/s
+2026-12-01 15:54:58,389 INFO ingine.server: chatcmpl-00583bebc472bf7a9603df71b567718e: prompt=2510 completion=512 finish=length queued=0.147s ttft=4.861s decode=14.9 tok/s
+2026-12-01 15:54:58,799 INFO ingine.server: chatcmpl-fc89cf8868e961b0e65e03ff088358d5: prompt=2516 completion=512 finish=length queued=0.146s ttft=6.183s decode=15.3 tok/s
+2026-12-01 15:54:59,223 INFO ingine.server: chatcmpl-45f60e490bf84deea0f430dd2cdec310: prompt=2517 completion=512 finish=length queued=0.144s ttft=11.641s decode=18.0 tok/s
+2026-12-01 15:54:59,356 INFO ingine.server: chatcmpl-ada3d8774cca355eeaa6782c7a3dc439: prompt=2517 completion=512 finish=length queued=0.145s ttft=9.559s decode=16.7 tok/s
+2026-12-01 15:54:59,484 INFO ingine.server: chatcmpl-a924ff88de8e3926bc1924e182c3d268: prompt=2521 completion=512 finish=length queued=0.145s ttft=9.057s decode=16.4 tok/s
+2026-12-01 15:54:59,484 INFO ingine.server: chatcmpl-0cd37e40e03cc9b2584a22219a205158: prompt=2519 completion=512 finish=length queued=0.145s ttft=8.553s decode=16.1 tok/s
+2026-12-01 15:54:59,484 INFO ingine.server: chatcmpl-35b938873c6a073fac5453670cbdc97e: prompt=2514 completion=512 finish=length queued=0.144s ttft=12.170s decode=18.2 tok/s
+2026-12-01 15:54:59,592 INFO ingine.server: chatcmpl-ed64dce3791467239ccc844932a0fd5c: prompt=2513 completion=512 finish=length queued=0.146s ttft=6.631s decode=15.2 tok/s
+2026-12-01 15:54:59,794 INFO ingine.server: chatcmpl-c81eea5409f1300b0875ac3f984c3662: prompt=2516 completion=512 finish=length queued=0.144s ttft=11.103s decode=17.4 tok/s
+2026-12-01 15:54:59,960 INFO ingine.server: chatcmpl-89024afc97cb559e5a0523f51bc8cf77: prompt=2521 completion=512 finish=length queued=0.145s ttft=8.061s decode=15.7 tok/s
+2026-12-01 15:55:00,476 INFO ingine.server: chatcmpl-79eb90f1138ee35ca5e0817150ab8195: prompt=2514 completion=512 finish=length queued=0.145s ttft=10.074s decode=16.4 tok/s
+2026-12-01 15:55:02,310 INFO ingine.server: chatcmpl-4f9fc99ed902ff52ab0e8c461c21c87b: prompt=2511 completion=512 finish=length queued=0.143s ttft=12.705s decode=16.8 tok/s
+2026-12-01 15:55:02,926 INFO ingine.server: chatcmpl-a01cea423c7d1880d400de0ff7f9af91: reuse=parked reused=2461 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 15:55:30,097 INFO ingine.server: chatcmpl-e43339e7fcf0e312d360b9bed9fd48a8: prompt=2514 completion=512 finish=length queued=0.157s ttft=0.289s decode=18.9 tok/s
+2026-12-01 15:55:31,045 INFO ingine.server: chatcmpl-a01cea423c7d1880d400de0ff7f9af91: prompt=2522 completion=512 finish=length queued=0.000s ttft=0.152s decode=18.2 tok/s
+2026-12-01 15:55:31,570 INFO ingine.server: chatcmpl-04aa60d97c067b329f852b3fe0c349ab: prompt=2530 completion=512 finish=length queued=0.155s ttft=0.520s decode=18.1 tok/s
+2026-12-01 15:55:33,958 INFO ingine.server: chatcmpl-28555732cbf12438fe9d07ce540e4911: prompt=2525 completion=512 finish=length queued=0.153s ttft=2.495s decode=17.8 tok/s
+2026-12-01 15:55:34,924 INFO ingine.server: chatcmpl-c5babf6b71fb663a64d7c7b514edcd29: prompt=2517 completion=512 finish=length queued=0.153s ttft=5.645s decode=19.3 tok/s
+2026-12-01 15:55:39,368 INFO ingine.server: chatcmpl-08aa3b6866d5895b136208923fa2429a: prompt=2533 completion=512 finish=length queued=0.153s ttft=4.400s decode=15.9 tok/s
+2026-12-01 15:55:39,368 INFO ingine.server: chatcmpl-9cc5e672fe6ef91def9691b19104d04a: prompt=2517 completion=512 finish=length queued=0.153s ttft=5.223s decode=16.3 tok/s
+2026-12-01 15:55:39,706 INFO ingine.server: chatcmpl-d7fed6318d2388912b1196e063af5e72: prompt=2518 completion=512 finish=length queued=0.153s ttft=3.620s decode=15.3 tok/s
+2026-12-01 15:55:39,706 INFO ingine.server: chatcmpl-c9718e253add48487283c1a07684fa2c: prompt=2531 completion=512 finish=length queued=0.152s ttft=6.946s decode=17.0 tok/s
+2026-12-01 15:55:39,707 INFO ingine.server: chatcmpl-fb4b09ab209a935940fce59f565d68bc: prompt=2528 completion=512 finish=length queued=0.154s ttft=1.803s decode=14.5 tok/s
+2026-12-01 15:55:40,252 INFO ingine.server: chatcmpl-a654a5fc745d5fe7f4a26c40ae2279a8: prompt=2521 completion=512 finish=length queued=0.154s ttft=1.483s decode=14.2 tok/s
+2026-12-01 15:55:40,451 INFO ingine.server: chatcmpl-b348d98093087da0f339793bbcf5c0d5: prompt=2518 completion=512 finish=length queued=0.153s ttft=4.806s decode=15.5 tok/s
+2026-12-01 15:55:40,451 INFO ingine.server: chatcmpl-bbf9649ebae30f49be92a1841b687bdb: prompt=2520 completion=512 finish=length queued=0.153s ttft=4.008s decode=15.2 tok/s
+2026-12-01 15:55:40,784 INFO ingine.server: chatcmpl-5de09e2074f8871906b33245918099ca: prompt=2517 completion=512 finish=length queued=0.153s ttft=2.859s decode=14.5 tok/s
+2026-12-01 15:55:41,491 INFO ingine.server: chatcmpl-400b6e7d51845ea7fabfea2cd8b51755: prompt=2521 completion=512 finish=length queued=0.154s ttft=1.140s decode=13.6 tok/s
+2026-12-01 15:55:41,810 INFO ingine.server: chatcmpl-d11582573ec9fd5e5039a30eab776c15: prompt=2523 completion=512 finish=length queued=0.152s ttft=8.332s decode=16.6 tok/s
+2026-12-01 15:55:41,810 INFO ingine.server: chatcmpl-21d5745c95a2b7b676def05ceff44aa9: prompt=2518 completion=512 finish=length queued=0.154s ttft=2.157s decode=13.9 tok/s
+2026-12-01 15:55:41,810 INFO ingine.server: chatcmpl-a4fb464c26759986a399a82862bfe070: prompt=2509 completion=512 finish=length queued=0.152s ttft=7.859s decode=16.4 tok/s
+2026-12-01 15:55:42,324 INFO ingine.server: chatcmpl-338f9e046c18ccf3fa62b5f79077d939: prompt=2517 completion=512 finish=length queued=0.152s ttft=6.079s decode=15.3 tok/s
+2026-12-01 15:55:42,511 INFO ingine.server: chatcmpl-98c0574556a60ab06dc9b7e0c135e291: prompt=2513 completion=512 finish=length queued=0.154s ttft=0.811s decode=13.1 tok/s
+2026-12-01 15:55:42,511 INFO ingine.server: chatcmpl-f7b9315bd0baab73b9873cd83439a758: prompt=2516 completion=512 finish=length queued=0.152s ttft=6.512s decode=15.4 tok/s
+2026-12-01 15:55:43,293 INFO ingine.server: chatcmpl-af5d23fa74de2e5e07a9d51bd9bbd449: prompt=2514 completion=512 finish=length queued=0.151s ttft=10.292s decode=16.9 tok/s
+2026-12-01 15:55:45,173 INFO ingine.server: chatcmpl-db0c8119428b32f01cb359e1fda73883: prompt=2514 completion=512 finish=length queued=0.151s ttft=8.800s decode=15.2 tok/s
+2026-12-01 15:55:46,302 INFO ingine.server: chatcmpl-1ebecdc2d53752298513bce78b506f28: prompt=2515 completion=512 finish=length queued=0.151s ttft=9.781s decode=15.1 tok/s
+2026-12-01 15:55:46,302 INFO ingine.server: chatcmpl-7c94541dda289b7418b7d0853a80666d: prompt=2518 completion=512 finish=length queued=0.151s ttft=9.282s decode=14.9 tok/s
+2026-12-01 15:55:46,653 INFO ingine.server: chatcmpl-e6a871ba1755ef5fa70a822e606a96b6: prompt=2530 completion=512 finish=length queued=0.153s ttft=3.227s decode=12.6 tok/s
+2026-12-01 15:55:46,990 INFO ingine.server: chatcmpl-5809fee65d98f2e78dc50e3e8de9e836: prompt=2520 completion=512 finish=length queued=0.151s ttft=12.938s decode=16.3 tok/s
+2026-12-01 15:55:47,665 INFO ingine.server: chatcmpl-0ccdbd56541d0b0024131a32cd4f6c7a: prompt=2516 completion=512 finish=length queued=0.151s ttft=12.405s decode=15.7 tok/s
+2026-12-01 15:55:47,998 INFO ingine.server: chatcmpl-3dc2293a0c70f8cc98bd4e3b30b58464: prompt=2519 completion=512 finish=length queued=0.152s ttft=7.403s decode=13.5 tok/s
+2026-12-01 15:55:50,213 INFO ingine.server: chatcmpl-0d90bfc717bb25bf351f147403974fe6: prompt=2515 completion=512 finish=length queued=0.151s ttft=11.348s decode=14.2 tok/s
+2026-12-01 15:55:53,004 INFO ingine.server: chatcmpl-da32d9fe3dc54f3a90039c0668728010: prompt=2519 completion=512 finish=length queued=0.151s ttft=11.874s decode=13.3 tok/s
+2026-12-01 15:55:53,629 INFO ingine.server: chatcmpl-b55b2cfb8221a2a220da5576be057fbe: prompt=2515 completion=512 finish=length queued=27.321s ttft=27.454s decode=21.8 tok/s
+2026-12-01 15:55:53,943 INFO ingine.server: chatcmpl-5a03d71e192136cdf55c1cd7071da9ca: prompt=2524 completion=512 finish=length queued=0.151s ttft=10.819s decode=12.7 tok/s
+2026-12-01 15:55:56,718 INFO ingine.server: chatcmpl-98937d53fbc0faa287f0139e980879f1: prompt=2516 completion=512 finish=length queued=32.148s ttft=32.284s decode=23.6 tok/s
+2026-12-01 15:55:59,357 INFO ingine.server: chatcmpl-c49970d36474044489e8c0c928971c2f: prompt=2529 completion=512 finish=length queued=28.269s ttft=28.387s decode=18.1 tok/s
+2026-12-01 15:56:00,196 INFO ingine.server: chatcmpl-f57b8b5e1cfee2a5881407a10c6b6b8b: prompt=2526 completion=512 finish=length queued=28.794s ttft=28.911s decode=17.9 tok/s
+2026-12-01 15:56:02,826 INFO ingine.server: chatcmpl-14f6eee71bddaf0748e6053b69843203: prompt=2516 completion=512 finish=length queued=36.929s ttft=37.809s decode=23.0 tok/s
+2026-12-01 15:56:02,957 INFO ingine.server: chatcmpl-0ea4d7818a9f3ea36cf0851be6ac7465: prompt=2532 completion=512 finish=length queued=31.182s ttft=31.304s decode=17.7 tok/s
+2026-12-01 15:56:05,535 INFO ingine.server: chatcmpl-07c92b065b8688874dd9a2a5547d8ee7: prompt=2517 completion=512 finish=length queued=37.473s ttft=39.349s decode=21.8 tok/s
+2026-12-01 15:56:05,785 INFO ingine.server: chatcmpl-6b49e79493902363247575bb975f7e6b: prompt=2531 completion=512 finish=length queued=38.004s ttft=40.815s decode=23.0 tok/s
+2026-12-01 15:56:06,030 INFO ingine.server: chatcmpl-2c990d13e159408e6091d67e4c6a382e: prompt=2512 completion=512 finish=length queued=39.029s ttft=41.820s decode=23.8 tok/s
+2026-12-01 15:56:06,148 INFO ingine.server: chatcmpl-a586c58408a0dd61aaeaea394373207f: prompt=2530 completion=512 finish=length queued=36.929s ttft=38.320s decode=20.4 tok/s
+2026-12-01 15:56:07,223 INFO ingine.server: chatcmpl-7c08bcebea5ff3b7625ab6d710442e9e: prompt=2530 completion=512 finish=length queued=37.672s ttft=40.332s decode=21.2 tok/s
+2026-12-01 15:56:07,553 INFO ingine.server: chatcmpl-0475e322a3cf27a942b28f36a47b04f4: prompt=2533 completion=512 finish=length queued=36.929s ttft=38.835s decode=19.7 tok/s
+2026-12-01 15:56:07,764 INFO ingine.server: chatcmpl-a53d44999883550d5489bfcb7f03033b: prompt=2515 completion=512 finish=length queued=36.592s ttft=37.264s decode=18.4 tok/s
+2026-12-01 15:56:07,764 INFO ingine.server: chatcmpl-d4601ce6d2506b365a515c3e1a76950f: prompt=2529 completion=512 finish=length queued=37.672s ttft=39.849s decode=20.3 tok/s
+2026-12-01 15:56:08,605 INFO ingine.server: chatcmpl-34445090d9538b2d97d9d0307551536d: prompt=2510 completion=512 finish=length queued=36.592s ttft=36.724s decode=17.6 tok/s
+2026-12-01 15:56:09,822 INFO ingine.server: chatcmpl-ef1665466a82d910118cc9db99d71e21: prompt=2511 completion=512 finish=length queued=38.710s ttft=41.305s decode=19.9 tok/s
+2026-12-01 15:56:10,448 INFO ingine.server: chatcmpl-3540b827db9773d27a687b2e323de709: reuse=parked reused=2461 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 15:56:37,782 INFO ingine.server: chatcmpl-001dd2bb3f00f84e0bd0fbb0e46c40ee: prompt=2529 completion=512 finish=length queued=0.149s ttft=0.829s decode=19.2 tok/s
+2026-12-01 15:56:40,799 INFO ingine.server: chatcmpl-7be651dc6eaf06bb40a3d5ed2fc3f390: prompt=2517 completion=512 finish=length queued=0.149s ttft=1.162s decode=17.4 tok/s
+2026-12-01 15:56:43,618 INFO ingine.server: chatcmpl-b55f50d4aa20956d70e7494e13192198: prompt=2516 completion=512 finish=length queued=0.146s ttft=8.552s decode=20.6 tok/s
+2026-12-01 15:56:43,959 INFO ingine.server: chatcmpl-adf311617e74db5c9ecb20999d2b7d30: prompt=2520 completion=512 finish=length queued=0.150s ttft=0.288s decode=15.3 tok/s
+2026-12-01 15:56:44,163 INFO ingine.server: chatcmpl-27a6e5df3502980078c6c29ff8693a8e: prompt=2517 completion=512 finish=length queued=0.148s ttft=1.503s decode=15.8 tok/s
+2026-12-01 15:56:44,485 INFO ingine.server: chatcmpl-399b7329233f38570a4c83b1f2e6f000: prompt=2518 completion=512 finish=length queued=0.146s ttft=9.034s decode=20.3 tok/s
+2026-12-01 15:56:44,690 INFO ingine.server: chatcmpl-3540b827db9773d27a687b2e323de709: prompt=2517 completion=512 finish=length queued=0.000s ttft=0.149s decode=14.9 tok/s
+2026-12-01 15:56:44,691 INFO ingine.server: chatcmpl-2e4579dc4d35e3936f8690c2e980ea3f: prompt=2514 completion=512 finish=length queued=0.148s ttft=1.848s decode=15.7 tok/s
+2026-12-01 15:56:45,221 INFO ingine.server: chatcmpl-87b9c09882e5d6fd814c6ef034e13cd5: prompt=2534 completion=512 finish=length queued=0.149s ttft=0.534s decode=14.9 tok/s
+2026-12-01 15:56:46,082 INFO ingine.server: chatcmpl-9a9350f5bcca9a0856423514b9bfaf42: prompt=2532 completion=512 finish=length queued=0.148s ttft=3.260s decode=15.7 tok/s
+2026-12-01 15:56:47,676 INFO ingine.server: chatcmpl-dec86ee7b2bdb3f9db3a251c31a292b5: prompt=2531 completion=512 finish=length queued=0.148s ttft=2.186s decode=14.5 tok/s
+2026-12-01 15:56:47,676 INFO ingine.server: chatcmpl-692245f015d5513831aefa9ae27ee3f3: prompt=2520 completion=512 finish=length queued=0.147s ttft=5.327s decode=15.9 tok/s
+2026-12-01 15:56:47,875 INFO ingine.server: chatcmpl-a484732afad15a3eb2439372352ec240: prompt=2518 completion=512 finish=length queued=0.147s ttft=4.484s decode=15.4 tok/s
+2026-12-01 15:56:48,211 INFO ingine.server: chatcmpl-3eb9ce80679a04ea95f568e3f049f63b: prompt=2521 completion=512 finish=length queued=0.147s ttft=6.205s decode=16.1 tok/s
+2026-12-01 15:56:48,728 INFO ingine.server: chatcmpl-a8270bceeb7250d04818a7710cca759f: prompt=2515 completion=512 finish=length queued=0.147s ttft=6.655s decode=16.1 tok/s
+2026-12-01 15:56:49,238 INFO ingine.server: chatcmpl-340d33f46c84853f4b7c98a8f4dde855: prompt=2519 completion=512 finish=length queued=0.147s ttft=3.667s decode=14.5 tok/s
+2026-12-01 15:56:49,239 INFO ingine.server: chatcmpl-797723494da9a46f929a24307a91ae98: prompt=2516 completion=512 finish=length queued=0.146s ttft=12.107s decode=19.0 tok/s
+2026-12-01 15:56:49,944 INFO ingine.server: chatcmpl-b5711eda8b786430d64eb72df68f24a4: prompt=2534 completion=512 finish=length queued=0.146s ttft=8.062s decode=16.2 tok/s
+2026-12-01 15:56:50,802 INFO ingine.server: chatcmpl-b861d8d782b4cc9af0c4a5e46b753811: prompt=2522 completion=512 finish=length queued=0.147s ttft=7.592s decode=15.5 tok/s
+2026-12-01 15:56:50,999 INFO ingine.server: chatcmpl-6a6a764c268b4003843f5ab94975d8f9: prompt=2516 completion=512 finish=length queued=0.147s ttft=4.071s decode=14.0 tok/s
+2026-12-01 15:56:52,354 INFO ingine.server: chatcmpl-7d2262921c3c85f247d380a593ba2f58: prompt=2528 completion=512 finish=length queued=0.147s ttft=5.756s decode=14.1 tok/s
+2026-12-01 15:56:52,555 INFO ingine.server: chatcmpl-15dd820915ab5d78b5e8fa0cc9bd4386: prompt=2529 completion=512 finish=length queued=0.148s ttft=2.891s decode=13.0 tok/s
+2026-12-01 15:56:54,394 INFO ingine.server: chatcmpl-949992f4821435a5ba1e7115e068e125: prompt=2527 completion=512 finish=length queued=0.146s ttft=12.607s decode=16.2 tok/s
+2026-12-01 15:56:54,723 INFO ingine.server: chatcmpl-379387c54f7dbe6f20ac78f60744feff: prompt=2530 completion=512 finish=length queued=0.147s ttft=4.896s decode=12.9 tok/s
+2026-12-01 15:56:54,925 INFO ingine.server: chatcmpl-c9b7ae72efad41729422e20e030cc706: prompt=2518 completion=512 finish=length queued=0.146s ttft=10.541s decode=15.0 tok/s
+2026-12-01 15:56:55,456 INFO ingine.server: chatcmpl-27d51ae2f2ec7240467dfb77d7d4571e: prompt=2521 completion=512 finish=length queued=0.146s ttft=10.030s decode=14.5 tok/s
+2026-12-01 15:56:55,993 INFO ingine.server: chatcmpl-4ff60226b132cd006b3a8af31ceb9996: prompt=2525 completion=512 finish=length queued=0.147s ttft=7.106s decode=13.2 tok/s
+2026-12-01 15:56:56,311 INFO ingine.server: chatcmpl-531a7f219688b0be156e8f217a674ef2: prompt=2510 completion=512 finish=length queued=0.146s ttft=9.525s decode=14.0 tok/s
+2026-12-01 15:56:56,508 INFO ingine.server: chatcmpl-4f9fc73131834e9b107be5bc5449ece0: prompt=2530 completion=512 finish=length queued=0.148s ttft=2.537s decode=11.7 tok/s
+2026-12-01 15:56:59,448 INFO ingine.server: chatcmpl-ac8fe3024b35a26d77221aa4af7d79fe: prompt=2513 completion=512 finish=length queued=0.146s ttft=11.059s decode=13.4 tok/s
+2026-12-01 15:56:59,966 INFO ingine.server: chatcmpl-0b03e19de6642a8f8b55b1c10544e896: prompt=2523 completion=512 finish=length queued=0.146s ttft=11.581s decode=13.4 tok/s
+2026-12-01 15:57:06,268 INFO ingine.server: chatcmpl-18a315db235fe7b08e98a02bb03c770a: prompt=2532 completion=512 finish=length queued=0.146s ttft=13.116s decode=11.9 tok/s
+2026-12-01 15:57:10,599 INFO ingine.server: chatcmpl-ae4c4204cd15e35df395ae7c305ad6ca: prompt=2528 completion=512 finish=length queued=27.478s ttft=27.594s decode=15.6 tok/s
+2026-12-01 15:57:15,640 INFO ingine.server: chatcmpl-4e95149d5a43f76a4cfe5212a8155813: prompt=2516 completion=512 finish=length queued=34.386s ttft=36.109s decode=17.5 tok/s
+2026-12-01 15:57:16,244 INFO ingine.server: chatcmpl-9c30f596d3c52fa1a6b51fb50f6d75a7: prompt=2529 completion=512 finish=length queued=37.568s ttft=38.734s decode=18.8 tok/s
+2026-12-01 15:57:16,848 INFO ingine.server: chatcmpl-44c8a64d1e5409e8129685e102a28ac2: prompt=2522 completion=512 finish=length queued=34.386s ttft=35.575s decode=16.5 tok/s
+2026-12-01 15:57:17,247 INFO ingine.server: chatcmpl-d6b546b88c950525d85d94f5d04f672f: prompt=2526 completion=512 finish=length queued=34.916s ttft=36.635s decode=16.9 tok/s
+2026-12-01 15:57:17,648 INFO ingine.server: chatcmpl-fc29dec4b63a69367cdb560b18a56915: prompt=2528 completion=512 finish=length queued=34.181s ttft=35.033s decode=15.8 tok/s
+2026-12-01 15:57:17,648 INFO ingine.server: chatcmpl-ebbb12d4913ed4e8e4350725cf3b86fb: prompt=2529 completion=512 finish=length queued=30.495s ttft=30.611s decode=13.9 tok/s
+2026-12-01 15:57:19,163 INFO ingine.server: chatcmpl-86faca70a9739006a97663a77d6975f5: prompt=2527 completion=512 finish=length queued=37.371s ttft=38.222s decode=16.7 tok/s
+2026-12-01 15:57:19,524 INFO ingine.server: chatcmpl-fabcd435933fec13e7e3522666e0b1eb: prompt=2512 completion=512 finish=length queued=46.001s ttft=46.847s decode=22.8 tok/s
+2026-12-01 15:57:19,879 INFO ingine.server: chatcmpl-22f1790992eb7ca6d47b93441d52c04a: prompt=2517 completion=512 finish=length queued=33.314s ttft=33.448s decode=14.1 tok/s
+2026-12-01 15:57:20,742 INFO ingine.server: chatcmpl-92e7242a551a48347662742614650768: prompt=2515 completion=512 finish=length queued=37.371s ttft=37.705s decode=15.6 tok/s
+2026-12-01 15:57:21,083 INFO ingine.server: chatcmpl-0d080ed399d5cd6b5d78cfc314070828: prompt=2515 completion=512 finish=length queued=40.691s ttft=42.379s decode=18.0 tok/s
+2026-12-01 15:57:21,433 INFO ingine.server: chatcmpl-a7c763283d9cbffe743d000d2ed68f7f: prompt=2531 completion=512 finish=length queued=33.655s ttft=33.976s decode=13.8 tok/s
+2026-12-01 15:57:22,776 INFO ingine.server: chatcmpl-337004c7e9519a3d506e8eea9229638d: prompt=2514 completion=512 finish=length queued=38.421s ttft=39.770s decode=15.6 tok/s
+2026-12-01 15:57:22,776 INFO ingine.server: chatcmpl-db14132098f511441263d197ff4a656b: prompt=2518 completion=512 finish=length queued=42.247s ttft=43.466s decode=17.6 tok/s
+2026-12-01 15:57:23,563 INFO ingine.server: chatcmpl-334541b6852a5b407348d4f0f515912d: prompt=2533 completion=512 finish=length queued=33.859s ttft=34.507s decode=13.2 tok/s
+2026-12-01 15:57:23,866 INFO ingine.server: chatcmpl-bd4c9a5abcd00ebad742b623d9235f04: prompt=2531 completion=512 finish=length queued=40.495s ttft=41.843s decode=16.1 tok/s
+2026-12-01 15:57:24,015 INFO ingine.server: chatcmpl-bc0266d32727c62c03e321a07b7e2672: prompt=2530 completion=512 finish=length queued=35.777s ttft=37.163s decode=14.0 tok/s
+2026-12-01 15:57:24,157 INFO ingine.server: chatcmpl-69ea7053a81e141906edeb37b825e46c: prompt=2530 completion=512 finish=length queued=38.931s ttft=40.811s decode=15.5 tok/s
+2026-12-01 15:57:25,179 INFO ingine.server: chatcmpl-c6492f674d0c0729fe23d7173eaf25b0: prompt=2515 completion=512 finish=length queued=38.931s ttft=40.293s decode=14.8 tok/s
+2026-12-01 15:57:25,179 INFO ingine.server: chatcmpl-d8e21089a2e9bfe8d5b0ea40e7ec8c67: prompt=2517 completion=512 finish=length queued=44.415s ttft=44.752s decode=17.0 tok/s
+2026-12-01 15:57:25,322 INFO ingine.server: chatcmpl-6a0be248a555718a13c69e49c13ded67: prompt=2527 completion=512 finish=length queued=39.637s ttft=41.317s decode=15.2 tok/s
+2026-12-01 15:57:25,456 INFO ingine.server: chatcmpl-fbf5dcd183d478200e5e3adeb4be106d: prompt=2530 completion=512 finish=length queued=37.904s ttft=39.244s decode=14.2 tok/s
+2026-12-01 15:57:25,457 INFO ingine.server: chatcmpl-c9d3e1df21d28ad8bf32fd5a8a173a3f: prompt=2528 completion=512 finish=length queued=45.146s ttft=45.801s decode=17.4 tok/s
+2026-12-01 15:57:25,711 INFO ingine.server: chatcmpl-5b16246f2782c81a488018f28cc64903: prompt=2514 completion=512 finish=length queued=44.617s ttft=45.281s decode=17.0 tok/s
+2026-12-01 15:57:26,527 INFO ingine.server: chatcmpl-db3af1d28cdf4ec738ed703feb3417d4: prompt=2535 completion=512 finish=length queued=44.086s ttft=44.211s decode=16.0 tok/s
+2026-12-01 15:57:26,635 INFO ingine.server: chatcmpl-5d8a5675a0dc3aa6f50562edbf273630: prompt=2524 completion=512 finish=length queued=42.046s ttft=42.921s decode=15.3 tok/s
+2026-12-01 15:57:26,942 INFO ingine.server: chatcmpl-4d51bb801c9eaff9c99d2ba645873f94: prompt=2531 completion=512 finish=length queued=49.655s ttft=49.775s decode=19.0 tok/s
+2026-12-01 15:57:28,315 INFO ingine.server: chatcmpl-c091110e11fe52d4a852182fcca25f92: prompt=2509 completion=512 finish=length queued=45.684s ttft=46.331s decode=16.1 tok/s
+2026-12-01 15:57:28,405 INFO ingine.server: chatcmpl-e2c684f64ac499ff07081199ba35b6e7: prompt=2533 completion=512 finish=length queued=49.137s ttft=49.257s decode=17.7 tok/s
+2026-12-01 15:57:30,130 INFO ingine.server: chatcmpl-c35b8acc458a4fdcca27cd8de0382c67: prompt=2511 completion=512 finish=length queued=46.197s ttft=47.363s decode=15.7 tok/s
+2026-12-01 15:57:31,551 INFO ingine.server: chatcmpl-c1a1742b47f5f95e1cd84e61af8a3998: prompt=2519 completion=512 finish=length queued=55.957s ttft=56.094s decode=20.3 tok/s
+2026-12-01 15:57:32,019 INFO ingine.server: chatcmpl-7f3e3d3d2ac8fc33726327e387b9ebac: reuse=parked reused=2461 spec_rounds=7 drafter=dflash2 interrupted=false
+2026-12-01 15:57:32,020 INFO ingine.server: chatcmpl-7f3e3d3d2ac8fc33726327e387b9ebac: prompt=2479 completion=16 finish=length queued=0.000s ttft=0.113s decode=61.7 tok/s
+2026-12-01 15:57:32,592 INFO ingine.server: chatcmpl-2e746050f87f816f4177f65345253c31: reuse=parked reused=2461 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 15:58:01,206 INFO ingine.server: chatcmpl-7d5adeb7c14fc93939313ab5d0138798: prompt=2525 completion=512 finish=length queued=0.152s ttft=0.271s decode=17.9 tok/s
+2026-12-01 15:58:02,170 INFO ingine.server: chatcmpl-e0ba6a8290f6a9b77496e67a86a89233: prompt=2516 completion=512 finish=length queued=0.150s ttft=1.141s decode=17.9 tok/s
+2026-12-01 15:58:03,969 INFO ingine.server: chatcmpl-35e825a76fa7520d40125d7958da54ae: prompt=2531 completion=512 finish=length queued=0.150s ttft=0.805s decode=16.6 tok/s
+2026-12-01 15:58:04,504 INFO ingine.server: chatcmpl-2e746050f87f816f4177f65345253c31: prompt=2515 completion=512 finish=length queued=0.000s ttft=0.148s decode=16.0 tok/s
+2026-12-01 15:58:05,665 INFO ingine.server: chatcmpl-f605c41765fc23e4d0692905e8852d36: prompt=2535 completion=512 finish=length queued=0.148s ttft=2.854s decode=16.8 tok/s
+2026-12-01 15:58:07,466 INFO ingine.server: chatcmpl-c170c18fdcb05a81c1ed1e6bf063c85a: prompt=2531 completion=512 finish=length queued=0.146s ttft=7.422s decode=18.5 tok/s
+2026-12-01 15:58:07,791 INFO ingine.server: chatcmpl-2df276096351881ac8aa4d27be92f4d8: prompt=2517 completion=512 finish=length queued=0.147s ttft=5.261s decode=17.0 tok/s
+2026-12-01 15:58:07,791 INFO ingine.server: chatcmpl-5b7b28b0e35c8365f353f261a900da08: prompt=2514 completion=512 finish=length queued=0.149s ttft=1.482s decode=15.1 tok/s
+2026-12-01 15:58:08,327 INFO ingine.server: chatcmpl-68ffa865d244d19176ebd67633d751a8: prompt=2517 completion=512 finish=length queued=0.147s ttft=4.021s decode=16.0 tok/s
+2026-12-01 15:58:08,530 INFO ingine.server: chatcmpl-d054318c44369f3771a6941b4a6f5f11: prompt=2513 completion=512 finish=length queued=0.148s ttft=2.497s decode=15.2 tok/s
+2026-12-01 15:58:09,068 INFO ingine.server: chatcmpl-bd89a2fd9cd7fd60c9f1eb404254063a: prompt=2528 completion=512 finish=length queued=0.145s ttft=7.870s decode=17.8 tok/s
+2026-12-01 15:58:10,461 INFO ingine.server: chatcmpl-fed23ec057566b0dd12d49496b9cbe7b: prompt=2527 completion=512 finish=length queued=0.147s ttft=4.827s decode=15.4 tok/s
+2026-12-01 15:58:11,824 INFO ingine.server: chatcmpl-2a8c6080c40e6ea9c11437d998c473b0: prompt=2527 completion=512 finish=length queued=0.149s ttft=1.805s decode=13.6 tok/s
+2026-12-01 15:58:12,150 INFO ingine.server: chatcmpl-6db71c673d4ff9d55c4c3063f803ec17: prompt=2528 completion=512 finish=length queued=0.145s ttft=8.791s decode=16.5 tok/s
+2026-12-01 15:58:12,352 INFO ingine.server: chatcmpl-bf9b3a358e4273bccb668c8cd1461905: prompt=2532 completion=512 finish=length queued=0.145s ttft=9.766s decode=17.0 tok/s
+2026-12-01 15:58:12,676 INFO ingine.server: chatcmpl-3ad58e3c7cb9c8e6d166d51c0c429fef: prompt=2530 completion=512 finish=length queued=0.150s ttft=0.514s decode=12.9 tok/s
+2026-12-01 15:58:12,874 INFO ingine.server: chatcmpl-e609e1d6cdc0fc781bc2dda2506682ce: prompt=2532 completion=512 finish=length queued=0.145s ttft=11.302s decode=17.5 tok/s
+2026-12-01 15:58:13,198 INFO ingine.server: chatcmpl-67d6afa123b662a7d95ff84e53fb4820: prompt=2530 completion=512 finish=length queued=0.146s ttft=6.978s decode=15.1 tok/s
+2026-12-01 15:58:13,728 INFO ingine.server: chatcmpl-a42cc9aef7f48a33d0d7d4f731c43d51: prompt=2528 completion=512 finish=length queued=0.145s ttft=10.274s decode=16.5 tok/s
+2026-12-01 15:58:13,729 INFO ingine.server: chatcmpl-a3407f0950922ef11c4a91c8113ec678: prompt=2526 completion=512 finish=length queued=0.147s ttft=5.683s decode=14.4 tok/s
+2026-12-01 15:58:14,451 INFO ingine.server: chatcmpl-52a5f9aab923c43ba71246404579448b: prompt=2536 completion=512 finish=length queued=0.145s ttft=8.327s decode=15.2 tok/s
+2026-12-01 15:58:14,451 INFO ingine.server: chatcmpl-2ba9dbbf0294d6f91a9954eb0538b4b0: prompt=2512 completion=512 finish=length queued=0.147s ttft=4.429s decode=13.6 tok/s
+2026-12-01 15:58:14,974 INFO ingine.server: chatcmpl-01be8c02bc69f97a3834777aba9ccbe8: prompt=2538 completion=512 finish=length queued=0.148s ttft=3.228s decode=13.0 tok/s
+2026-12-01 15:58:15,812 INFO ingine.server: chatcmpl-2ade0b9cf471d4390e6ac3ac1cc8634d: prompt=2529 completion=512 finish=length queued=0.148s ttft=3.605s decode=12.9 tok/s
+2026-12-01 15:58:16,316 INFO ingine.server: chatcmpl-8c5605ebe62ff091856703dce8e4eac0: prompt=2539 completion=512 finish=length queued=0.146s ttft=6.107s decode=13.5 tok/s
+2026-12-01 15:58:17,024 INFO ingine.server: chatcmpl-ccfe14e97fda3d328312df3ecba8397b: prompt=2537 completion=512 finish=length queued=0.145s ttft=10.788s decode=15.1 tok/s
+2026-12-01 15:58:18,061 INFO ingine.server: chatcmpl-f22760d47a4e37607a58247bb8b78094: prompt=2538 completion=512 finish=length queued=0.144s ttft=12.355s decode=15.4 tok/s
+2026-12-01 15:58:18,391 INFO ingine.server: chatcmpl-cdd35b8d8e22426f01350756d7843202: prompt=2533 completion=512 finish=length queued=0.145s ttft=9.267s decode=13.9 tok/s
+2026-12-01 15:58:19,106 INFO ingine.server: chatcmpl-f268545991a195d021d26dec99e01b34: prompt=2527 completion=512 finish=length queued=0.148s ttft=2.150s decode=11.5 tok/s
+2026-12-01 15:58:19,424 INFO ingine.server: chatcmpl-5c34047e3d60ed940977d10ec51580c6: prompt=2521 completion=512 finish=length queued=0.144s ttft=12.895s decode=15.0 tok/s
+2026-12-01 15:58:19,617 INFO ingine.server: chatcmpl-fb29927197dc23e557e4e64f00a72e8c: prompt=2529 completion=512 finish=length queued=0.146s ttft=6.535s decode=12.6 tok/s
+2026-12-01 15:58:20,129 INFO ingine.server: chatcmpl-c2248149db7e352ded9a6690dd3ac866: prompt=2515 completion=512 finish=length queued=0.144s ttft=11.832s decode=14.3 tok/s
+2026-12-01 15:58:30,532 INFO ingine.server: chatcmpl-da6ae230dad859eeebd611f7023edd8e: prompt=2520 completion=512 finish=length queued=29.722s ttft=29.861s decode=18.1 tok/s
+2026-12-01 15:58:39,333 INFO ingine.server: chatcmpl-1e4506d6e158c9177d1e2c69aabb618c: prompt=2525 completion=512 finish=length queued=31.520s ttft=31.637s decode=14.5 tok/s
+2026-12-01 15:58:40,298 INFO ingine.server: chatcmpl-4be0c68bf716f8b20463e9b1db093662: prompt=2521 completion=512 finish=length queued=28.758s ttft=28.894s decode=13.1 tok/s
+2026-12-01 15:58:41,463 INFO ingine.server: chatcmpl-a4ad865613854e6fbbc89f5b4baa388a: prompt=2539 completion=512 finish=length queued=35.343s ttft=35.671s decode=15.3 tok/s
+2026-12-01 15:58:41,464 INFO ingine.server: chatcmpl-0be718b52b64073033efeebe500e9150: prompt=2540 completion=512 finish=length queued=39.902s ttft=40.546s decode=17.9 tok/s
+2026-12-01 15:58:41,789 INFO ingine.server: chatcmpl-dea4d8b20d4ab06b3798999cf231b183: prompt=2533 completion=512 finish=length queued=35.017s ttft=35.137s decode=14.9 tok/s
+2026-12-01 15:58:42,847 INFO ingine.server: chatcmpl-46b07cc8152698fd1cc2329cb1485506: prompt=2532 completion=512 finish=length queued=42.524s ttft=44.692s decode=19.9 tok/s
+2026-12-01 15:58:43,050 INFO ingine.server: chatcmpl-dd01913f9b9e17e5c5ace6cdf2c87b5d: prompt=2514 completion=512 finish=length queued=36.618s ttft=37.805s decode=15.6 tok/s
+2026-12-01 15:58:43,379 INFO ingine.server: chatcmpl-f1e8a2e2713803618435f3a8ee597c07: prompt=2534 completion=512 finish=length queued=41.278s ttft=43.161s decode=18.4 tok/s
+2026-12-01 15:58:43,593 INFO ingine.server: chatcmpl-e1534ca023a5f2063fbdf811094030e6: prompt=2526 completion=512 finish=length queued=32.056s ttft=32.171s decode=13.1 tok/s
+2026-12-01 15:58:44,123 INFO ingine.server: chatcmpl-4760e029656e55d900ee55cc9e6ab4a1: prompt=2529 completion=512 finish=length queued=41.278s ttft=42.642s decode=17.6 tok/s
+2026-12-01 15:58:44,662 INFO ingine.server: chatcmpl-3927b0160baa6eb94fa491e1929d6d82: prompt=2536 completion=512 finish=length queued=39.374s ttft=39.495s decode=15.6 tok/s
+2026-12-01 15:58:45,201 INFO ingine.server: chatcmpl-094749d95785e69cab24ffcadb3eb2b0: prompt=2534 completion=512 finish=length queued=39.700s ttft=40.023s decode=15.6 tok/s
+2026-12-01 15:58:45,527 INFO ingine.server: chatcmpl-71886e21421831f92b39b60e63fe83b4: prompt=2531 completion=512 finish=length queued=38.011s ttft=38.330s decode=14.7 tok/s
+2026-12-01 15:58:45,726 INFO ingine.server: chatcmpl-8cfb8e1c961c2509f962afa19d9b1e6c: prompt=2537 completion=512 finish=length queued=35.878s ttft=36.739s decode=14.0 tok/s
+2026-12-01 15:58:46,586 INFO ingine.server: chatcmpl-93d6f9ae6af8eb20b7788f0071de6627: prompt=2533 completion=512 finish=length queued=36.080s ttft=37.264s decode=13.9 tok/s
+2026-12-01 15:58:47,843 INFO ingine.server: chatcmpl-c1cae2af3b1770371440731019354142: prompt=2523 completion=512 finish=length queued=33.216s ttft=33.354s decode=12.2 tok/s
+2026-12-01 15:58:47,843 INFO ingine.server: chatcmpl-63187c827e362618183ec4048956a0ad: prompt=2520 completion=512 finish=length queued=40.423s ttft=41.607s decode=15.1 tok/s
+2026-12-01 15:58:48,169 INFO ingine.server: chatcmpl-e70f6508ffb47a535034162d256a72e9: prompt=2517 completion=512 finish=length queued=35.342s ttft=36.214s decode=12.9 tok/s
+2026-12-01 15:58:48,371 INFO ingine.server: chatcmpl-99bfcdd2e5b5cdaf3f891841842c3c2c: prompt=2532 completion=512 finish=length queued=42.001s ttft=43.673s decode=15.8 tok/s
+2026-12-01 15:58:48,687 INFO ingine.server: chatcmpl-33807fda7507cea6abd4fae60c26eec0: prompt=2535 completion=512 finish=length queued=46.655s ttft=47.797s decode=18.0 tok/s
+2026-12-01 15:58:49,412 INFO ingine.server: chatcmpl-493f47fe15c26a6ca2d8065b582285fc: prompt=2518 completion=512 finish=length queued=40.227s ttft=41.076s decode=14.2 tok/s
+2026-12-01 15:58:50,266 INFO ingine.server: chatcmpl-74ab44a213c99ae693a1b026e44dd824: prompt=2532 completion=512 finish=length queued=43.866s ttft=45.731s decode=15.9 tok/s
+2026-12-01 15:58:50,458 INFO ingine.server: chatcmpl-45ec06940f6b7dac93b08365672abb10: prompt=2533 completion=512 finish=length queued=43.361s ttft=45.213s decode=15.6 tok/s
+2026-12-01 15:58:51,851 INFO ingine.server: chatcmpl-23c19136ba55ba709a5bb1f33675a31d: prompt=2534 completion=512 finish=length queued=42.001s ttft=44.181s decode=14.5 tok/s
+2026-12-01 15:58:52,373 INFO ingine.server: chatcmpl-38774d534d1321ee1f83729ca8935408: prompt=2515 completion=512 finish=length queued=40.747s ttft=42.131s decode=13.5 tok/s
+2026-12-01 15:58:52,574 INFO ingine.server: chatcmpl-d1b108b39393895ee3cc5e4c7cf4c204: prompt=2517 completion=512 finish=length queued=46.973s ttft=48.330s decode=16.1 tok/s
+2026-12-01 15:58:56,724 INFO ingine.server: chatcmpl-8d5c571b21727621a701b681b100ae31: prompt=2531 completion=512 finish=length queued=44.573s ttft=46.257s decode=13.4 tok/s
+2026-12-01 15:58:57,246 INFO ingine.server: chatcmpl-fb3a6948332f1ff8272272941b7e347c: prompt=2530 completion=512 finish=length queued=45.941s ttft=47.285s decode=13.6 tok/s
+2026-12-01 15:58:57,592 INFO ingine.server: chatcmpl-c254d6b48b383e94ccb47b64d981cf4a: prompt=2535 completion=512 finish=length queued=47.166s ttft=48.849s decode=14.1 tok/s
+2026-12-01 15:58:57,592 INFO ingine.server: chatcmpl-83eeec4736f455a37edaf4f402d0c98c: prompt=2530 completion=512 finish=length queued=47.677s ttft=49.375s decode=14.3 tok/s
+2026-12-01 15:59:01,457 INFO ingine.server: chatcmpl-0a5663511e0217a14961c97d032cb147: prompt=2531 completion=512 finish=length queued=45.611s ttft=46.776s decode=12.1 tok/s
+2026-12-01 15:59:12,803 INFO ingine.server: chatcmpl-065207512d43bb52ee79afde762b1968: prompt=2519 completion=512 finish=length queued=66.881s ttft=67.018s decode=15.3 tok/s
+2026-12-01 15:59:14,818 INFO ingine.server: chatcmpl-21e567472485265be1426b3055dce6e0: prompt=2509 completion=512 finish=length queued=58.081s ttft=58.212s decode=11.6 tok/s
+2026-12-01 15:59:16,228 INFO ingine.server: chatcmpl-90081200abb1ac7b8c8e33f84e4125aa: prompt=2529 completion=512 finish=length queued=74.131s ttft=75.508s decode=18.1 tok/s
+2026-12-01 15:59:16,623 INFO ingine.server: chatcmpl-8b289ce29dd845b244b01dae7e705d37: prompt=2537 completion=512 finish=length queued=70.394s ttft=70.719s decode=15.3 tok/s
+2026-12-01 15:59:17,004 INFO ingine.server: chatcmpl-574c9cb35691dbd09351b521f189b8b5: prompt=2535 completion=512 finish=length queued=69.012s ttft=69.660s decode=14.6 tok/s
+2026-12-01 15:59:17,196 INFO ingine.server: chatcmpl-18d273d3433b96b8876183e6850640f5: prompt=2536 completion=512 finish=length queued=71.669s ttft=72.869s decode=16.0 tok/s
+2026-12-01 15:59:17,573 INFO ingine.server: chatcmpl-ad8c2b06d076d60ee2e6574ed215b243: prompt=2530 completion=512 finish=length queued=69.012s ttft=69.130s decode=14.2 tok/s
+2026-12-01 15:59:17,944 INFO ingine.server: chatcmpl-646eadfaea9b41cc2696cf82fb97a263: prompt=2518 completion=512 finish=length queued=72.748s ttft=73.929s decode=16.2 tok/s
+2026-12-01 15:59:18,468 INFO ingine.server: chatcmpl-488fb67041730f2a21c340dbdec51ca6: prompt=2529 completion=512 finish=length queued=69.336s ttft=70.183s decode=14.3 tok/s
+2026-12-01 15:59:19,166 INFO ingine.server: chatcmpl-ac409fac1050520b43d1c6d09e48f446: prompt=2537 completion=512 finish=length queued=70.597s ttft=71.258s decode=14.4 tok/s
+2026-12-01 15:59:19,166 INFO ingine.server: chatcmpl-ebd0a2446c44e93e320e5ff627c4d5ad: prompt=2541 completion=512 finish=length queued=72.208s ttft=73.397s decode=15.3 tok/s
+2026-12-01 15:59:19,166 INFO ingine.server: chatcmpl-a7d484d056a441a26437f3e39eca5003: prompt=2530 completion=512 finish=length queued=75.388s ttft=76.033s decode=16.7 tok/s
+2026-12-01 15:59:19,506 INFO ingine.server: chatcmpl-492afc1a10c71bf4c38571cf32db68de: prompt=2532 completion=512 finish=length queued=67.846s ttft=67.966s decode=13.1 tok/s
+2026-12-01 15:59:19,837 INFO ingine.server: chatcmpl-eba33611d9d383704945ea3c7883dac9: prompt=2529 completion=512 finish=length queued=77.809s ttft=79.192s decode=18.1 tok/s
+2026-12-01 15:59:19,837 INFO ingine.server: chatcmpl-cb494f6697347dd988a9824a25fe6f8b: prompt=2533 completion=512 finish=length queued=76.955s ttft=78.658s decode=17.8 tok/s
+2026-12-01 15:59:19,987 INFO ingine.server: chatcmpl-348d5e11aad7951719326fa2cd236f41: prompt=2514 completion=512 finish=length queued=71.139s ttft=72.342s decode=14.5 tok/s
+2026-12-01 15:59:19,987 INFO ingine.server: chatcmpl-e1e2edc373ece75b4dc304d079b57aa6: prompt=2516 completion=512 finish=length queued=75.388s ttft=76.562s decode=16.5 tok/s
+2026-12-01 15:59:20,562 INFO ingine.server: chatcmpl-b0c57e8d840df75fffb66992a12df9f6: prompt=2536 completion=512 finish=length queued=80.116s ttft=81.258s decode=19.0 tok/s
+2026-12-01 15:59:20,696 INFO ingine.server: chatcmpl-ce0a22baae6bcf051cf5ae7e694946fe: prompt=2534 completion=512 finish=length queued=75.713s ttft=77.077s decode=16.4 tok/s
+2026-12-01 15:59:21,538 INFO ingine.server: chatcmpl-64a874f2e9ba57c2cd5aeb945c424c5c: prompt=2516 completion=512 finish=length queued=84.788s ttft=84.925s decode=21.2 tok/s
+2026-12-01 15:59:21,673 INFO ingine.server: chatcmpl-f3b8e350eb0cfd92dc2bd2c5702fb756: prompt=2516 completion=512 finish=length queued=75.915s ttft=77.607s decode=16.2 tok/s
+2026-12-01 15:59:21,933 INFO ingine.server: chatcmpl-e1d2377f09b8d68d405fb375a0ed37e2: prompt=2531 completion=512 finish=length queued=78.001s ttft=79.713s decode=17.2 tok/s
+2026-12-01 15:59:22,196 INFO ingine.server: chatcmpl-43e0d710bc017d4283d307b05663072f: prompt=2537 completion=512 finish=length queued=70.925s ttft=71.794s decode=13.5 tok/s
+2026-12-01 15:59:22,326 INFO ingine.server: chatcmpl-45fe7c4083f5fcac4bccc07152c245d7: prompt=2533 completion=512 finish=length queued=73.072s ttft=74.450s decode=14.4 tok/s
+2026-12-01 15:59:22,803 INFO ingine.server: chatcmpl-93f2919782301a49d984e11bc0657744: prompt=2537 completion=512 finish=length queued=79.915s ttft=80.747s decode=17.3 tok/s
+2026-12-01 15:59:23,850 INFO ingine.server: chatcmpl-7d7f84ecd60d3af0ce5a13db29586f31: prompt=2535 completion=512 finish=length queued=84.266s ttft=84.385s decode=18.9 tok/s
+2026-12-01 15:59:24,403 INFO ingine.server: chatcmpl-065abd093d62a336bc8017ab60fd562d: prompt=2535 completion=512 finish=length queued=79.393s ttft=80.236s decode=16.1 tok/s
+2026-12-01 15:59:25,054 INFO ingine.server: chatcmpl-a5142f7514dbe995e8b517f3f4f3ff2e: prompt=2534 completion=512 finish=length queued=85.133s ttft=85.964s decode=19.2 tok/s
+2026-12-01 15:59:25,245 INFO ingine.server: chatcmpl-f1af05bfb1094f387a4d7d3fad0b081a: prompt=2534 completion=512 finish=length queued=85.133s ttft=85.447s decode=18.7 tok/s
+2026-12-01 15:59:25,323 INFO ingine.server: chatcmpl-d2415e7ad494322192cfe0df51f88ba5: prompt=2534 completion=512 finish=length queued=73.272s ttft=74.980s decode=13.5 tok/s
+2026-12-01 15:59:25,452 INFO ingine.server: chatcmpl-a56573c1f79ef03f6ce4ab39ff87577a: prompt=2519 completion=512 finish=length queued=76.231s ttft=78.139s decode=14.7 tok/s
+2026-12-01 15:59:26,260 INFO ingine.server: chatcmpl-0ba88702afa7461d737b7275b735e2de: prompt=2533 completion=512 finish=length queued=88.999s ttft=89.117s decode=20.7 tok/s
+2026-12-01 15:59:29,019 INFO ingine.server: chatcmpl-dbe0e30eb26d3714fd0aec6b9665f9a2: reuse=none reused=0 spec_rounds=70 drafter=dflash2 interrupted=false
+2026-12-01 15:59:29,020 INFO ingine.server: chatcmpl-dbe0e30eb26d3714fd0aec6b9665f9a2: prompt=35 completion=256 finish=length queued=0.000s ttft=0.129s decode=100.2 tok/s
+2026-12-01 15:59:31,344 INFO ingine.server: chatcmpl-6e0d4a8d99e3e078028b0ab59b8f377f: reuse=none reused=0 spec_rounds=55 drafter=dflash2 interrupted=false
+2026-12-01 15:59:31,345 INFO ingine.server: chatcmpl-6e0d4a8d99e3e078028b0ab59b8f377f: prompt=35 completion=256 finish=length queued=0.000s ttft=0.115s decode=115.5 tok/s
+2026-12-01 15:59:33,996 INFO ingine.server: chatcmpl-34a85a1ff88c7a2057f04198728f6aee: reuse=none reused=0 spec_rounds=61 drafter=dflash2 interrupted=false
+2026-12-01 15:59:33,996 INFO ingine.server: chatcmpl-34a85a1ff88c7a2057f04198728f6aee: prompt=37 completion=256 finish=length queued=2.322s ttft=2.439s decode=100.6 tok/s
+2026-12-01 15:59:34,118 INFO ingine.server: chatcmpl-04229a7e48d915e377d6a788d27b63b3: reuse=none reused=0 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 15:59:39,238 INFO ingine.server: chatcmpl-04229a7e48d915e377d6a788d27b63b3: prompt=35 completion=256 finish=length queued=0.000s ttft=0.116s decode=49.8 tok/s
+2026-12-01 15:59:40,108 INFO ingine.server: chatcmpl-294943ddd4708e7641db35f7e690732e: prompt=39 completion=208 finish=stop queued=0.120s ttft=0.424s decode=36.4 tok/s
+2026-12-01 15:59:40,249 INFO ingine.server: chatcmpl-34037cec67b582c121a739f246bf0603: prompt=37 completion=256 finish=length queued=0.120s ttft=0.424s decode=43.8 tok/s
+2026-12-01 15:59:41,715 INFO ingine.server: chatcmpl-34eb285cd05a142c583dfbb6d026d5db: prompt=36 completion=256 finish=length queued=0.120s ttft=0.423s decode=35.0 tok/s
+2026-12-01 15:59:41,841 INFO ingine.server: chatcmpl-226192cc392202f5eb3ad646fa8a1495: reuse=none reused=0 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 15:59:47,816 INFO ingine.server: chatcmpl-4965575816bfab6e4ae5f80bca2e4eff: prompt=35 completion=256 finish=length queued=0.120s ttft=0.469s decode=45.3 tok/s
+2026-12-01 15:59:48,526 INFO ingine.server: chatcmpl-949dd199c749a62f6d88bf51de1f6099: prompt=32 completion=256 finish=length queued=0.120s ttft=0.468s decode=40.2 tok/s
+2026-12-01 15:59:48,975 INFO ingine.server: chatcmpl-226192cc392202f5eb3ad646fa8a1495: prompt=37 completion=256 finish=length queued=0.000s ttft=0.117s decode=35.7 tok/s
+2026-12-01 15:59:49,182 INFO ingine.server: chatcmpl-8f276db63fd8e3b033b8f27e0d1de825: prompt=37 completion=256 finish=length queued=0.121s ttft=0.469s decode=36.5 tok/s
+2026-12-01 15:59:49,486 INFO ingine.server: chatcmpl-71b6f0d05a57bcf94915202b27df66d1: prompt=39 completion=256 finish=stop queued=0.119s ttft=0.468s decode=34.9 tok/s
+2026-12-01 15:59:49,813 INFO ingine.server: chatcmpl-2852dcd4ba8c9c8cd9023d1444344017: prompt=36 completion=256 finish=length queued=0.118s ttft=0.467s decode=33.4 tok/s
+2026-12-01 15:59:50,981 INFO ingine.server: chatcmpl-5dab5a559cd40cddcfd0c043f7cb2596: prompt=36 completion=256 finish=length queued=0.119s ttft=0.467s decode=29.0 tok/s
+2026-12-01 15:59:51,443 INFO ingine.server: chatcmpl-8946815a87a2bb8c43fab5080f7c2fe7: prompt=33 completion=256 finish=length queued=0.120s ttft=0.467s decode=27.6 tok/s
+2026-12-01 15:59:51,566 INFO ingine.server: chatcmpl-c13edee111bc28b07b7b3d056d519ee9: reuse=none reused=0 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 15:59:58,818 INFO ingine.server: chatcmpl-c13edee111bc28b07b7b3d056d519ee9: prompt=35 completion=256 finish=length queued=0.000s ttft=0.116s decode=35.1 tok/s
+2026-12-01 15:59:58,953 INFO ingine.server: chatcmpl-8385bbe4c0d307cd6d0781465a8356bd: prompt=35 completion=256 finish=length queued=0.117s ttft=0.511s decode=36.5 tok/s
+2026-12-01 15:59:59,490 INFO ingine.server: chatcmpl-fd8bcf56ab33555ed525ae39f828f169: prompt=32 completion=256 finish=length queued=0.116s ttft=0.511s decode=33.9 tok/s
+2026-12-01 15:59:59,885 INFO ingine.server: chatcmpl-9522c8182bf23dc1442325d8005e84e5: prompt=37 completion=256 finish=length queued=0.113s ttft=0.508s decode=32.2 tok/s
+2026-12-01 16:00:00,429 INFO ingine.server: chatcmpl-d17f398195c8825eba29966d439d2f2d: prompt=39 completion=253 finish=stop queued=0.115s ttft=0.510s decode=29.8 tok/s
+2026-12-01 16:00:00,561 INFO ingine.server: chatcmpl-ade2357f03a43632e911e6bfaa848a2d: prompt=39 completion=256 finish=length queued=0.119s ttft=0.514s decode=29.6 tok/s
+2026-12-01 16:00:00,561 INFO ingine.server: chatcmpl-59474d2139bb9548b246077cc82802fa: prompt=36 completion=256 finish=length queued=0.113s ttft=0.508s decode=29.6 tok/s
+2026-12-01 16:00:00,681 INFO ingine.server: chatcmpl-361d192773681a7c50a163f34acd84fc: prompt=36 completion=256 finish=length queued=0.116s ttft=0.511s decode=29.2 tok/s
+2026-12-01 16:00:00,799 INFO ingine.server: chatcmpl-bf8d17b384d9ca25149373ca0cef8ce6: prompt=37 completion=256 finish=length queued=0.119s ttft=0.514s decode=28.9 tok/s
+2026-12-01 16:00:00,913 INFO ingine.server: chatcmpl-c5aad985714822a5f91cdf40962e8797: prompt=37 completion=256 finish=length queued=0.119s ttft=0.514s decode=28.5 tok/s
+2026-12-01 16:00:01,023 INFO ingine.server: chatcmpl-ddd0fe570d7a31cf757aa3802da849e1: prompt=37 completion=256 finish=length queued=0.116s ttft=0.511s decode=28.1 tok/s
+2026-12-01 16:00:01,878 INFO ingine.server: chatcmpl-b807c428883b9ea071ce4bffaed80046: prompt=33 completion=256 finish=length queued=0.117s ttft=0.513s decode=25.7 tok/s
+2026-12-01 16:00:02,063 INFO ingine.server: chatcmpl-5ef07a1907be257357eb273d3aff16b6: prompt=33 completion=256 finish=length queued=0.113s ttft=0.508s decode=25.2 tok/s
+2026-12-01 16:00:02,558 INFO ingine.server: chatcmpl-6c78cbcf9bece9f950b3885e86993044: prompt=36 completion=256 finish=length queued=0.114s ttft=0.509s decode=24.1 tok/s
+2026-12-01 16:00:03,082 INFO ingine.server: chatcmpl-d46ef3dee429dbf08211cd06bd4cbec5: prompt=32 completion=256 finish=length queued=0.113s ttft=0.508s decode=22.9 tok/s
+2026-12-01 16:00:03,132 INFO ingine.server: chatcmpl-b6f2117af68e527e0c649322ab493633: prompt=36 completion=256 finish=length queued=0.119s ttft=0.514s decode=22.8 tok/s
+2026-12-01 16:00:03,259 INFO ingine.server: chatcmpl-c4307264785f39d3c1bcd3e2bbb1fb41: reuse=none reused=0 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 16:00:10,524 INFO ingine.server: chatcmpl-98a1f88ec3fa99d4947666724237394c: prompt=35 completion=256 finish=length queued=0.119s ttft=0.598s decode=37.6 tok/s
+2026-12-01 16:00:11,020 INFO ingine.server: chatcmpl-22069840a6f10141d54da07dbf0cddfb: prompt=35 completion=256 finish=length queued=0.110s ttft=0.589s decode=35.0 tok/s
+2026-12-01 16:00:11,679 INFO ingine.server: chatcmpl-2783cbc51b402dc1d86af53680fc655b: prompt=35 completion=256 finish=length queued=0.115s ttft=0.594s decode=32.1 tok/s
+2026-12-01 16:00:11,998 INFO ingine.server: chatcmpl-3a821414ca2914c4b3b26307ceae38b5: prompt=35 completion=256 finish=length queued=0.120s ttft=0.600s decode=30.9 tok/s
+2026-12-01 16:00:12,973 INFO ingine.server: chatcmpl-0c20b0c5c123b7db9606589ee1c2a636: prompt=37 completion=256 finish=length queued=0.121s ttft=0.601s decode=27.6 tok/s
+2026-12-01 16:00:13,133 INFO ingine.server: chatcmpl-b5d31c7aeb7bb998760d92928eb73671: prompt=39 completion=256 finish=length queued=0.122s ttft=0.601s decode=27.1 tok/s
+2026-12-01 16:00:13,291 INFO ingine.server: chatcmpl-4182cdb6b00dd01d46223d4cf4e354d1: prompt=36 completion=256 finish=length queued=0.110s ttft=0.590s decode=26.7 tok/s
+2026-12-01 16:00:13,447 INFO ingine.server: chatcmpl-515f1ce986a9eafe42c55def944bd13c: prompt=37 completion=256 finish=length queued=0.108s ttft=0.587s decode=26.3 tok/s
+2026-12-01 16:00:13,605 INFO ingine.server: chatcmpl-c4307264785f39d3c1bcd3e2bbb1fb41: prompt=37 completion=256 finish=length queued=0.000s ttft=0.117s decode=24.6 tok/s
+2026-12-01 16:00:13,605 INFO ingine.server: chatcmpl-3e641539e64b563731179efbd4b20162: prompt=37 completion=256 finish=length queued=0.110s ttft=0.589s decode=25.8 tok/s
+2026-12-01 16:00:13,755 INFO ingine.server: chatcmpl-207d816d87b3a5bb986f7759fcfa01fc: prompt=36 completion=256 finish=length queued=0.115s ttft=0.595s decode=25.5 tok/s
+2026-12-01 16:00:13,755 INFO ingine.server: chatcmpl-6114f7352e9dc3baf40b2c80e43807db: prompt=32 completion=256 finish=length queued=0.117s ttft=0.597s decode=25.5 tok/s
+2026-12-01 16:00:13,755 INFO ingine.server: chatcmpl-5d7260cf5e18b2f34d2b1f58374693da: prompt=37 completion=256 finish=length queued=0.112s ttft=0.592s decode=25.5 tok/s
+2026-12-01 16:00:13,755 INFO ingine.server: chatcmpl-ed812ebcf63a05aac82ce01f371fcc5b: prompt=32 completion=256 finish=length queued=0.111s ttft=0.590s decode=25.5 tok/s
+2026-12-01 16:00:13,899 INFO ingine.server: chatcmpl-1b3e955c8efa6c5fcd81fc63844c2ef4: prompt=36 completion=256 finish=length queued=0.107s ttft=0.587s decode=25.1 tok/s
+2026-12-01 16:00:14,045 INFO ingine.server: chatcmpl-ec5f874917e2c4867dc47a8524941326: prompt=39 completion=256 finish=length queued=0.114s ttft=0.594s decode=24.7 tok/s
+2026-12-01 16:00:14,182 INFO ingine.server: chatcmpl-85524966f911736177bf5f0c05fe47dd: prompt=37 completion=256 finish=length queued=0.120s ttft=0.599s decode=24.4 tok/s
+2026-12-01 16:00:14,182 INFO ingine.server: chatcmpl-7a0162140fd95e2738914a530b84f7d4: prompt=39 completion=256 finish=length queued=0.109s ttft=0.588s decode=24.4 tok/s
+2026-12-01 16:00:14,314 INFO ingine.server: chatcmpl-a113e5fa042bc1c075dc52d43283cfea: prompt=32 completion=256 finish=length queued=0.114s ttft=0.593s decode=24.1 tok/s
+2026-12-01 16:00:14,839 INFO ingine.server: chatcmpl-1cbef6e6774b385559fbfb045a3e220b: prompt=37 completion=256 finish=length queued=0.117s ttft=0.596s decode=23.0 tok/s
+2026-12-01 16:00:14,967 INFO ingine.server: chatcmpl-34f9c6cdb1a4ac5c6f591eea8a8647b8: prompt=33 completion=256 finish=length queued=0.108s ttft=0.587s decode=22.7 tok/s
+2026-12-01 16:00:15,090 INFO ingine.server: chatcmpl-4368fa03f7d7a4658b46883423813066: prompt=39 completion=256 finish=length queued=0.119s ttft=0.599s decode=22.5 tok/s
+2026-12-01 16:00:15,569 INFO ingine.server: chatcmpl-6fbeaaf8341624a70bbf3520e331ba72: prompt=37 completion=256 finish=length queued=0.115s ttft=0.595s decode=21.6 tok/s
+2026-12-01 16:00:16,012 INFO ingine.server: chatcmpl-d9a8f8810f232308791a2f4792fef58d: prompt=33 completion=256 finish=length queued=0.111s ttft=0.591s decode=20.8 tok/s
+2026-12-01 16:00:16,802 INFO ingine.server: chatcmpl-eb8525ef6ebabbf3a353b7c6b774cd45: prompt=33 completion=256 finish=length queued=0.117s ttft=0.596s decode=19.5 tok/s
+2026-12-01 16:00:16,802 INFO ingine.server: chatcmpl-f705ebdd1e11b460397e81ae2c59c7e8: prompt=32 completion=256 finish=length queued=0.108s ttft=0.587s decode=19.5 tok/s
+2026-12-01 16:00:16,802 INFO ingine.server: chatcmpl-1610032702d7b61152ac6db0883d40b5: prompt=33 completion=256 finish=length queued=0.119s ttft=0.599s decode=19.5 tok/s
+2026-12-01 16:00:16,900 INFO ingine.server: chatcmpl-6c187ddde0a4f85e28e63c28046a1149: prompt=36 completion=256 finish=length queued=0.121s ttft=0.600s decode=19.4 tok/s
+2026-12-01 16:00:16,992 INFO ingine.server: chatcmpl-ce122d86a0938c46fd0c2911627ce7e1: prompt=36 completion=256 finish=length queued=0.122s ttft=0.601s decode=19.2 tok/s
+2026-12-01 16:00:16,992 INFO ingine.server: chatcmpl-450ac6a07fdf04dc0ed2964866763add: prompt=36 completion=256 finish=length queued=0.112s ttft=0.592s decode=19.2 tok/s
+2026-12-01 16:00:17,063 INFO ingine.server: chatcmpl-b14c0f56190560229c342f2bf4aed284: prompt=36 completion=256 finish=length queued=0.108s ttft=0.587s decode=19.1 tok/s
+2026-12-01 16:00:17,114 INFO ingine.server: chatcmpl-3a028668d69904193ec367bc9a525c56: prompt=36 completion=256 finish=length queued=0.118s ttft=0.597s decode=19.1 tok/s
+2026-12-01 16:00:17,241 INFO ingine.server: chatcmpl-22b78873c4070b99f32b442473f2274c: reuse=none reused=0 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 16:00:24,914 INFO ingine.server: chatcmpl-63a67c1fd4f5b4bd1ef2299f69af2d81: prompt=35 completion=256 finish=length queued=0.121s ttft=0.602s decode=35.5 tok/s
+2026-12-01 16:00:24,914 INFO ingine.server: chatcmpl-3bcd5c5b103059afd11be0835530502b: prompt=35 completion=256 finish=length queued=0.109s ttft=0.590s decode=35.5 tok/s
+2026-12-01 16:00:25,346 INFO ingine.server: chatcmpl-a498f06e662e35ccee835654f214e2bb: prompt=35 completion=256 finish=length queued=0.115s ttft=0.596s decode=33.4 tok/s
+2026-12-01 16:00:25,631 INFO ingine.server: chatcmpl-94712ed87872b55cdbd350eb06fc813e: prompt=35 completion=256 finish=length queued=0.120s ttft=0.601s decode=32.2 tok/s
+2026-12-01 16:00:26,411 INFO ingine.server: chatcmpl-210e9bc3130826beb39a1432b3e47313: prompt=35 completion=256 finish=length queued=0.112s ttft=0.593s decode=29.3 tok/s
+2026-12-01 16:00:27,178 INFO ingine.server: chatcmpl-7e78b47754974146049f18b47f106b7d: prompt=39 completion=210 finish=stop queued=0.112s ttft=0.593s decode=22.1 tok/s
+2026-12-01 16:00:28,273 INFO ingine.server: chatcmpl-243a73389e37bd601d545f4610aa5ca2: prompt=36 completion=256 finish=length queued=0.119s ttft=0.600s decode=24.2 tok/s
+2026-12-01 16:00:28,550 INFO ingine.server: chatcmpl-43336ad11874434d90707897c3ef1f6f: prompt=37 completion=256 finish=length queued=0.115s ttft=0.596s decode=23.5 tok/s
+2026-12-01 16:00:28,831 INFO ingine.server: chatcmpl-2a7e6136b385cbc4a9a5d805b4d83409: prompt=39 completion=256 finish=length queued=0.122s ttft=0.603s decode=23.0 tok/s
+2026-12-01 16:00:28,831 INFO ingine.server: chatcmpl-5fa427630f3bb55b33b3a14834ec657d: prompt=37 completion=256 finish=length queued=0.114s ttft=0.594s decode=23.0 tok/s
+2026-12-01 16:00:28,831 INFO ingine.server: chatcmpl-1ad928215de02694c83ef90006835e67: prompt=37 completion=256 finish=length queued=0.111s ttft=0.591s decode=23.0 tok/s
+2026-12-01 16:00:28,831 INFO ingine.server: chatcmpl-b41cdd9213b6def9e5147bab33f3203e: prompt=37 completion=256 finish=length queued=0.112s ttft=0.593s decode=23.0 tok/s
+2026-12-01 16:00:29,476 INFO ingine.server: chatcmpl-9c406be359e3e9953b582a64902c458c: prompt=39 completion=256 finish=length queued=0.113s ttft=0.594s decode=21.7 tok/s
+2026-12-01 16:00:29,756 INFO ingine.server: chatcmpl-22b78873c4070b99f32b442473f2274c: prompt=37 completion=256 finish=length queued=0.000s ttft=0.118s decode=20.4 tok/s
+2026-12-01 16:00:29,756 INFO ingine.server: chatcmpl-6336b3d0d9b46741ea1859178525a6a1: prompt=32 completion=256 finish=length queued=0.117s ttft=0.597s decode=21.2 tok/s
+2026-12-01 16:00:29,756 INFO ingine.server: chatcmpl-21d9f6f7cf54f161f539939fc5d02a51: prompt=37 completion=256 finish=length queued=0.121s ttft=0.602s decode=21.2 tok/s
+2026-12-01 16:00:30,506 INFO ingine.server: chatcmpl-7569687d5421d90b4b68dfe10639de5e: prompt=39 completion=256 finish=length queued=0.118s ttft=0.599s decode=19.9 tok/s
+2026-12-01 16:00:30,506 INFO ingine.server: chatcmpl-2da927ddcbfb9becc7146093ddf794b4: prompt=33 completion=256 finish=length queued=0.113s ttft=0.594s decode=19.9 tok/s
+2026-12-01 16:00:30,655 INFO ingine.server: chatcmpl-4cce3955e70a4810c047ad0655df5feb: prompt=37 completion=256 finish=length queued=0.119s ttft=0.600s decode=19.7 tok/s
+2026-12-01 16:00:31,556 INFO ingine.server: chatcmpl-c9d10a4e7331fea090f2be9b938f0764: prompt=32 completion=256 finish=length queued=0.120s ttft=0.601s decode=18.4 tok/s
+2026-12-01 16:00:31,706 INFO ingine.server: chatcmpl-88f85bc6cbe13d13f3bac857c8bbe31e: prompt=33 completion=256 finish=length queued=0.116s ttft=0.597s decode=18.2 tok/s
+2026-12-01 16:00:31,997 INFO ingine.server: chatcmpl-2454f04245863ab10f3f19261ae73635: prompt=33 completion=256 finish=length queued=0.111s ttft=0.591s decode=17.9 tok/s
+2026-12-01 16:00:32,141 INFO ingine.server: chatcmpl-d525fde235b8e06cbacb34420b6bbb61: prompt=33 completion=256 finish=length queued=0.121s ttft=0.601s decode=17.7 tok/s
+2026-12-01 16:00:32,588 INFO ingine.server: chatcmpl-4c61d1bc74d283f228664f2d508d7a9d: prompt=36 completion=256 finish=length queued=0.115s ttft=0.596s decode=17.2 tok/s
+2026-12-01 16:00:33,024 INFO ingine.server: chatcmpl-bafed8dae56c7de66b224fad6b1ac4a4: prompt=36 completion=256 finish=length queued=0.118s ttft=0.599s decode=16.7 tok/s
+2026-12-01 16:00:33,308 INFO ingine.server: chatcmpl-8f1841d491d98918889dcfea3509f758: prompt=36 completion=256 finish=length queued=0.116s ttft=0.596s decode=16.4 tok/s
+2026-12-01 16:00:33,605 INFO ingine.server: chatcmpl-f6a360f88430cf6b24c71e089f6f7f75: prompt=36 completion=256 finish=length queued=0.120s ttft=0.601s decode=16.1 tok/s
+2026-12-01 16:00:33,896 INFO ingine.server: chatcmpl-43f3622659b82bd67811cf92692d4513: prompt=36 completion=256 finish=length queued=0.110s ttft=0.590s decode=15.8 tok/s
+2026-12-01 16:00:33,897 INFO ingine.server: chatcmpl-33b13eacc1ea71338c3afee630aaa872: prompt=36 completion=256 finish=length queued=0.111s ttft=0.591s decode=15.8 tok/s
+2026-12-01 16:00:34,043 INFO ingine.server: chatcmpl-38f35afd152fa4eb409bd9859e237b11: prompt=37 completion=256 finish=length queued=0.118s ttft=0.599s decode=15.6 tok/s
+2026-12-01 16:00:35,028 INFO ingine.server: chatcmpl-70aa495894c37bec5ec0b35fced0ce02: prompt=36 completion=256 finish=length queued=0.113s ttft=0.593s decode=14.7 tok/s
+2026-12-01 16:00:36,573 INFO ingine.server: chatcmpl-446afec18437ee618e233542a1fbde64: prompt=32 completion=256 finish=length queued=7.781s ttft=8.043s decode=22.4 tok/s
+2026-12-01 16:00:36,710 INFO ingine.server: chatcmpl-9fc64a5d21cbcd08fb8940263af9f983: prompt=32 completion=256 finish=length queued=0.113s ttft=0.594s decode=13.4 tok/s
+2026-12-01 16:00:36,988 INFO ingine.server: chatcmpl-6403186a5c05a06b47c8e4591e66ac29: prompt=37 completion=256 finish=length queued=8.213s ttft=8.333s decode=22.1 tok/s
+2026-12-01 16:00:37,130 INFO ingine.server: chatcmpl-15320b83951051691aa7fcd47167702e: prompt=37 completion=256 finish=length queued=7.781s ttft=8.043s decode=21.3 tok/s
+2026-12-01 16:00:37,397 INFO ingine.server: chatcmpl-2ed2d62f3e21775ab3970714e7c6483f: prompt=35 completion=256 finish=length queued=11.693s ttft=12.010s decode=30.9 tok/s
+2026-12-01 16:00:37,397 INFO ingine.server: chatcmpl-c06f19a45a6a7604004b09704f6516df: prompt=32 completion=256 finish=length queued=11.137s ttft=11.250s decode=28.3 tok/s
+2026-12-01 16:00:38,551 INFO ingine.server: chatcmpl-13280bc6bdb13cd8d45535524b74e143: prompt=37 completion=256 finish=length queued=11.692s ttft=12.009s decode=27.1 tok/s
+2026-12-01 16:00:38,551 INFO ingine.server: chatcmpl-80ee8742db75c00ded2517be97a37730: prompt=32 completion=256 finish=length queued=12.616s ttft=12.887s decode=29.9 tok/s
+2026-12-01 16:00:38,679 INFO ingine.server: chatcmpl-59ae2d59905dd2adf94ac5cff2066c20: prompt=39 completion=256 finish=length queued=11.692s ttft=12.009s decode=26.8 tok/s
+2026-12-01 16:00:38,790 INFO ingine.server: chatcmpl-d4f4a1142126e4a7fcdf9206a875c21b: prompt=36 completion=256 finish=length queued=11.414s ttft=11.531s decode=25.2 tok/s
+2026-12-01 16:00:38,903 INFO ingine.server: chatcmpl-11f1c02e74da8bd086cd13bf9231b55e: prompt=39 completion=256 finish=length queued=10.043s ttft=10.164s decode=22.0 tok/s
+2026-12-01 16:00:39,320 INFO ingine.server: chatcmpl-0e8f6ac69b0afa655202e9e1d9c7c738: prompt=36 completion=256 finish=length queued=8.498s ttft=8.614s decode=18.8 tok/s
+2026-12-01 16:00:39,526 INFO ingine.server: chatcmpl-860735baa0144845389c252e79322248: prompt=37 completion=256 finish=length queued=11.693s ttft=12.010s decode=24.6 tok/s
+2026-12-01 16:00:40,079 INFO ingine.server: chatcmpl-f96edce951dd7ca016b163fc4f43914e: prompt=33 completion=256 finish=length queued=9.276s ttft=9.392s decode=18.8 tok/s
+2026-12-01 16:00:40,534 INFO ingine.server: chatcmpl-b790a965cd1d1845d1d5285e7342e460: prompt=33 completion=256 finish=length queued=12.616s ttft=12.887s decode=24.3 tok/s
+2026-12-01 16:00:41,263 INFO ingine.server: chatcmpl-8e20a01058134bef95f17f7acc434432: prompt=36 completion=256 finish=length queued=12.616s ttft=12.887s decode=22.7 tok/s
+2026-12-01 16:00:41,918 INFO ingine.server: chatcmpl-3e7fef7b4f8f73aef7da50ad7a0e76fb: prompt=36 completion=256 finish=length queued=12.336s ttft=12.455s decode=20.7 tok/s
+2026-12-01 16:00:42,044 INFO ingine.server: chatcmpl-29942443bb849417833f31e318bef635: reuse=none reused=0 spec_rounds=0 drafter=dflash2 interrupted=true
+2026-12-01 16:00:50,098 INFO ingine.server: chatcmpl-29942443bb849417833f31e318bef635: prompt=35 completion=256 finish=length queued=0.000s ttft=0.116s decode=31.6 tok/s
+2026-12-01 16:00:50,098 INFO ingine.server: chatcmpl-93bb4732f377d7db5cb7e91476158d43: prompt=35 completion=256 finish=length queued=0.109s ttft=0.581s decode=33.6 tok/s
+2026-12-01 16:00:50,714 INFO ingine.server: chatcmpl-dc5a4ccf7c80ceaa744077120c015bce: prompt=35 completion=256 finish=length queued=0.118s ttft=0.590s decode=31.1 tok/s
+2026-12-01 16:00:51,174 INFO ingine.server: chatcmpl-f85542ab0199013543b69f93ccf6020f: prompt=39 completion=222 finish=stop queued=0.111s ttft=0.583s decode=25.5 tok/s
+2026-12-01 16:00:51,463 INFO ingine.server: chatcmpl-5fe9203ae748fe65cf99f9bc8f3b2726: prompt=35 completion=256 finish=length queued=0.115s ttft=0.586s decode=28.5 tok/s
+2026-12-01 16:00:51,913 INFO ingine.server: chatcmpl-2482cacc4f55a2555070d0774ed2ebb0: prompt=35 completion=256 finish=length queued=0.112s ttft=0.583s decode=27.1 tok/s
+2026-12-01 16:00:53,007 INFO ingine.server: chatcmpl-8fe815d23496f72f2abdc0bbe3e4bb1c: prompt=37 completion=256 finish=length queued=0.114s ttft=0.586s decode=24.3 tok/s
+2026-12-01 16:00:53,287 INFO ingine.server: chatcmpl-c6d94020d4fe431ac993e3b604bc7b58: prompt=37 completion=256 finish=length queued=0.116s ttft=0.588s decode=23.7 tok/s
+2026-12-01 16:00:53,287 INFO ingine.server: chatcmpl-dc7abe328584185dc554f3b1190cbf92: prompt=32 completion=256 finish=length queued=0.119s ttft=0.590s decode=23.7 tok/s
+2026-12-01 16:00:53,287 INFO ingine.server: chatcmpl-efc0a3cc5f0ef7458e0ae3145662209a: prompt=37 completion=256 finish=length queued=0.112s ttft=0.583s decode=23.7 tok/s
+2026-12-01 16:00:53,287 INFO ingine.server: chatcmpl-fef076a91e950bff86686d6d814c4d62: prompt=39 completion=256 finish=length queued=0.113s ttft=0.585s decode=23.7 tok/s
+2026-12-01 16:00:53,933 INFO ingine.server: chatcmpl-7606b1e7fc4af17ebe6b367e1f844fb7: prompt=36 completion=256 finish=length queued=0.118s ttft=0.590s decode=22.3 tok/s
+2026-12-01 16:00:53,933 INFO ingine.server: chatcmpl-3d864943fbc084bc12dfa0f325f6bccc: prompt=39 completion=256 finish=length queued=0.120s ttft=0.592s decode=22.3 tok/s
+2026-12-01 16:00:53,933 INFO ingine.server: chatcmpl-722dbc7ad78d61ddcd61041aadfd68f8: prompt=37 completion=256 finish=length queued=0.120s ttft=0.591s decode=22.3 tok/s
+2026-12-01 16:00:53,933 INFO ingine.server: chatcmpl-4c9c402651d032060e439d8f2fbfd960: prompt=37 completion=256 finish=length queued=0.118s ttft=0.589s decode=22.3 tok/s
+2026-12-01 16:00:53,933 INFO ingine.server: chatcmpl-6cd2c82341601e836e774921560fdbc6: prompt=39 completion=256 finish=length queued=0.117s ttft=0.588s decode=22.3 tok/s
+2026-12-01 16:00:54,431 INFO ingine.server: chatcmpl-61ef7af484cdb7d569a160a8b7d4218c: prompt=32 completion=256 finish=length queued=0.115s ttft=0.587s decode=21.4 tok/s
+2026-12-01 16:00:54,713 INFO ingine.server: chatcmpl-bcda864c28d044f15b28f7dca6021ade: prompt=37 completion=256 finish=length queued=0.113s ttft=0.585s decode=20.9 tok/s
+2026-12-01 16:00:54,987 INFO ingine.server: chatcmpl-376ef8d97198bc42bbdb24c2ae186ac2: prompt=32 completion=256 finish=length queued=0.112s ttft=0.583s decode=20.4 tok/s
+2026-12-01 16:00:55,267 INFO ingine.server: chatcmpl-dec4e8c5bec3aaba0104d2b54566730f: prompt=36 completion=256 finish=length queued=0.115s ttft=0.587s decode=20.0 tok/s
+2026-12-01 16:00:55,543 INFO ingine.server: chatcmpl-4d685a724b74573fc8fd80b9c76f9466: prompt=37 completion=256 finish=length queued=0.119s ttft=0.591s decode=19.6 tok/s
+2026-12-01 16:00:56,883 INFO ingine.server: chatcmpl-96f6a75e7a756fe03bf316dab8156911: prompt=33 completion=256 finish=length queued=0.113s ttft=0.585s decode=17.7 tok/s
+2026-12-01 16:00:57,152 INFO ingine.server: chatcmpl-83f03e4171e5be5fbb7adff663166147: prompt=36 completion=256 finish=length queued=0.112s ttft=0.584s decode=17.4 tok/s
+2026-12-01 16:00:57,728 INFO ingine.server: chatcmpl-668611d2c51e0a7aebc4f67a09d25a61: prompt=33 completion=256 finish=length queued=0.119s ttft=0.591s decode=16.8 tok/s
+2026-12-01 16:00:58,473 INFO ingine.server: chatcmpl-0416e35b8a2bcd0abbb7b70ebe074481: prompt=33 completion=256 finish=length queued=0.110s ttft=0.582s decode=16.0 tok/s
+2026-12-01 16:00:58,474 INFO ingine.server: chatcmpl-ce932a56d297c970687d3aacef264022: prompt=33 completion=256 finish=length queued=0.116s ttft=0.588s decode=16.0 tok/s
+2026-12-01 16:00:59,058 INFO ingine.server: chatcmpl-ece04e7a136dd30a34534424834057a7: prompt=36 completion=256 finish=length queued=0.109s ttft=0.581s decode=15.4 tok/s
+2026-12-01 16:00:59,332 INFO ingine.server: chatcmpl-da91111399238022e540fe5433ddd016: prompt=36 completion=256 finish=length queued=0.119s ttft=0.591s decode=15.2 tok/s
+2026-12-01 16:00:59,611 INFO ingine.server: chatcmpl-87d38db9c36e4798775d386803b99a5d: prompt=36 completion=256 finish=length queued=0.116s ttft=0.588s decode=14.9 tok/s
+2026-12-01 16:00:59,889 INFO ingine.server: chatcmpl-a3dcbbd24471bee0a3ad75a25968dc48: prompt=36 completion=256 finish=length queued=0.110s ttft=0.582s decode=14.7 tok/s
+2026-12-01 16:01:00,632 INFO ingine.server: chatcmpl-857a73637e48984fc1997d081667567f: prompt=36 completion=256 finish=length queued=0.113s ttft=0.585s decode=14.1 tok/s
+2026-12-01 16:01:03,422 INFO ingine.server: chatcmpl-bd1d45657c63a783fcad332bb39044e6: prompt=32 completion=256 finish=length queued=0.109s ttft=0.581s decode=12.2 tok/s
+2026-12-01 16:01:03,697 INFO ingine.server: chatcmpl-998b711adb7bfca64b5bc0ef8682dedd: prompt=39 completion=223 finish=stop queued=8.163s ttft=8.443s decode=16.7 tok/s
+2026-12-01 16:01:03,697 INFO ingine.server: chatcmpl-b64e78e9b0ff26ac57619f76f5b6015d: prompt=37 completion=256 finish=length queued=8.163s ttft=8.443s decode=19.1 tok/s
+2026-12-01 16:01:04,336 INFO ingine.server: chatcmpl-597036f00b1960122588eee1a9dbc2fa: prompt=35 completion=256 finish=length queued=11.349s ttft=11.661s decode=23.7 tok/s
+2026-12-01 16:01:04,795 INFO ingine.server: chatcmpl-b8f79a168c3aa14aeb41e742936bf519: prompt=35 completion=256 finish=length queued=12.772s ttft=12.889s decode=25.6 tok/s
+2026-12-01 16:01:05,410 INFO ingine.server: chatcmpl-448267c31a1cd0de60947ac623d80fa6: prompt=32 completion=256 finish=length queued=11.994s ttft=12.327s decode=22.9 tok/s
+2026-12-01 16:01:06,018 INFO ingine.server: chatcmpl-6abf4f84b4b10a862afcf469dda99517: prompt=35 completion=256 finish=length queued=15.784s ttft=15.901s decode=31.2 tok/s
+2026-12-01 16:01:06,629 INFO ingine.server: chatcmpl-7df7852613b94f0f8e391e034e3796c6: prompt=37 completion=256 finish=length queued=8.779s ttft=8.900s decode=16.1 tok/s
+2026-12-01 16:01:06,783 INFO ingine.server: chatcmpl-eb4c298f771b33b0feaa50b427ffa55e: prompt=39 completion=256 finish=length queued=13.045s ttft=13.166s decode=21.8 tok/s
+2026-12-01 16:01:06,931 INFO ingine.server: chatcmpl-7ff66e04cab2636ea4a29da995bdc037: prompt=37 completion=256 finish=length queued=11.348s ttft=11.660s decode=19.1 tok/s
+2026-12-01 16:01:07,077 INFO ingine.server: chatcmpl-415407b3588b1773565e0fdd9a6dab29: prompt=37 completion=256 finish=length queued=13.600s ttft=13.719s decode=22.3 tok/s
+2026-12-01 16:01:07,368 INFO ingine.server: chatcmpl-3a286c1f8646f112c9db6929c6ae6f89: prompt=37 completion=256 finish=length queued=9.238s ttft=9.357s decode=15.9 tok/s
+2026-12-01 16:01:07,509 INFO ingine.server: chatcmpl-bfeee46314a717ca5707dd6c05e6a7fa: prompt=37 completion=256 finish=length queued=11.993s ttft=12.326s decode=19.3 tok/s
+2026-12-01 16:01:07,797 INFO ingine.server: chatcmpl-b375ceb32576c38e2a19ecd6280a897b: prompt=39 completion=256 finish=length queued=11.995s ttft=12.328s decode=18.8 tok/s
+2026-12-01 16:01:08,362 INFO ingine.server: chatcmpl-95d9c09760f6f98dbb4ee15f64984ada: prompt=37 completion=256 finish=length queued=11.994s ttft=12.327s decode=18.1 tok/s
+2026-12-01 16:01:08,508 INFO ingine.server: chatcmpl-a1d7e5d4e173b479a3f79040e7ce38a5: prompt=36 completion=256 finish=length queued=9.526s ttft=9.644s decode=15.1 tok/s
+2026-12-01 16:01:08,508 INFO ingine.server: chatcmpl-38012f012cd849059a240bcac662cf32: prompt=33 completion=256 finish=length queued=11.995s ttft=12.327s decode=17.9 tok/s
+2026-12-01 16:01:09,204 INFO ingine.server: chatcmpl-7c75aaa48d0f32e9ceb497d6e488bf1f: prompt=36 completion=256 finish=length queued=11.349s ttft=11.661s decode=16.3 tok/s
+2026-12-01 16:01:09,204 INFO ingine.server: chatcmpl-b837d3e75d09d5abc786d8e197ccdee7: prompt=33 completion=256 finish=length queued=11.069s ttft=11.185s decode=15.9 tok/s
+2026-12-01 16:01:09,864 INFO ingine.server: chatcmpl-9f81abeaeeb9597342de1b1741cf30ff: prompt=36 completion=256 finish=length queued=13.324s ttft=13.443s decode=17.6 tok/s
+2026-12-01 16:01:10,125 INFO ingine.server: chatcmpl-3a497097133189431079eb6fafb849ac: prompt=36 completion=256 finish=length queued=11.348s ttft=11.660s decode=15.4 tok/s
+2026-12-01 16:01:10,392 INFO ingine.server: chatcmpl-bb094f6097adad82c46be76e77910f8f: prompt=36 completion=256 finish=length queued=16.528s ttft=16.795s decode=21.9 tok/s
+2026-12-01 16:01:10,519 INFO ingine.server: chatcmpl-8b8c6e8920c99d47b24dbb9b6553ba7b: prompt=39 completion=256 finish=length queued=17.386s ttft=17.507s decode=23.0 tok/s
+2026-12-01 16:01:10,640 INFO ingine.server: chatcmpl-a437ab98c3ccbc8ef83c774352f8611f: prompt=37 completion=256 finish=length queued=16.527s ttft=16.794s decode=21.4 tok/s
+2026-12-01 16:01:10,749 INFO ingine.server: chatcmpl-e9787f02e20324f976b39ff013724499: prompt=36 completion=256 finish=length queued=12.491s ttft=12.609s decode=15.7 tok/s
+2026-12-01 16:01:11,329 INFO ingine.server: chatcmpl-11dd737f5180c2f7579b8bfd5b8967ea: prompt=32 completion=256 finish=length queued=9.976s ttft=10.088s decode=13.2 tok/s
+2026-12-01 16:01:11,439 INFO ingine.server: chatcmpl-725eae4b8e11e8a4878847d3f1535807: prompt=37 completion=256 finish=length queued=17.665s ttft=17.784s decode=21.8 tok/s
+2026-12-01 16:01:11,439 INFO ingine.server: chatcmpl-d68b394167bd23390e623187f0733736: prompt=33 completion=256 finish=length queued=15.208s ttft=15.323s decode=18.0 tok/s
+2026-12-01 16:01:11,538 INFO ingine.server: chatcmpl-a5481b1845636c928a8c7d1391e47c62: prompt=33 completion=256 finish=length queued=17.942s ttft=18.058s decode=22.1 tok/s
+2026-12-01 16:01:12,018 INFO ingine.server: chatcmpl-e460324702b78b542d79eb855e360091: prompt=36 completion=256 finish=length queued=17.112s ttft=17.230s decode=19.9 tok/s
+2026-12-01 16:01:12,271 INFO ingine.server: chatcmpl-3043b0320140592ac9adaf43c97c5aa8: prompt=32 completion=256 finish=length queued=14.939s ttft=15.051s decode=16.7 tok/s
+2026-12-01 16:01:13,038 INFO ingine.server: chatcmpl-a0088facc456dc19d986ba1d79d53adb: prompt=32 completion=256 finish=length queued=18.685s ttft=18.797s decode=20.7 tok/s
+2026-12-01 16:01:13,199 INFO ingine.server: chatcmpl-19549a9952e3fc4e6213f15a2f472ed7: prompt=36 completion=256 finish=length queued=21.474s ttft=21.591s decode=26.4 tok/s
