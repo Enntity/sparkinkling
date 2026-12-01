@@ -142,35 +142,8 @@ lists how its window differed from SparkInkling's).
   for thinking off, which Inkling 2 Mini does not have
   ([why](results/2026-11-27-rc-0.5.1/RESULT.md#the-staggered-c4-lane-does-not-apply-to-inkling)).
 
-### 0.5.0 against vLLM (RigMark 1.1.0)
-
-Measured on the 0.5.0 image with RigMark (reasoning low, temperature 0), one
-Spark, the default profile and drafter, against 0.4.2 and vLLM's own Inkling 2
-Mini image on the same Spark:
-[the result, with every receipt](results/2026-11-25-release-0.5.0/RESULT.md).
-
-| | Spark | Strict | Spark 0.4.2 | Strict 0.4.2 | vLLM | vLLM + DSpark |
-|---|---:|---:|---:|---:|---:|---:|
-| Code decode, tok/s | **81.4** | 70.0 | 77.5 | 65.2 | 35.1 | 69.8 |
-| Prose decode | **56.1** | 39.6 | 55.7 | 35.3 | 35.6 | 31.2 |
-| Structured decode | **117.4** | 103.2 | 103.6 | 92.6 | 35.6 | 104.3 |
-| 32K cold prefill, tok/s | **3,282** | 3,268 | 3,277 | 3,274 | 2,722 | 2,723 |
-| Short code, C1 / C2 / C4 / C8 aggregate | **58.8 / 77.8 / 103.5** / 135.2 | 46.5 / 62.6 / 85.7 / 122.7 | 53.9 / 77.7 / 105.8 / 135.4 | 41.3 / 63.1 / 85.0 / 120.7 | 35.1 / 54.0 / 86.6 / 122.4 | 43.4 / 60.9 / 94.7 / **144.0** |
-| Short prose, C1 / C4 / C8 aggregate | **61.4 / 100.9 / 131.7** | 44.6 / 84.3 / 120.0 | 53.2 / 100.4 / 129.1 | 36.9 / 82.7 / 120.6 | 35.3 / 89.2 / 126.4 | 36.0 / 88.2 / 122.1 |
-| 32K prompt sent again, time to first token | 0.15 s | 0.16 s | 0.16 s | 0.16 s | | |
-| Longest request | 1,048,576 | 1,048,576 | 131,072 | 131,072 | | |
-| Basic output gates | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 |
-
-Spark leads vLLM without speculation everywhere, and vLLM with its drafter on
-code (1.17x), prose (1.80x), structured output (1.13x), prefill (1.21x) and
-one to four requests, and trails it at eight short-code requests (0.94x).
-Strict reads the checkpoint's BF16 attention weights as shipped, about twice
-the bytes a Spark token reads. 0.5.0 drafted for one live request in Spark,
-or two in Strict, and decoded plainly from there: on these short requests
-drafting in a batch lost (see [LIMITATIONS](docs/LIMITATIONS.md#speed)),
-while vLLM's drafter gains under load. Prefix caching costs a cold prompt of
-512 tokens or more one short extra pass (about 0.1 s), which is what lets the
-next turn resume. The vLLM receipts were measured on 2026-11-20.
+Earlier release benchmarks (`0.5.0`–`0.5.4`) are archived in
+[docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 ## Quick start
 
@@ -319,9 +292,9 @@ Both modes run incoai's DFlash2 drafter for Inkling 2 Mini by default
 [`incoai/Inkling-2-Mini-DFlash2`](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2),
 Apache-2.0): it proposes up to seven tokens a step and the mode's own weights
 verify them, so it changes speed, not the model. It replaces the checkpoint's
-bundled DSpark drafter, which 0.4.2 ran. Greedy text with the drafter on, at
-one, two and four requests, matched text with it off in our check
-([LIMITATIONS](docs/LIMITATIONS.md#fidelity)).
+bundled DSpark drafter, which 0.4.2 ran. Greedy text with the drafter on
+matched text with it off at one and two requests (`8/8` in both modes;
+[LIMITATIONS](docs/LIMITATIONS.md#fidelity)).
 
 - **A verify stops where the drafter is unsure.** The drafter reports how
   confident it is in each draft, the engine learns while serving how often
@@ -331,14 +304,14 @@ one, two and four requests, matched text with it off in our check
   accepted decodes plainly for a short stretch (32 tokens at first, longer
   while re-probes keep failing), so code and structured output draft and
   prose mostly does not.
-- **Concurrent requests.** 0.5.2+ runs batched DFlash2 propose and verify across
-  every live request up to 128 (`ATLAS_MTP_MAX_SEQS` tracks the profile's
-  `--max-num-seqs`, `ATLAS_NO_MTP_DCUT=1`): Spark drafts seven alone, three
-  each for 2–4 requests (keeping C1–C4 on the exact path), and four each for
-  5–128 requests (`1:7,4:3,128:4,1000000:0`); Strict drafts seven alone and
-  three each up to 128 requests (`1:7,128:3,1000000:0`). 0.5.3 replays batched
-  verify steps from slot-independent CUDA graphs and batches C5+ prefills
-  through `prefill_multi`.
+- **Concurrent requests.** Batched DFlash2 propose (including batched
+  `ctx_kv_project` across C2–C128) and slot-independent graphed verify run
+  across every live request up to 128 (`ATLAS_MTP_MAX_SEQS` tracks the
+  profile's `--max-num-seqs`, `ATLAS_NO_MTP_DCUT=1`): Spark drafts seven alone,
+  three each for 2–4 requests, and four each for 5–128 requests
+  (`1:7,4:3,128:4,1000000:0`); Strict drafts seven alone and three each up to
+  128 requests (`1:7,128:3,1000000:0`), while `prefill_multi` batches C5+
+  prefills.
 
 `DRAFTER=none` turns the drafter off.
 
