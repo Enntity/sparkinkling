@@ -2,11 +2,14 @@
 # Benchmark method
 
 From 0.5.1, SparkInkling is measured with
-[SparkModelBench](https://github.com/enntity/sparkmodelbench), pinned here as
-[`bench/sparkmodelbench`](../bench/sparkmodelbench) at `2b9ce8c`. It runs
+[SparkModelBench](https://github.com/enntity/sparkmodelbench), currently pinned
+here as [`bench/sparkmodelbench`](../bench/sparkmodelbench) at `144d125`
+(0.5.1–0.5.5 results below were measured at `2b9ce8c`). It runs
 [RigMark](https://github.com/alexellis/rigmark) (protocol 1.3.0) and
-[RigMark Quality](https://github.com/alexellis/rigmark-quality) (v0.0.2) by
-Alex Ellis, OpenFaaS Ltd (MIT), with fixed settings, and adds Enntity's
+[RigMark Quality](https://github.com/alexellis/rigmark-quality) (temporarily
+pinned to `Enntity/rigmark-quality@452be9d` for
+[alexellis/rigmark-quality#8](https://github.com/alexellis/rigmark-quality/pull/8))
+by Alex Ellis, OpenFaaS Ltd (MIT), with fixed settings, and adds Enntity's
 staggered four-request field guide. Its README describes every lane.
 
 ## Results (0.5.5, SparkModelBench)
