@@ -3,12 +3,13 @@
 
 SparkInkling runs [Atlas](https://github.com/Atlas-Inf/atlas), built from
 [Enntity/atlas](https://github.com/Enntity/atlas)
-`inkling2/rc-0.5.5-20261130` at
+`inkling2/rc-0.5.6-20261201` at
 the commit pinned in [`install/atlas-source.json`](../install/atlas-source.json):
-`d69f6adfb` (tree `f1da73c3`), which builds on `inkling2/rc-0.5.4-20261130`
-(`ecae990e6`) by keeping batched DFlash2 `ctx_kv_project` active for generic
-DFlash across C2–C128 when NVFP4 context twins and `small_m_gemv` are enabled,
-alongside 0.5.4's native Blackwell cuBLASLt NVFP4 dense prefill GEMMs and
+`393c70853` (tree `ebcb1f5a`), which builds on `inkling2/rc-0.5.5-20261130`
+(`d69f6adfb`) by adding `ATLAS_KV_WINDOW_PINS` to decouple pinned
+sliding-window prefix-cache snapshot count from live GPU decode slots
+(`--max-num-seqs`), alongside 0.5.5's batched DFlash2 `ctx_kv_project` across
+C2–C128 and 0.5.4's native Blackwell cuBLASLt NVFP4 dense prefill GEMMs and
 load-time bucket prewarming, zero-spill `BM=128 x BN=256` NVFP4 MoE prefill
 kernels, fused direct-NVFP4 `wo` flash-prefill epilogue, SMEM-resident
 hybrid-grid `msg_gate_norm`, `MAX_Q=1` `block_res_row_q1`, in-pass Inkling 2
@@ -37,6 +38,17 @@ that let the image's test suite run `the_baked_attestation_reproduces_from_the_t
 for this one-model build instead of skipping it. The build fetches by commit.
 
 ## What the branch adds
+
+**Decoupled sliding-window snapshot pins (`ATLAS_KV_WINDOW_PINS`, 0.5.6).**
+Adds an explicit pin-count override in `kv_window::primary_blocks` so profiles
+can size pinned sliding-window prefix-cache snapshots independently of live GPU
+decode slots (`--max-num-seqs`). Unset behavior is unchanged (`max(budget / 8 /
+pin_bytes, seqs, 8)`). In `swarm`, setting `48` live slots with
+`ATLAS_KV_WINDOW_PINS=96` keeps up to 96 paused multi-turn conversations
+prefix-cache-warm across tool calls with `1.59M` Spark (`1.75M` Strict) pure
+BF16 global KV; in `swarm128`, setting `128` live slots with
+`ATLAS_KV_WINDOW_PINS=64` reclaims 64 redundant pin windows for the global KV
+pool (`1.02M` Spark / `1.18M` Strict, `+73%` over 0.5.5).
 
 **Batched DFlash2 context projection across C2–C128 (0.5.5).** Fixes a
 regression in 0.5.4 where enabling `dense_gemv_tc` (`small_m_gemv`) and NVFP4

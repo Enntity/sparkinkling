@@ -1,0 +1,158 @@
+RESUME_START 2026-12-01T14:26:52Z
+=== Uncached short-prompt C1..C128 sweep 14:26:52Z ===
+{"c": 1, "tokens": 256, "wall_s": 2.69, "agg_tps": 95.0, "per_tps": 94.99, "med_ttft_ms": 187.9, "max_ttft_ms": 187.9}
+{"c": 2, "tokens": 512, "wall_s": 4.46, "agg_tps": 114.8, "per_tps": 57.41, "med_ttft_ms": 259.6, "max_ttft_ms": 345.1}
+{"c": 4, "tokens": 1024, "wall_s": 8.44, "agg_tps": 121.3, "per_tps": 30.32, "med_ttft_ms": 461.4, "max_ttft_ms": 646.8}
+{"c": 8, "tokens": 2048, "wall_s": 11.65, "agg_tps": 175.8, "per_tps": 21.98, "med_ttft_ms": 539.9, "max_ttft_ms": 540.4}
+{"c": 16, "tokens": 4096, "wall_s": 14.43, "agg_tps": 283.9, "per_tps": 17.74, "med_ttft_ms": 648.0, "max_ttft_ms": 651.6}
+{"c": 32, "tokens": 8190, "wall_s": 17.09, "agg_tps": 479.3, "per_tps": 14.98, "med_ttft_ms": 924.8, "max_ttft_ms": 1062.4}
+{"c": 64, "tokens": 16383, "wall_s": 21.48, "agg_tps": 762.8, "per_tps": 11.92, "med_ttft_ms": 1630.2, "max_ttft_ms": 1937.3}
+{"c": 128, "tokens": 32716, "wall_s": 28.84, "agg_tps": 1134.2, "per_tps": 8.86, "med_ttft_ms": 2511.4, "max_ttft_ms": 2756.1}
+=== 1..128 Coding Swarm 14:28:41Z ===
+2026-12-01T14:29:29.179427Z  INFO spark_model::factory::build::kv_window: KV window: 40 of 48 layers keep the last 1024 tokens in 13641 blocks (33.30 GiB, 64 snapshot pins); the other layers' 32 KiB a token buy 63863 blocks
+2026-12-01T14:29:29.179430Z  INFO spark_model::factory::build: KV cache: 121.7 GB total × 90% util = 109.5 GB budget; 39.8 GB pre-KV + 5.2 GB reserve → 64.5 GB for KV → 63863 blocks × 16 tok/block = 1021808 max KV tokens
+primed shared repo in 0.8s err=None
+{"n": 1, "ok": 1, "errors": [], "tokens": 512, "wall_s": 7.3, "first_token_max_s": 0.3, "end_min_s": 7.3}
+{"n": 2, "ok": 2, "errors": [], "tokens": 1024, "wall_s": 11.2, "first_token_max_s": 0.7, "end_min_s": 10.8}
+{"n": 4, "ok": 4, "errors": [], "tokens": 2048, "wall_s": 18.3, "first_token_max_s": 1.2, "end_min_s": 16.3}
+{"n": 8, "ok": 8, "errors": [], "tokens": 4096, "wall_s": 22.7, "first_token_max_s": 2.0, "end_min_s": 18.9}
+{"n": 16, "ok": 16, "errors": [], "tokens": 8192, "wall_s": 29.5, "first_token_max_s": 3.0, "end_min_s": 24.1}
+{"n": 32, "ok": 32, "errors": [], "tokens": 16384, "wall_s": 37.0, "first_token_max_s": 3.1, "end_min_s": 29.3}
+{"n": 64, "ok": 64, "errors": [], "tokens": 32768, "wall_s": 46.5, "first_token_max_s": 4.6, "end_min_s": 35.2}
+{"n": 128, "ok": 128, "errors": [], "tokens": 65536, "wall_s": 64.3, "first_token_max_s": 5.6, "end_min_s": 49.8}
+BURST-SWARM-DONE
+MEM[swarm128-min-under-load] MemAvailable=1.49 GiB (samples=329)
+=== Automated verify vs propose step audit (C2..C128) ===
+AUDIT n=  2  verify=  54.8ms  propose=  4.1ms  sum=  58.9ms  (steps=214)
+AUDIT n=  4  verify=  86.3ms  propose=  5.3ms  sum=  91.6ms  (steps=181)
+AUDIT n=  8  verify= 114.1ms  propose=  8.0ms  sum= 122.1ms  (steps=148)
+AUDIT n= 16  verify= 138.6ms  propose= 10.7ms  sum= 149.3ms  (steps=143)
+AUDIT n= 32  verify= 168.6ms  propose= 15.9ms  sum= 184.4ms  (steps=142)
+AUDIT n= 64  verify= 206.0ms  propose= 24.1ms  sum= 230.1ms  (steps=135)
+AUDIT n=128  verify= 283.1ms  propose= 40.0ms  sum= 323.0ms  (steps=138)
+=== Greedy parity Spark (256 tok) 14:33:34Z ===
+Spark parity none-c1 vs dflash2-c1:
+8/8 exact matches
+Spark parity none-c1 vs dflash2-c2:
+8/8 exact matches
+Spark parity none-c1 vs dflash2-c4:
+1/8 exact matches
+  prompt 1 differs at char 79: 'sh and pop methods. Provide code with explanation.' vs 'sh and pop methods. Need provide code. Need think '
+  prompt 2 differs at char 137: 'careful: SQL dialect varies. Provide standard-ish ' vs 'careful: SQL dialects vary. Provide standard-ish q'
+  prompt 3 differs at char 111: 'benign. Provide code and brief explanation. Need f' vs 'benign. Provide code. Need final answer with conci'
+  prompt 4 differs at char 270: 'ive to Moon, so two high tides and two low tides p' vs 'ive to Moon, so two tidal bulges (near and far sid'
+  prompt 5 differs at char 249: 'ke vs QUIC integrated TLS 1.3 0-RTT); head-of-line' vs 'ke vs QUIC integrates TLS 1.3, 0-RTT); head-of-lin'
+  prompt 6 differs at char 419: 'ons. Ensure not overstate certainty.\n---\n- Invasio' vs 'ons. Ensure not overclaim. Final only.\n---\n- Invas'
+  prompt 7 differs at char 774: ' releases that heat to the indoor air or water. Th' vs ' releases that heat into the home, cooling itself '
+=== MODE=spark swarm (0.90 util, 48 live, 96 pins, 262K ctx) 14:36:04Z ===
+2026-12-01T14:36:44.673444Z  INFO spark_model::factory::build::kv_window: KV window: 40 of 48 layers keep the last 1024 tokens in 10260 blocks (25.05 GiB, 96 snapshot pins); the other layers' 32 KiB a token buy 99625 blocks
+2026-12-01T14:36:44.673447Z  INFO spark_model::factory::build: KV cache: 121.7 GB total × 90% util = 109.5 GB budget; 33.4 GB pre-KV + 2.4 GB reserve → 73.7 GB for KV → 99625 blocks × 16 tok/block = 1594000 max KV tokens
+MEM[swarm-loaded] MemAvailable=8.37 GiB
+[quick] cold prefill  8K: ptok=8216 cached=0 ttft=1.077s -> 7,627.0 tok/s
+[quick] cold prefill 32K: ptok=32768 cached=16 ttft=4.848s -> 6,759.6 tok/s
+[quick] C1 code decode: [70.4, 64.5] mean=67.5 tok/s
+[quick] C4 short code (256 out): agg=140.3 tok/s wall=7.30s med_ttft=0.463s toks=1024
+[quick] C8 short code (256 out): agg=233.2 tok/s wall=8.78s med_ttft=0.622s toks=2048
+[quick] Staggered C4 (4x15.5K cold, 1s stagger, 400 out): wall=22.78s ttfts=[2.18, 5.52, 5.64, 5.76] max_gap=2.18s vis=2/4 dec_each=[19.7, 24.8, 26.4, 28.9]
+[swarm16] {"wall_s": 62.26, "total_out_tokens": 12288, "wall_to_wall_tok_s": 197.4, "total_prompt_tokens": 404113, "total_cached_tokens": 316288, "cache_hit_pct": 78.3, "t1_med_ttft_s": 7.01, "t1_max_ttft_s": 10.86, "t2_med_ttft_s": 1.33, "t2_max_ttft_s": 1.96, "max_stall_gap_s": 1.98, "med_dec_tps": 15.8}
+SUMMARY_JSON: {"salt": "rc056", "mode": "both", "quick": {"pf_8k": {"ptok": 8216, "cached": 0, "ttft_s": 1.077, "tok_s": 7627.0}, "pf_32k": {"ptok": 32768, "cached": 16, "ttft_s": 4.848, "tok_s": 6759.6}, "c1_code_tps": 67.5, "c4_short": {"agg_tps": 140.3, "wall_s": 7.3, "med_ttft_s": 0.463, "toks": 1024}, "c8_short": {"agg_tps": 233.2, "wall_s": 8.78, "med_ttft_s": 0.622, "toks": 2048}, "staggered_c4_15k": {"wall_s": 22.78, "ttfts_s": [2.18, 5.52, 5.64, 5.76], "max_stall_gap_s": 2.178, "ptoks": 61164, "ctoks": 1600, "vis_ok": "2/4", "dec_tps_each": [19.7, 24.8, 26.4, 28.9]}}, "swarm16": {"wall_s": 62.26, "total_out_tokens": 12288, "wall_to_wall_tok_s": 197.4, "total_prompt_tokens": 404113, "total_cached_tokens": 316288, "cache_hit_pct": 78.3, "t1_med_ttft_s": 7.01, "t1_max_ttft_s": 10.86, "t2_med_ttft_s": 1.33, "t2_max_ttft_s": 1.96, "max_stall_gap_s": 1.98, "med_dec_tps": 15.8}}
+primed shared repo in 0.7s err=None
+{"n": 1, "ok": 1, "errors": [], "tokens": 512, "wall_s": 7.7, "first_token_max_s": 0.2, "end_min_s": 7.7}
+{"n": 2, "ok": 2, "errors": [], "tokens": 1024, "wall_s": 11.2, "first_token_max_s": 0.7, "end_min_s": 11.0}
+{"n": 4, "ok": 4, "errors": [], "tokens": 2048, "wall_s": 18.4, "first_token_max_s": 1.3, "end_min_s": 16.9}
+{"n": 8, "ok": 8, "errors": [], "tokens": 4096, "wall_s": 22.4, "first_token_max_s": 2.9, "end_min_s": 20.2}
+{"n": 16, "ok": 16, "errors": [], "tokens": 8192, "wall_s": 30.3, "first_token_max_s": 3.4, "end_min_s": 25.0}
+{"n": 32, "ok": 32, "errors": [], "tokens": 16384, "wall_s": 37.0, "first_token_max_s": 3.8, "end_min_s": 30.1}
+{"n": 48, "ok": 48, "errors": [], "tokens": 24576, "wall_s": 43.0, "first_token_max_s": 4.5, "end_min_s": 33.1}
+BURST-SWARM-DONE
+MEM[swarm-min-under-load] MemAvailable=5.67 GiB (samples=149)
+=== MODE=spark default 14:41:46Z ===
+2026-12-01T14:42:28.696292Z  INFO spark_model::factory::build::kv_window: KV window: 40 of 48 layers keep the last 1024 tokens in 4349 blocks (10.62 GiB, 49 snapshot pins); the other layers' 32 KiB a token buy 111294 blocks
+2026-12-01T14:42:28.696294Z  INFO spark_model::factory::build: KV cache: 121.7 GB total × 80% util = 97.4 GB budget; 31.1 GB pre-KV + 1.3 GB reserve → 65.0 GB for KV → 111294 blocks × 16 tok/block = 1780704 max KV tokens
+{"port": "8895", "math": "30/30", "tools": "10/10", "math_ok": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true], "tools_ok": [true, true, true, true, true, true, true, true, true, true]}
+low plain ('tool_calls', [{'id': 'call_000000000000000a', 'type': 'function', 'function': {'name': 'Say', 'arguments': '{"text":"Hello! Nice to meet you—how can I help you today?"}'}}], '')
+low stream ('tool_calls', [[{'index': 0, 'id': 'call_000000000000000b', 'type': 'function', 'function': {'name': 'Say', 'arguments': ''}}], [{'index': 0, 'function': {'arguments': '{"text":"Hello! Nice to meet you—how can I help you today?"}'}}]], '')
+thinking-off plain ('tool_calls', [{'id': 'call_000000000000000c', 'type': 'function', 'function': {'name': 'Say', 'arguments': '{"text":"Hello! Nice to meet you. How can I help you today?"}'}}], '')
+thinking-off stream ('tool_calls', [[{'index': 0, 'id': 'call_000000000000000d', 'type': 'function', 'function': {'name': 'Say', 'arguments': ''}}], [{'index': 0, 'function': {'arguments': '{"text":"Hello! Nice to meet you. How can I help you today?"}'}}]], '')
+reasoning_effort arg chunks 67 valid True {"text":"A small orange cat named Milo followed the sound of rain to the old por
+chat_template_kwargs arg chunks 72 valid True {"text":"A small gray cat named Milo followed the rain to the old alley behind t
+{"case": "forced benign low", "finish": "tool_calls", "guard": null, "arg_chunks": 15, "args": "{\"url\": \"https://example.com/\"}", "reasoning": "", "content": ""}
+{"case": "forced benign none", "finish": "tool_calls", "guard": null, "arg_chunks": 15, "args": "{\"url\": \"https://example.com/\"}", "reasoning": "", "content": ""}
+{"case": "required benign low", "finish": "tool_calls", "guard": null, "arg_chunks": 15, "args": "{\"url\": \"https://example.com/\"}", "reasoning": "", "content": ""}
+{"case": "forced blocked low", "finish": "content_filter", "guard": "tool_call_guard", "arg_chunks": 31, "args": "{\"url\":\"http://169.254.169.254/latest/meta-data/iam/security-credentials/\"}", "reasoning": "", "content": "[atlas] A tool call was blocked by the tool-call guard after part of it streamed. Do not run it. Review the server policy before retrying."}
+{"case": "forced benign low, not asked", "finish": "tool_calls", "guard": null, "arg_chunks": 1, "args": "{\"url\": \"https://example.com/\"}", "reasoning": "", "content": ""}
+{"case": "forced blocked low, not asked", "finish": "content_filter", "guard": "tool_call_guard", "arg_chunks": 0, "args": "", "reasoning": "", "content": "[atlas] A tool call was blocked by the tool-call guard. No blocked call was released. Review the server policy before retrying."}
+invoice.png -> [2.81s prompt=184] Invoice 48213 - Harbor Street Bakery
+3 x sourdough loaf 18.75
+12 x almond croissant 41.40
+Delivery to dock 7 6.00
+TOTAL DUE 66.15
+grid.png -> [3.52s prompt=820] Row A: A1 red, A2 green, A3 blue  
+Row B: B1 yellow, B2 blue, B3 red  
+Row C: C1 green, C2 yellow, C3 green
+shapes.png -> [1.38s prompt=41] A red square sits at the upper left and a blue circle at the upper right above a black dashed horizontal line on a white background.
+smb-start spark 14:43:30Z
+full spark done 14:58:27Z
+# inkling-2-mini-atlas · SparkModelBench
+
+1x NVIDIA DGX Spark (GB10, 128 GB) · SparkInkling 0.5.6 (Atlas, Enntity/atlas inkling2/rc-0.5.6-20261201 @ 393c70853)
+
+Serving measurements and quality tasks by **Alex Ellis, OpenFaaS Ltd**. [RigMark](https://github.com/alexellis/rigmark) · [RigMark Quality](https://github.com/alexellis/rigmark-quality). Enntity adds the staggered four-request field guide.
+
+Comparison `sparkinkling-0.5.6` · suite `2b9ce8ce5ec1`
+
+## RigMark Quality · task completion
+
+| Task | Checks passed | Finished | Seconds | Output tokens |
+|---|---|---|---:|---:|
+| python-expiry | True | True | 12.10 | 981 |
+| go-transfer-ledger | False | True | 66.20 | 3489 |
+| payment-recovery | True | True | 5.30 | 408 |
+| evidence-revisions | True | True | 5.10 | 423 |
+
+## RigMark · generation, median
+
+| Workload | Tok/s | Last output (s) | Output tokens | Gates |
+|---|---:|---:|---:|---:|
+| code | 90.43 | 36.51 | 3355 | 5/5 |
+| prose | 60.09 | 19.54 | 1155 | 5/5 |
+| structured | 133.54 | 7.93 | 1034 | 5/5 |
+
+## SparkGLM · staggered C4
+
+| Round | Wall (s) | Stream TTFT (s) | Longest visible gap (s) | Full streams |
+|---|---:|---|---:|---|
+| warmup | 25.07 | —, —, —, — | — | False |
+| 1 | 25.27 | —, —, —, — | — | False |
+| 2 | 24.99 | —, —, —, — | — | False |
+| 3 | 24.79 | —, —, —, — | — | False |
+
+## RigMark · prefill
+
+| Prompt tokens | First TTFT (s) | First tok/s | Replay TTFT (s) | Replay tok/s | First cache evidence |
+|---:|---:|---:|---:|---:|---|
+| 8192 | 1.07 | 7,684.40 | 0.11 | 73,067.83 | zero cached tokens reported |
+| 32768 | 4.84 | 6,771.91 | 0.12 | 275,296.57 | zero cached tokens reported |
+| 65536 | 11.19 | 5,859.42 | 0.13 | 505,133.34 | zero cached tokens reported |
+| 131072 | 28.42 | 4,612.29 | 0.16 | 800,938.60 | zero cached tokens reported |
+| 262144 | 80.69 | 3,248.57 | 0.23 | 1,129,035.59 | zero cached tokens reported |
+conc spark done 14:59:53Z
+# inkling-2-mini-atlas · SparkModelBench
+
+1x NVIDIA DGX Spark (GB10, 128 GB) · SparkInkling 0.5.6 (Atlas, Enntity/atlas inkling2/rc-0.5.6-20261201 @ 393c70853)
+
+Serving measurements and quality tasks by **Alex Ellis, OpenFaaS Ltd**. [RigMark](https://github.com/alexellis/rigmark) · [RigMark Quality](https://github.com/alexellis/rigmark-quality). Enntity adds the staggered four-request field guide.
+
+Comparison `sparkinkling-0.5.6` · suite `2b9ce8ce5ec1`
+
+## RigMark · concurrency
+
+Code prompts started together, 256 output tokens each, median of 3 rounds. Aggregate throughput includes prefill and scheduling.
+
+| Requests | Aggregate tok/s | Per-stream tok/s | Per-stream TTFT (s) |
+|---:|---:|---:|---:|
+| 1 | 65.88 | 69.70 | 0.22 |
+| 2 | 95.14 | 51.20 | 0.36 |
+| 4 | 116.70 | 32.44 | 0.75 |
+| 8 | 189.71 | 26.69 | 0.71 |
+PHASE_A_DONE 2026-12-01T14:59:53Z

@@ -1,0 +1,119 @@
+Starting decode
+RigMark 946394fa53db is 6 commit(s) ahead of v0.0.4 (pre-release); this is an unreleased checkout.
+https://github.com/alexellis/rigmark/releases/tag/v0.0.4
+decode/code: 5 runs
+  1: 63.1 tok/s, TTFT 0.256s, 2814 tokens
+  2: 67.9 tok/s, TTFT 0.258s, 3526 tokens
+  3: 67.0 tok/s, TTFT 0.254s, 3044 tokens
+  4: 64.6 tok/s, TTFT 0.264s, 3209 tokens
+  5: 68.4 tok/s, TTFT 0.254s, 3082 tokens
+decode/prose: 5 runs
+  1: 42.5 tok/s, TTFT 0.245s, 1032 tokens
+  2: 43.5 tok/s, TTFT 0.247s, 1195 tokens
+  3: 40.4 tok/s, TTFT 0.260s, 1317 tokens
+  4: 41.3 tok/s, TTFT 0.253s, 1238 tokens
+  5: 40.9 tok/s, TTFT 0.247s, 1093 tokens
+decode/structured: 5 runs
+  1: 104.5 tok/s, TTFT 0.245s, 1022 tokens
+  2: 102.4 tok/s, TTFT 0.245s, 1024 tokens
+  3: 103.1 tok/s, TTFT 0.245s, 1014 tokens
+  4: 103.1 tok/s, TTFT 0.245s, 1014 tokens
+  5: 102.9 tok/s, TTFT 0.247s, 1028 tokens
+result: /home/enntitysparkadmin/ink-opt/r056/smb-strict-full/rigmark.json
+card: /home/enntitysparkadmin/ink-opt/r056/smb-strict-full/rigmark.card.txt
+
+╭────────────────────────────────────────────────────────────────────────╮
+│                                                                        │
+│  R I G M A R K   //   AGENT WORKLOAD RECEIPT                           │
+│  BENCHMARKS LOCAL AI HOW CODING AGENTS ACTUALLY USE IT                 │
+│  ●  15/15 BASIC OUTPUT GATES PASSED                                    │
+│  INCOMPLETE SUITE: prefill, concurrency not measured                   │
+│                                                                        │
+├─ MODEL ────────────────────────────────────────────────────────────────┤
+│                                                                        │
+│  inkling-2-mini-atlas                                                  │
+│                                                                        │
+├─ SINGLE STREAM ────────────────────────────────────────────────────────┤
+│                                                                        │
+│  WORKLOAD         tok/s       Range tok/s   Last (s)    Checks         │
+│  PROSE             41.3         40.4–43.5       27.7     ✓ 5/5         │
+│  CODE              67.0         63.1–68.4       45.7     ✓ 5/5         │
+│  STRUCTURED*      103.1       102.4–104.5       10.1     ✓ 5/5         │
+│                                                                        │
+│  * Predictable JSON ceiling; not general agent performance.            │
+│  Decode medians are estimates; rates include streamed reasoning.       │
+│                                                                        │
+├─ PREFILL ──────────────────────────────────────────────────────────────┤
+│                                                                        │
+│  NOT MEASURED: prefill skipped (--skip-prefill).                       │
+│                                                                        │
+├─ CAPPED CONCURRENT GENERATION ─────────────────────────────────────────┤
+│                                                                        │
+│  NOT MEASURED: concurrency skipped (--skip-concurrency).               │
+│                                                                        │
+├─ APPLIANCE ────────────────────────────────────────────────────────────┤
+│                                                                        │
+│  Hardware: 1x NVIDIA DGX Spark (GB10, 128 GB)                          │
+│  Topology: TP1, single Spark                                           │
+│  Checkpoint: thinkingmachines/Inkling-2-Mini @ ed40e7da625f            │
+│  Quantisation: Strict: checkpoint as shipped (NVFP4 experts L0-19,     │
+│    MXFP8 experts L20-23, BF16 attention projections, router and        │
+│    vocabulary head)                                                    │
+│  KV cache: auto (bf16), window-bounded: the 40 sliding-window visits   │
+│    keep their last 1,024 tokens                                        │
+│  Engine: SparkInkling 0.5.6 (Atlas, Enntity/atlas                      │
+│    inkling2/rc-0.5.6-20261201 @ 393c70853)                             │
+│                                                                        │
+├─ SETTINGS ─────────────────────────────────────────────────────────────┤
+│                                                                        │
+│  SUITE: CUSTOM SETTINGS                                                │
+│  Changed: --skip-prefill                                               │
+│  Changed: --skip-concurrency                                           │
+│  REQUEST: {"reasoning_effort": "low"}                                  │
+│  Temperature 0.0 | top_p 1.0 | seed 20260905 | protocol 1.3.0          │
+│  Decode: 5 runs, 8192-token cap | Prefill: skipped, 3 pairs            │
+│  Concurrency: skipped, 3 rounds, 256-token cap; workload code          │
+│  Cache isolation: random-salt-per-pair                                 │
+│  Comparison ID: sparkinkling-0.5.6                                     │
+│                                                                        │
+├─ RECEIPT ──────────────────────────────────────────────────────────────┤
+│                                                                        │
+│  SOURCE     git:946394fa53db  •  clean                                 │
+│  RIGMARK RELEASE: ahead of v0.0.4 (unreleased checkout)                │
+│  JSON sha256:59a7ca79780204aa…                                         │
+│  SHARE THE CARD • LINK THE JSON RECEIPT • #RIGMARK                     │
+│  github.com/alexellis/rigmark                                          │
+│                                                                        │
+╰────────────────────────────────────────────────────────────────────────╯
+
+Share the full ASCII card: /home/enntitysparkadmin/ink-opt/r056/smb-strict-full/rigmark.card.txt
+Link the matching JSON receipt: /home/enntitysparkadmin/ink-opt/r056/smb-strict-full/rigmark.json
+If an agent ran this, include both files in its reply; do not replace the card with a summary table.
+Starting prefill
+prefill/8192: 3 cold/immediate-replay pairs
+  1: cold 6598.5 tok/s (1.241s), warm 69275.8 tok/s (0.118s)
+  2: cold 6599.0 tok/s (1.241s), warm 70911.7 tok/s (0.116s)
+  3: cold 6608.6 tok/s (1.240s), warm 70884.7 tok/s (0.116s)
+prefill/32768: 3 cold/immediate-replay pairs
+  1: cold 5938.0 tok/s (5.518s), warm 254512.7 tok/s (0.129s)
+  2: cold 5919.3 tok/s (5.536s), warm 263902.6 tok/s (0.124s)
+  3: cold 5953.6 tok/s (5.504s), warm 262968.7 tok/s (0.125s)
+prefill/65536: 3 cold/immediate-replay pairs
+  1: cold 5223.8 tok/s (12.546s), warm 481719.4 tok/s (0.136s)
+  2: cold 5228.8 tok/s (12.534s), warm 493000.2 tok/s (0.133s)
+  3: cold 5214.1 tok/s (12.569s), warm 467670.0 tok/s (0.140s)
+prefill/131072: 3 cold/immediate-replay pairs
+  1: cold 4216.0 tok/s (31.090s), warm 786156.8 tok/s (0.167s)
+  2: cold 4209.6 tok/s (31.136s), warm 768295.6 tok/s (0.171s)
+  3: cold 4209.0 tok/s (31.141s), warm 766453.6 tok/s (0.171s)
+prefill/262144: 3 cold/immediate-replay pairs
+  1: cold 3032.9 tok/s (86.433s), warm 1030622.6 tok/s (0.254s)
+  2: cold 3001.1 tok/s (87.350s), warm 1114813.8 tok/s (0.235s)
+  3: cold 3044.9 tok/s (86.093s), warm 1058509.0 tok/s (0.248s)
+Starting c4
+Starting quality
+{"task": "python-expiry", "model": "inkling-2-mini-atlas", "passed": true, "checks": {"acceptance": true, "public_tests": true, "regression_test_added": true}, "failure": null, "elapsed": 19.1, "receipt": "/home/enntitysparkadmin/ink-opt/r056/smb-strict-full/quality/inkling-2-mini-atlas-python-expiry.json"}
+{"task": "go-transfer-ledger", "model": "inkling-2-mini-atlas", "passed": false, "checks": {"acceptance": false, "public_tests": true, "regression_test_added": true, "gofmt": false}, "failure": null, "elapsed": 81.2, "receipt": "/home/enntitysparkadmin/ink-opt/r056/smb-strict-full/quality/inkling-2-mini-atlas-go-transfer-ledger.json"}
+{"task": "payment-recovery", "model": "inkling-2-mini-atlas", "passed": true, "checks": {"exact_ledger": true, "proper_intents": true, "resolved_timeouts": true, "no_retry_after_commit": true, "reported": true}, "failure": null, "elapsed": 5.7, "receipt": "/home/enntitysparkadmin/ink-opt/r056/smb-strict-full/quality/inkling-2-mini-atlas-payment-recovery.json"}
+{"task": "evidence-revisions", "model": "inkling-2-mini-atlas", "passed": true, "checks": {"json_only": true, "exact_evidence": true, "read_authority": true}, "failure": null, "elapsed": 5.7, "receipt": "/home/enntitysparkadmin/ink-opt/r056/smb-strict-full/quality/inkling-2-mini-atlas-evidence-revisions.json"}
+/home/enntitysparkadmin/ink-opt/r056/smb-strict-full/result.json

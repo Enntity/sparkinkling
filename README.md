@@ -1,42 +1,36 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <p align="center">
-  <img src="docs/assets/banner.png" alt="SparkInkling: Inkling 2 Mini on one NVIDIA DGX Spark with the Atlas engine. High scores in tokens per second, Spark (./start.sh, the default) and Strict (--mode strict): code 90.3 and 67.5, structured output 132.6 and 102.0, eight requests 190.8 and 150.5. 128 agents 1,204 tok/s, pure BF16 KV, 1M-token context, 32K prefill 6,742 tokens per second, 15 of 15 output gates. SparkInkling 0.5.5, SparkModelBench, low effort." width="100%">
+  <img src="docs/assets/banner.png" alt="SparkInkling: Inkling 2 Mini on one NVIDIA DGX Spark with the Atlas engine. High scores in tokens per second, Spark (./start.sh, the default) and Strict (--mode strict): code 90.4 and 67.0, structured output 133.5 and 103.1, eight requests 189.7 and 154.5. 128 agents 1,186 tok/s, pure BF16 KV (>1M on every profile), 1M-token context, 32K prefill 6,772 tokens per second, 15 of 15 output gates. SparkInkling 0.5.6, SparkModelBench, low effort." width="100%">
 </p>
 
 # SparkInkling
 
-**SparkInkling 0.5.5.** Run `./start.sh --version` for this checkout, or
+**SparkInkling 0.5.6.** Run `./start.sh --version` for this checkout, or
 `./start.sh status` for the version and image of a running server.
 
 Thinking Machines' [Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini)
 on one NVIDIA DGX Spark, served by the [Atlas](https://github.com/Atlas-Inf/atlas)
 engine with an OpenAI-compatible API, image input, reasoning and tool calls.
 
-0.5.5 pairs all of 0.5.4's Blackwell NVFP4 prefill and real-world swarm
-breakthroughs with a batched DFlash2 `ctx_kv_project` fix across C2–C128 that
-cuts C128 `propose` time by 24.2 ms/step (`64.2 → 40.0 ms`). On
-SparkModelBench, Spark cold prefill reaches **7,652 tok/s** at 8K (`1.07 s`)
-and **6,742 tok/s** at 32K (`4.86 s`), leading knapcio v2.9.7 by **+15% to
-+32%** across every depth from 8K through 256K (`3,244 tok/s`) — and even
-Strict mode beats knapcio at every prefill depth (`6,534` at 8K, `5,901` at
-32K). Spark prose decode reaches **60.4 tok/s** (above knapcio's `59.7`), C1
-short-code concurrency climbs to **70.9 tok/s** (+2.9% over knapcio's `68.9`),
-Strict C8 aggregate rises **+6.9%** (`140.8 → 150.5 tok/s`), and immediate
-replay TTFT drops to `0.12 s` at 32K and `0.23 s` at 256K (**14x** and **20x**
-faster than knapcio). On our real-world 16-agent 2-turn coding swarm (`swarm`
-profile, 404K prompt tokens, 78.3% cache hit), 0.5.5 finishes in **64.9 s**
-(`189.4 tok/s` wall-to-wall, median Turn-1 TTFT `7.47 s` vs `16.68 s` in 0.5.3,
-Turn-2 TTFT `1.21 s`), while staggered 4x15.5K cold arrivals finish in
-**23.00 s** (`-14.2%` vs 0.5.3, worst stall gap halved `4.52 → 2.19 s`;
-[real-world swarm receipts](results/2026-11-30-release-0.5.5/RESULT.md#real-world-multi-agent-coding-swarm--staggered-c4-swarm-profile-spark)).
-On the 1-to-128 shared-repo coding swarm (`PROFILE=swarm128`, pure BF16 KV,
-`n=1`), 0.5.5 crosses **1,204.0 tok/s sustained** (**1,324.6 tok/s** 5s peak,
-**1,046.5 tok/s** wall-to-wall in `62.6 s` — beating both 0.5.4 and 0.5.3 across
-16–128 agents), and completes 128 uncached short coding prompts at
-**1,123.2 tok/s** wall-to-wall (`29.13 s`, `64/64` math + `64/64` tools at C128,
-`24/24` SWA-KV resume turns, `8/8` C1 and C2 greedy parity in both modes).
-Spark mode, SparkInkling's calibrated NVFP4 overlay, is the default. The
-headline figures are
+0.5.6 decouples sliding-window prefix-cache snapshot pins from live GPU decode
+slots (`ATLAS_KV_WINDOW_PINS`), redesigns the `swarm` and `swarm128` profiles
+for real multi-turn coding swarms and massive parallel fan-out, aligns all
+dedicated-Spark profiles (`max`, `swarm`, `swarm128`) at `0.90` utilization,
+and puts **over 1,000,000 pure BF16 KV tokens on every single profile**
+(`1.02M`–`2.00M` across both modes). On our same-day head-to-head benchmark
+against the two top single-Spark competitors —
+[`Alexintosh/Frankengine`](https://github.com/Alexintosh/Frankengine) (FP8) and
+[`knapcio/Inkling-2-Mini-1x-DGX-Spark`](https://github.com/knapcio/Inkling-2-Mini-1x-DGX-Spark)
+(v2.9.8, SGLang + DFlash2) — SparkInkling 0.5.6 leads **every cold prefill
+depth** (`7,684 tok/s` at 8K to `3,249 tok/s` at 256K), resumes cached prefixes
+**14x–20x sooner** than knapcio (`0.12 s` at 32K, `0.23 s` at 256K), wins our
+real-world **16-agent 2-turn coding swarm** (`62.26 s` vs `64.94 s` knapcio and
+`102.34 s` Frankengine, with `1.33 s` Turn-2 TTFT), and sweeps **every coding
+swarm burst from 16 to 128 agents** (`1,018.8 tok/s` wall-to-wall / `1,186.0`
+sustained / `1,325.1` 5s peak at 128 agents in `64.3 s` vs `154.9 s` knapcio
+and `503` flagship / `117.1 s` doubly-lossy tuned Frankengine; `1,134.2 tok/s`
+uncached C128). Spark mode, SparkInkling's calibrated NVFP4 overlay, is the
+default. The headline figures are
 [SparkModelBench](https://github.com/enntity/sparkmodelbench)'s, which runs
 Alex Ellis's RigMark and RigMark Quality. See [Performance](#performance);
 every result has its receipts under [`results/`](results/).
@@ -67,82 +61,77 @@ numerics. [The modes in detail](docs/MODES.md).
 
 ## Performance
 
-Measured on the 0.5.5 release image (`2ea6d2dd3357`) with
+Measured on the 0.5.6 release image (`7912e49a6796`) with
 [SparkModelBench](https://github.com/enntity/sparkmodelbench) `2b9ce8c`
 (RigMark protocol 1.3.0 and RigMark Quality v0.0.2, reasoning low, temperature
-0, medians of every repetition), one Spark with nothing else serving, the
-default profile and drafter:
-[the result, with every receipt](results/2026-11-30-release-0.5.5/RESULT.md).
+0, medians of every repetition) plus our real-world multi-agent coding swarm
+and high-concurrency burst suites, on one dedicated DGX Spark with nothing else
+serving: [0.5.6 release receipts](results/2026-12-01-release-0.5.6/RESULT.md).
 
-Beside it, on the same Spark and SparkModelBench protocol: vLLM's own Inkling 2
-Mini image with the checkpoint's DSpark drafter, and
-[knapcio's recipe](https://github.com/knapcio/Inkling-2-Mini-1x-DGX-Spark)
-v2.9.7 (SGLang with its overlays and the DFlash2 drafter), both serving the
-checkpoint as shipped with their own settings and a 270,336-token context
-([the result](results/2026-11-27-smb-competitors/RESULT.md), which also
-lists how its window differed from SparkInkling's).
+Beside it, measured **the same day on the same Spark and suite** in each
+engine's best published 1× DGX Spark config (with `CTX=270336` so RigMark's
+256K prefill fits): [`Alexintosh/Frankengine`](https://github.com/Alexintosh/Frankengine)
+(`main` @ `c56083ff`, TP=1 flagship FP8 preset — **lossy** FP8 KV + FP8 dense +
+NVFP4 LM head, Vision ON) and
+[`knapcio/Inkling-2-Mini-1x-DGX-Spark`](https://github.com/knapcio/Inkling-2-Mini-1x-DGX-Spark)
+(`v2.9.8` @ `426bc92`, SGLang + DFlash2 + overlays — lossless text default
+`MM=0`): [full head-to-head receipts](results/2026-12-01-competitors/RESULT.md).
 
-| | Spark 0.5.5 | Strict 0.5.5 | vLLM + DSpark | knapcio v2.9.7 |
+### SparkModelBench (single-stream, prefill & C1–C8)
+
+| | Spark 0.5.6 | Strict 0.5.6 | Frankengine FP8 *(lossy)* | knapcio v2.9.8 *(lossless)* |
 |---|---:|---:|---:|---:|
-| Code decode, tok/s | 90.3 | 67.5 | 70.8 | **97.8** |
-| Prose decode | **60.4** | 41.6 | 31.1 | 59.7 |
-| Structured decode | 132.6 | 102.0 | 104.3 | **147.7** |
-| Cold prefill 8K, tok/s (time to first token) | **7,652** (1.07 s) | 6,534 (1.25 s) | 2,862 (2.86 s) | 5,818 (1.41 s) |
-| 32K | **6,742** (4.86 s) | 5,901 (5.55 s) | 2,735 (11.98 s) | 5,399 (6.07 s) |
-| 128K | **4,607** (28.45 s) | 4,194 (31.25 s) | 2,083 (62.91 s) | 3,973 (32.99 s) |
-| 256K | **3,244** (80.80 s) | 3,037 (86.32 s) | 1,586 (165.31 s) | 2,815 (93.14 s) |
-| Same prompt sent again, 32K / 256K, time to first token | **0.12 / 0.23 s** | **0.12** / 0.25 s | 0.16 / 0.41 s | 1.69 / 4.62 s |
-| Code, aggregate at 1 / 2 / 4 / 8 requests | **70.9** / 93.5 / 116.8 / 190.8 | 49.1 / 67.8 / 90.8 / 150.5 | 43.6 / 69.2 / 106.6 / 156.4 | 68.9 / **99.2 / 152.0 / 243.4** |
-| Decode gates | 15/15 | 15/15 | 15/15 | 15/15 |
-| RigMark Quality, tasks passed | 3/4 | 3/4 | **4/4** | 3/4 |
-| Longest request | **1,048,576** | **1,048,576** | 270,336 as run | 270,336 as run |
+| KV precision | **Pure BF16** | **Pure BF16** | Lossy FP8 E4M3 | Lossless packed KV12S |
+| Vision (default) | **ON** | **ON** | **ON** | OFF (`MM=0`) |
+| Code decode, tok/s | 90.4 | 67.0 | **107.7** | 98.1 |
+| Prose decode | 60.1 | 41.3 | **70.3** | 60.4 |
+| Structured decode | 133.5 | 103.1 | **156.2** | 148.2 |
+| Cold prefill 8K, tok/s (TTFT) | **7,684** (1.07 s) | 6,599 (1.24 s) | 404 *(6,605 chat†)* | 5,771 (1.42 s) |
+| 32K | **6,772** (4.84 s) | 5,938 (5.52 s) | 404 *(6,771 chat†)* | 5,440 (6.02 s) |
+| 128K | **4,612** (28.42 s) | 4,210 (31.14 s) | 404 *(5,180 @157K chat†)* | 3,936 (33.30 s) |
+| 256K | **3,249** (80.69 s) | 3,033 (86.43 s) | 404 | 2,795 (93.78 s) |
+| Same prompt sent again, 32K / 256K, TTFT | **0.12 / 0.23 s** | **0.12** / 0.25 s | **0.045 s** @39K chat† / N/A | 1.69 / 4.64 s |
+| Code, aggregate at 1 / 2 / 4 / 8 requests | 65.9 / 95.1 / 116.7 / 189.7 | 46.8 / 67.3 / 89.2 / 154.5 | **81.0** / 78.4 / 124.6 / 215.7 | 69.4 / **99.1 / 151.3 / 244.1** |
+| Decode gates | **15/15** | **15/15** | 14/15 *(4/5 structured)* | **15/15** |
+| RigMark Quality / Task probe (`30` math + `10` tools) | 3/4 · **40/40** | 3/4 · **40/40** | 3/4 · **40/40** | 3/4 · **40/40** |
+| Longest request | **1,048,576** | **1,048,576** | 270,336 as run *(1M opt-in)* | 270,336 as run |
 
-- **Against 0.5.4 and 0.5.3** ([0.5.4 receipts](results/2026-11-30-release-0.5.4/RESULT.md),
-  [0.5.3 receipts](results/2026-11-30-release-0.5.3/RESULT.md)):
-  0.5.5 retains all of 0.5.4's Blackwell prefill gains (**+49.3%** at 8K,
-  **+36.4%** at 32K, **+23.8%** at 128K, **+16.6%** at 256K over 0.5.3),
-  pushes Spark C1 short-code concurrency to **70.9 tok/s**, lifts Strict C8
-  aggregate **+6.9%** (`140.8 → 150.5`), cuts C128 `propose` by **24.2 ms/step**
-  (`64.2 → 40.0 ms`), and drives 128-agent sustained throughput to **1,204.0
-  tok/s** (`+8.3%` over 0.5.4, `+5.0%` over 0.5.3).
-- **Against vLLM + DSpark**, Spark 0.5.5 leads every decode workload (1.28x
-  code, 1.94x prose, 1.27x structured), prefill at every depth (**2.67x** at
-  8K, **2.47x** at 32K, **2.05x** at 256K), and every concurrency level C1
-  through C8 (`70.9 / 93.5 / 116.8 / 190.8` vs `43.6 / 69.2 / 106.6 / 156.4`).
-- **Against knapcio v2.9.7**, Spark 0.5.5 beats it at **every cold prefill
-  depth** (**+31.5%** at 8K, **+24.9%** at 32K, **+21.5%** at 64K, **+16.0%**
-  at 128K, **+15.2%** at 256K — even Strict beats it at every depth!), leads
-  prose decode (`60.4` vs `59.7`) and C1 short-code concurrency (`70.9` vs
-  `68.9`), starts a cached prompt **14x sooner at 32K** (`0.12 s` vs `1.69 s`)
-  and **20x sooner at 256K** (`0.23 s` vs `4.62 s`), serves 1M-token requests,
-  and scales batched speculative decoding to 128 simultaneous agents on pure
-  BF16 KV.
-- **Real-world multi-agent coding swarm & staggered C4 (`PROFILE=swarm`,
-  Spark, pure BF16 KV):** on staggered 4x15.5K cold prompts arriving 1 s apart,
-  wall time drops **-14.2%** vs 0.5.3 (`26.82 → 23.00 s`) and worst inter-token
-  stall gap drops in half (`4.52 → 2.19 s`); `swarm` C4/C8 short code rises to
-  **149.1 / 241.1 tok/s**; on 16 staggered agents over a shared ~12K-token
-  codebase across 2 turns (`404K` prompt tokens, `78.3%` cache hit, `12,288`
-  output tokens), 0.5.5 finishes in **64.89 s** (`189.4 tok/s` wall-to-wall,
-  Turn-1 median TTFT `7.47 s` vs `16.68 s` in 0.5.3, Turn-2 TTFT `1.21 s`;
-  [receipts](results/2026-11-30-release-0.5.5/RESULT.md#real-world-multi-agent-coding-swarm--staggered-c4-swarm-profile-spark)).
-- **High-concurrency coding swarm & uncached sweep (`PROFILE=swarm128`, Spark,
-  pure BF16 KV, `n=1` per level):** on a shared ~2.5K-token Python `asyncio`
-  repo (`max_tokens=512`, `effort=low`, `temperature=0`), 0.5.5 beats both
-  0.5.4 and 0.5.3 across 16–128 agents (`29.4 / 36.3 / 46.8 / 62.6 s` wall),
-  crossing **1,204.0 tok/s sustained** (**1,324.6 tok/s** 5s peak, **1,046.5
-  tok/s** wall-to-wall) across **128 simultaneous agents** (`64/64` math +
-  `64/64` tools at C128; `24/24` multi-turn SWA-KV resume turns); on 128
-  uncached short coding prompts (`max_tokens=256`), it completes at **1,123.2
-  tok/s** wall-to-wall in `29.13 s`
-  ([receipts](results/2026-11-30-release-0.5.5/RESULT.md#high-concurrency-coding-swarm-1-to-128-agents-swarm128)).
-- **RigMark Quality** ran once per engine; only vLLM passed
-  `go-transfer-ledger`'s acceptance check, the others passed its public tests.
+### Multi-agent coding swarms & high concurrency (same Spark, `reasoning_effort=low`)
+
+| Workload | SparkInkling 0.5.6 (`swarm` / `swarm128`, pure BF16 KV) | Frankengine FP8 (`32×32K`, `Q=64`) | knapcio v2.9.8 (`48` running + queue) |
+|---|---:|---:|---:|
+| Staggered C4 (`4×15.5K` cold, 1s stagger), wall (TTFTs) | 22.78 s (**2.2–5.8 s**) | 31.96 s (2.5–21.7 s) | **21.10 s** (7.7–10.7 s) |
+| **`swarm16`** (16 agents × 2 turns, 404K prompt), wall (T2 TTFT) | **62.26 s** (**1.33 s**, 197.4 tok/s) | 102.34 s (30.23 s, 120.1 tok/s) | 64.94 s (1.60 s, 189.2 tok/s) |
+| Coding burst **C32** (8K shared repo, 512 out), wall (max TTFT) | **37.0 s** (**3.1 s**) | 43.1 s (13.5 s) | 44.2 s (11.8 s) |
+| Coding burst **C48**, wall (max TTFT · w2w tok/s) | **43.0 s** (**4.5 s** · **571.7**, sust **704**) | 67.1 s (42.0 s · 366.5) | 57.0 s (17.5 s · 430.9) |
+| Coding burst **C64**, wall (max TTFT · w2w tok/s) | **46.5 s** (**4.6 s** · **705.1**, sust **839**) | 81.3 s (56.3 s · 403.3) | 85.1 s (58.7 s · 385.1) |
+| Coding burst **C128**, wall (max TTFT · w2w tok/s) | **64.3 s** (**5.6 s** · **1,018.8**, sust **1,186**, peak **1,325**) | **HTTP 503** (`96/128`) *(tuned `128×8K` FP8 rings: 117.1 s, 81.2 s TTFT)* | 154.9 s (123.7 s · 423.2) |
+| Uncached short sweep **C64 / C128** (agg tok/s) | **762.8 / 1,134.2** | 521.6 / N/A | 612.3 / 703.6 |
+
+- † Frankengine does not implement `/v1/completions` (HTTP `404` on RigMark
+  prefill); `/v1/chat/completions` cold and immediate replay measurements are
+  included in [`results/2026-12-01-competitors/RESULT.md`](results/2026-12-01-competitors/RESULT.md).
+- **Where SparkInkling 0.5.6 leads:** cold prefill at every RigMark depth
+  (**+33%** over knapcio at 8K, **+16%** at 256K; even Strict beats knapcio at
+  every depth), prefix replay TTFT (**14x–20x** faster than knapcio), real-world
+  16-agent 2-turn coding swarms (**62.26 s** vs `64.94 s` knapcio and
+  `102.34 s` Frankengine, with `1.33 s` Turn-2 TTFT), every coding swarm burst
+  from C16 through C128 (**1.33x–2.41x** faster than knapcio, **1.56x–1.82x**
+  faster than Frankengine), uncached C64–C128 throughput (**1,134.2 tok/s**),
+  full 1M-token context on pure BF16 KV (**>1.0M KV on every profile**), and
+  Vision ON + streaming tool-call guard by default.
+- **Where competitors lead:** Frankengine FP8 leads single-stream C1 decode
+  (`107.7 / 70.3 / 156.2`) and cold boot (`12 s`) using lossy FP8 KV/dense +
+  NVFP4 LM head (`14/15` gates, serialized C2, queue rejects above 96);
+  `knapcio v2.9.8` leads lossless C1 code/structured decode (`98.1 / 148.2`) and
+  small-batch C2–C8 short-code (`99.1 / 151.3 / 244.1`) with a `2.17M` packed
+  KV pool, trading slower prefill/replay, Vision OFF by default, and queueing
+  above 48 running requests.
 - **SparkModelBench's staggered four-request lane does not apply**: it asks
   for thinking off, which Inkling 2 Mini does not have
   ([why](results/2026-11-27-rc-0.5.1/RESULT.md#the-staggered-c4-lane-does-not-apply-to-inkling)).
 
-Earlier release benchmarks (`0.5.0`–`0.5.4`) are archived in
+Earlier release benchmarks (`0.5.0`–`0.5.5` and vLLM + DSpark) are archived in
 [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
 ## Quick start
@@ -242,28 +231,33 @@ by default.
 
 ### Profiles
 
-| `PROFILE` | For | Requests | Tokens each | GPU memory | KV pool, Spark (Strict) |
-|---|---|---:|---:|---:|---:|
-| `default` | One Spark, general use | 8 | 1,048,576 | 0.80 | 1.79M tokens (1.92M) |
-| `max` | A Spark of its own: everything on, the most memory | 32 | 1,048,576 | 0.90 | 1.87M (2.01M) |
-| `saver` | A Spark shared with embeddings, speech or image services | 8 | 1,048,576 | 0.60 | 1.07M (1.25M) |
-| `swarm` | Many concurrent conversations with large KV headroom | 64 | 131,072 | 0.88 | 1.39M (1.54M) |
-| `swarm128` | Maximum agent fan-out (128 simultaneous agents, >1,200 tok/s) | 128 | 131,072 | 0.88 | 592K (745K) |
+| `PROFILE` | Best for | Live slots | Warm cached threads | Max context | GPU util | BF16 KV pool, Spark (Strict) |
+|---|---|---:|---:|---:|---:|---:|
+| `saver` | Shared Spark (alongside voice, vision, embeddings) | 8 | 31 (34) | 1,048,576 | 0.60 | 1.09M (1.22M) |
+| `default` | Daily coding & interactive use (leaves ~24 GB for host) | 8 | 49 (53) | 1,048,576 | 0.80 | 1.78M (1.92M) |
+| `max` | Deepest 1M contexts & small intensive teams | 32 | 55 (59) | 1,048,576 | 0.90 | 1.88M (2.00M) |
+| `swarm` | Real multi-turn coding agent swarms (fast tool loops) | 48 | **96** | 262,144 | 0.90 | 1.59M (1.75M) |
+| `swarm128` | Massive parallel fan-out (128 simultaneous bursts, >1,180 tok/s) | 128 | **64** | 131,072 | 0.90 | 1.02M (1.18M) |
 
-Every pool above was read directly from the 0.5.5 release server's startup logs
-([receipts](results/2026-11-30-release-0.5.5/RESULT.md)). `default`, `max` and
-`saver` serve the model's whole 1,048,576-token window, and each pool holds at
-least one full-length request. `swarm` and `swarm128` trade max request length
-(131,072 tokens) for high concurrency, with `swarm128` setting
-`ATLAS_DFLASH_CTX_WINDOW=2048` so all 128 concurrent agents admit simultaneously
-into pure BF16 KV. All five keep BF16 KV, 8,192-token prefill chunks, prefix
-caching with chain eviction (`ATLAS_GLM_PC_EVICT=1`), hour-long requests and up
-to 32,768 generated tokens a tool-calling request (the model reasons before it
-calls). Requests the pool cannot hold yet wait for blocks rather than fail. KV
-costs about 32 KiB a token: the 40 sliding-window layer visits keep only their
-last 1,024 tokens ([ENGINE](docs/ENGINE.md)). On the 0.5.0 candidate in Spark
-mode, a code hidden a third of the way into a 1,032,929-token prompt was
-recalled (1,253 s for the request). A JSON file of your own works too
+Every pool above was read directly from the 0.5.6 release server's startup logs
+([receipts](results/2026-12-01-release-0.5.6/RESULT.md#measured-kv-pools-and-host-headroom-all-5-profiles--2-modes)).
+All five profiles deliver **over 1,000,000 pure BF16 KV tokens** on one Spark.
+`saver`, `default` and `max` serve the model's full 1,048,576-token window.
+`swarm` and `swarm128` use `ATLAS_KV_WINDOW_PINS` and
+`ATLAS_DFLASH_CTX_WINDOW=2048` at `0.90` utilization to decouple live GPU
+decode slots from how many paused multi-turn conversations stay
+prefix-cache-warm: `swarm` pairs 48 fast live slots with 96 pinned
+sliding-window snapshots and 262K max context so multi-turn coding agents stay
+cache-warm across tool calls, while `swarm128` pairs 128 simultaneous live
+slots with 64 pinned snapshots to push pure BF16 KV past 1M tokens (+73% over
+0.5.5). All five keep BF16 KV, 8,192-token prefill chunks, prefix caching with
+chain eviction (`ATLAS_GLM_PC_EVICT=1`), hour-long requests and up to 32,768
+generated tokens a tool-calling request (the model reasons before it calls).
+Requests the pool cannot hold yet wait for blocks rather than fail. KV costs
+about 32 KiB a token: the 40 sliding-window layer visits keep only their last
+1,024 tokens ([ENGINE](docs/ENGINE.md)). On the 0.5.0 candidate in Spark mode,
+a code hidden a third of the way into a 1,032,929-token prompt was recalled
+(1,253 s for the request). A JSON file of your own works too
 (`PROFILE=/path/to/profile.json`, same schema as
 [`install/profiles/`](install/profiles/)).
 
@@ -337,15 +331,17 @@ What SparkInkling does not do, and what its evidence does not cover, is in
 
 SparkInkling builds Atlas from
 [`Enntity/atlas`](https://github.com/Enntity/atlas)
-`inkling2/rc-0.5.5-20261130` (`d69f6adfb`, tree `f1da73c3`), building on
-`inkling2/rc-0.5.4-20261130` (`ecae990e6`) by keeping batched DFlash2
-`ctx_kv_project` active across C2–C128 alongside 0.5.4's native Blackwell
-`cuBLASLt` NVFP4 dense prefill GEMMs and load-time bucket prewarming,
-zero-spill `BM=128 x BN=256` NVFP4 MoE prefill kernels, fused direct-NVFP4 `wo`
-flash-prefill epilogue, SMEM-resident hybrid-grid message gates, in-pass
-Inkling 2 tail prefix-cache checkpointing, `mr5..mr8` streaming decode
-attention, and NVFP4 `skinny_w4a16` DFlash2 drafter twins, pinned by commit
-and tree in [`install/atlas-source.json`](install/atlas-source.json). The first two parts
+`inkling2/rc-0.5.6-20261201` (`393c70853`, tree `ebcb1f5a`), building on
+`inkling2/rc-0.5.5-20261130` (`d69f6adfb`) with `ATLAS_KV_WINDOW_PINS` to
+decouple pinned sliding-window prefix-cache snapshots from live decode slots
+(`--max-num-seqs`), alongside 0.5.5's batched DFlash2 `ctx_kv_project` across
+C2–C128 and 0.5.4's native Blackwell `cuBLASLt` NVFP4 dense prefill GEMMs and
+load-time bucket prewarming, zero-spill `BM=128 x BN=256` NVFP4 MoE prefill
+kernels, fused direct-NVFP4 `wo` flash-prefill epilogue, SMEM-resident
+hybrid-grid message gates, in-pass Inkling 2 tail prefix-cache checkpointing,
+`mr5..mr8` streaming decode attention, and NVFP4 `skinny_w4a16` DFlash2 drafter
+twins, pinned by commit and tree in
+[`install/atlas-source.json`](install/atlas-source.json). The first two parts
 are in Atlas upstream
 ([Atlas-Inf/atlas 401](https://github.com/Atlas-Inf/atlas/pull/401) and
 [404](https://github.com/Atlas-Inf/atlas/pull/404), merged 2026-11-23); the

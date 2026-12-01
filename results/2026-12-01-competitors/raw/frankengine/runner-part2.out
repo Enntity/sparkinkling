@@ -1,0 +1,74 @@
+=== 3. SparkModelBench concurrency 15:47:46Z ===
+smb-conc done 15:49:08Z
+# inkling-2-mini · SparkModelBench
+
+1x NVIDIA DGX Spark (GB10, 128 GB) · Alexintosh/Frankengine main @ c56083ff4656 (Apache-2.0, sm_121a TP=1, scripts/serve_tp1.sh flagship FP8 preset)
+
+Serving measurements and quality tasks by **Alex Ellis, OpenFaaS Ltd**. [RigMark](https://github.com/alexellis/rigmark) · [RigMark Quality](https://github.com/alexellis/rigmark-quality). Enntity adds the staggered four-request field guide.
+
+Comparison `frankengine-fp8-tp1` · suite `2b9ce8ce5ec1`
+
+## RigMark · concurrency
+
+Code prompts started together, 256 output tokens each, median of 3 rounds. Aggregate throughput includes prefill and scheduling.
+
+| Requests | Aggregate tok/s | Per-stream tok/s | Per-stream TTFT (s) |
+|---:|---:|---:|---:|
+| 1 | 80.96 | 85.61 | 0.18 |
+| 2 | 78.39 | 82.73 | 1.85 |
+| 4 | 124.59 | 36.02 | 1.16 |
+| 8 | 215.71 | 33.37 | 1.35 |
+=== 3b. Chat-completions prefill & replay sweep (8K, 32K, 64K, 128K, 256K) 15:49:08Z ===
+{"target": 8192, "cold": {"ptok": 10403, "cached": 0, "ttft_s": 1.546, "tok_s": 6728.8}, "replay": {"ptok": 10403, "cached": 10403, "ttft_s": 0.041, "tok_s": 254166.0}}
+{"target": 32768, "cold": {"ptok": 39340, "cached": 0, "ttft_s": 5.892, "tok_s": 6676.3}, "replay": {"ptok": 39340, "cached": 39340, "ttft_s": 0.045, "tok_s": 878525.5}}
+{"target": 65536, "cold": {"ptok": 78670, "cached": 0, "ttft_s": 12.894, "tok_s": 6101.3}, "replay": {"ptok": 78670, "cached": 78670, "ttft_s": 0.054, "tok_s": 1464044.1}}
+{"target": 131072, "cold": {"ptok": 157312, "cached": 0, "ttft_s": 30.37, "tok_s": 5179.9}, "replay": {"ptok": 157312, "cached": 157312, "ttft_s": 0.068, "tok_s": 2326443.7}}
+{"target": 260000, "error": "HTTP Error 400: Bad Request"}
+=== 4. Real-world coding swarm & staggered C4 (swarm_real_bench.py) 15:50:01Z ===
+[quick] cold prefill  8K: ptok=8216 cached=0 ttft=1.244s -> 6,604.9 tok/s
+[quick] cold prefill 32K: ptok=32768 cached=0 ttft=4.839s -> 6,771.3 tok/s
+[quick] C1 code decode: [73.1, 76.9] mean=75.0 tok/s
+[quick] C4 short code (256 out): agg=163.2 tok/s wall=6.27s med_ttft=0.731s toks=1024
+[quick] C8 short code (256 out): agg=289.3 tok/s wall=7.08s med_ttft=0.775s toks=2048
+[quick] Staggered C4 (4x15.5K cold, 1s stagger, 400 out): wall=31.96s ttfts=[2.45, 21.69, 20.69, 19.69] max_gap=0.24s vis=2/4 dec_each=[23.0, 43.2, 43.7, 45.7]
+[swarm16] {"wall_s": 102.34, "total_out_tokens": 12288, "wall_to_wall_tok_s": 120.1, "total_prompt_tokens": 403148, "total_cached_tokens": 278980, "cache_hit_pct": 69.2, "t1_med_ttft_s": 18.3, "t1_max_ttft_s": 19.26, "t2_med_ttft_s": 30.23, "t2_max_ttft_s": 37.07, "max_stall_gap_s": 0.72, "med_dec_tps": 16.4}
+SUMMARY_JSON: {"salt": "comp056", "mode": "both", "quick": {"pf_8k": {"ptok": 8216, "cached": 0, "ttft_s": 1.244, "tok_s": 6604.9}, "pf_32k": {"ptok": 32768, "cached": 0, "ttft_s": 4.839, "tok_s": 6771.3}, "c1_code_tps": 75.0, "c4_short": {"agg_tps": 163.2, "wall_s": 6.27, "med_ttft_s": 0.731, "toks": 1024}, "c8_short": {"agg_tps": 289.3, "wall_s": 7.08, "med_ttft_s": 0.775, "toks": 2048}, "staggered_c4_15k": {"wall_s": 31.96, "ttfts_s": [2.45, 21.69, 20.69, 19.69], "max_stall_gap_s": 0.236, "ptoks": 61164, "ctoks": 1600, "vis_ok": "2/4", "dec_tps_each": [23.0, 43.2, 43.7, 45.7]}}, "swarm16": {"wall_s": 102.34, "total_out_tokens": 12288, "wall_to_wall_tok_s": 120.1, "total_prompt_tokens": 403148, "total_cached_tokens": 278980, "cache_hit_pct": 69.2, "t1_med_ttft_s": 18.3, "t1_max_ttft_s": 19.26, "t2_med_ttft_s": 30.23, "t2_max_ttft_s": 37.07, "max_stall_gap_s": 0.72, "med_dec_tps": 16.4}}
+=== 5. Coding swarm bursts C1..C64 (flagship 32x32K + queue 64) 15:52:50Z ===
+primed shared repo in 0.8s err=None
+{"n": 1, "ok": 1, "errors": [], "tokens": 512, "wall_s": 6.1, "first_token_max_s": 0.2, "end_min_s": 6.1}
+{"n": 2, "ok": 2, "errors": [], "tokens": 1024, "wall_s": 11.5, "first_token_max_s": 6.1, "end_min_s": 5.9}
+{"n": 4, "ok": 4, "errors": [], "tokens": 2048, "wall_s": 15.8, "first_token_max_s": 1.0, "end_min_s": 13.4}
+{"n": 8, "ok": 8, "errors": [], "tokens": 4096, "wall_s": 21.8, "first_token_max_s": 2.3, "end_min_s": 18.2}
+{"n": 16, "ok": 16, "errors": [], "tokens": 8192, "wall_s": 30.2, "first_token_max_s": 5.5, "end_min_s": 18.4}
+{"n": 32, "ok": 32, "errors": [], "tokens": 16384, "wall_s": 43.1, "first_token_max_s": 13.5, "end_min_s": 28.7}
+{"n": 48, "ok": 48, "errors": [], "tokens": 24576, "wall_s": 67.1, "first_token_max_s": 42.0, "end_min_s": 27.3}
+{"n": 64, "ok": 64, "errors": [], "tokens": 32768, "wall_s": 81.3, "first_token_max_s": 56.3, "end_min_s": 27.5}
+BURST-SWARM-DONE
+=== 6. Flagship C128 burst probe (testing queue limit behavior) 15:57:31Z ===
+primed shared repo in 0.4s err=None
+{"n": 128, "ok": 96, "errors": ["503 b'{\"error\":{\"message\":\"server busy: request queue is full\",\"type\":\"server_busy\",\"param\":null,\"code\":503}}'", "503 b'{\"error\":{\"message\":\"server busy: request queue is full\",\"type\":\"server_busy\",\"param\":null,\"code\":503}}'"], "tokens": 49152, "wall_s": 113.8, "first_token_max_s": 89.4, "end_min_s": 28.8}
+BURST-SWARM-DONE
+=== 7. Uncached short-prompt C1..C64 sweep 15:59:26Z ===
+{"c": 1, "ok": 1, "tokens": 256, "wall_s": 2.69, "agg_tps": 95.2, "per_tps": 95.19, "med_ttft_ms": 190.6, "max_ttft_ms": 190.6}
+{"c": 2, "ok": 2, "tokens": 512, "wall_s": 4.98, "agg_tps": 102.9, "per_tps": 51.45, "med_ttft_ms": 1322.9, "max_ttft_ms": 2489.7}
+{"c": 4, "ok": 4, "tokens": 976, "wall_s": 7.72, "agg_tps": 126.4, "per_tps": 31.6, "med_ttft_ms": 500.4, "max_ttft_ms": 500.9}
+{"c": 8, "ok": 8, "tokens": 2048, "wall_s": 9.73, "agg_tps": 210.5, "per_tps": 26.32, "med_ttft_ms": 559.5, "max_ttft_ms": 560.7}
+{"c": 16, "ok": 16, "tokens": 4093, "wall_s": 11.69, "agg_tps": 350.1, "per_tps": 21.88, "med_ttft_ms": 612.3, "max_ttft_ms": 617.5}
+{"c": 32, "ok": 32, "tokens": 8192, "wall_s": 13.98, "agg_tps": 585.9, "per_tps": 18.31, "med_ttft_ms": 723.2, "max_ttft_ms": 731.4}
+{"c": 48, "ok": 48, "tokens": 12242, "wall_s": 24.81, "agg_tps": 493.5, "per_tps": 10.28, "med_ttft_ms": 724.2, "max_ttft_ms": 13049.3}
+{"c": 64, "ok": 64, "tokens": 16317, "wall_s": 31.28, "agg_tps": 521.6, "per_tps": 8.15, "med_ttft_ms": 4664.5, "max_ttft_ms": 21754.0}
+MEM[frankengine-end] MemAvailable=57.87 GiB
+=== 8. Frankengine MAX_BATCH=128 high fan-out probe (BATCH_CTX=8192 KV_RING_FP8=1 MAX_QUEUE=128) 16:01:14Z ===
+FRANK128_READY in 9s
+MEM[frank128-loaded] MemAvailable=54.99 GiB
+primed shared repo in 0.9s err=None
+{"n": 1, "ok": 1, "errors": [], "tokens": 512, "wall_s": 5.3, "first_token_max_s": 0.2, "end_min_s": 5.3}
+{"n": 2, "ok": 2, "errors": [], "tokens": 1024, "wall_s": 11.4, "first_token_max_s": 5.5, "end_min_s": 5.3}
+{"n": 4, "ok": 4, "errors": [], "tokens": 2048, "wall_s": 16.5, "first_token_max_s": 1.2, "end_min_s": 12.7}
+{"n": 8, "ok": 8, "errors": [], "tokens": 4096, "wall_s": 21.1, "first_token_max_s": 2.3, "end_min_s": 17.8}
+{"n": 16, "ok": 16, "errors": [], "tokens": 8192, "wall_s": 29.7, "first_token_max_s": 5.5, "end_min_s": 20.0}
+{"n": 32, "ok": 32, "errors": [], "tokens": 16384, "wall_s": 42.7, "first_token_max_s": 13.3, "end_min_s": 28.6}
+{"n": 64, "ok": 64, "errors": [], "tokens": 32768, "wall_s": 67.4, "first_token_max_s": 32.7, "end_min_s": 33.0}
+{"n": 128, "ok": 128, "errors": [], "tokens": 65536, "wall_s": 117.1, "first_token_max_s": 81.2, "end_min_s": 36.6}
+BURST-SWARM-DONE
+FRANK_PART2_DONE 2026-12-01T16:06:39Z

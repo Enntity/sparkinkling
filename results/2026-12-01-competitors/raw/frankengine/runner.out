@@ -1,0 +1,4 @@
+FRANK_SUITE_START 2026-12-01T15:37:31Z
+=== 1. Task probe (30 math + 10 tools) 15:37:31Z ===
+{"port": "8834", "math": "30/30", "tools": "10/10", "math_ok": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true], "tools_ok": [true, true, true, true, true, true, true, true, true, true]}
+=== 2. SparkModelBench full 15:37:59Z ===

@@ -1,0 +1,114 @@
+{
+  "suite": "2b9ce8ce5ec1ddb495dc94b8b31ec610ef044d80",
+  "protocol": {
+    "version": 1,
+    "decode_runs": 5,
+    "decode_cap": 8192,
+    "prefill_depths": [
+      8192,
+      32768,
+      65536,
+      131072,
+      262144
+    ],
+    "prefill_pairs": 3,
+    "c4": {
+      "depth": 16384,
+      "output": 400,
+      "interval_s": 1,
+      "repetitions": 3
+    },
+    "quality_tasks": [
+      "python-expiry",
+      "go-transfer-ledger",
+      "payment-recovery",
+      "evidence-revisions"
+    ],
+    "task_seconds": 300,
+    "task_output_cap": 8192,
+    "concurrency": {
+      "levels": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "rounds": 3,
+      "output": 256,
+      "workload": "code",
+      "seed": 20260905
+    }
+  },
+  "upstreams": {
+    "rigmark": "946394fa53db83a6865f6e3ae56594e1c299fb2a",
+    "rigmark-quality": "ea6788ff15ee39550577c829a46ee7ed3a79a976"
+  },
+  "model": "inkling-2-mini",
+  "appliance": {
+    "hardware": "1x NVIDIA DGX Spark (GB10, 128 GB)",
+    "topology": "TP1, single Spark",
+    "negotiated_link_speed": "not applicable",
+    "kv_cache_dtype": "FP8 E4M3 full-attention KV (--kv-fp8), BF16 sliding-window rings; solo slot 270,336 tokens + 32 fixed batch slots x 32,768 tokens",
+    "serving_engine": "Alexintosh/Frankengine main @ c56083ff4656 (Apache-2.0, sm_121a TP=1, scripts/serve_tp1.sh flagship FP8 preset)",
+    "serving_image": "nvidia/cuda@sha256:7d2f6a8c2071d911524f95061a0db363e24d27aa51ec831fcccf9e76eb72bc92 (local sm_121a build)",
+    "context_limit": 270336,
+    "scheduler": "scripts/serve_tp1.sh defaults with MAX_CTX=270336 (only deviation from 262,144 so RigMark 256K prefill + 32 output tokens fits): MAX_BATCH=32, BATCH_CTX=32768, MAX_QUEUE=64, PARK_MB=2048, PREFILL_CHUNK=8192, VISION=1, BATCH_DFLASH2_SHORTLIST=1, BATCH_TC_MOE=0",
+    "competing_traffic": "none (other services suspended through LLooM for the window)",
+    "model": "thinkingmachines/Inkling-2-Mini",
+    "model_revision": "ed40e7da625f594fc9c4990f5f66be24873c22d7",
+    "quantisation": "LOSSY FP8 preset: --dense-fp8 (FP8 E4M3 dense projections), --kv-fp8 (FP8 E4M3 global KV cache), --head-nvfp4 (NVFP4 target LM head), --draft-nvfp4",
+    "drafter": "Hybrid DFlash2 (incoai/Inkling-2-Mini-DFlash2 @ 4f9088ea66c2) + DSpark (--spec --draft-type hybrid --dflash2-adaptive --dflash2-max-ctx 6144 --batch-spec 7 --batch-spec-threshold 0.30 --batch-spec-min 2)"
+  },
+  "trial": "031cbaba0bffff4ca0ddee18",
+  "comparison_id": "frankengine-fp8-tp1",
+  "effort": "low",
+  "portable": false,
+  "requested": [
+    "concurrency"
+  ],
+  "lanes": {
+    "concurrency": {
+      "1": {
+        "aggregate_tokens_s": 80.96,
+        "stream_tokens_s": 85.61,
+        "stream_ttft_s": 0.179,
+        "output_tokens": [
+          256,
+          256,
+          256
+        ]
+      },
+      "2": {
+        "aggregate_tokens_s": 78.39,
+        "stream_tokens_s": 82.726,
+        "stream_ttft_s": 1.852,
+        "output_tokens": [
+          512,
+          512,
+          512
+        ]
+      },
+      "4": {
+        "aggregate_tokens_s": 124.586,
+        "stream_tokens_s": 36.017,
+        "stream_ttft_s": 1.157,
+        "output_tokens": [
+          1024,
+          1024,
+          1024
+        ]
+      },
+      "8": {
+        "aggregate_tokens_s": 215.705,
+        "stream_tokens_s": 33.371,
+        "stream_ttft_s": 1.35,
+        "output_tokens": [
+          2048,
+          2048,
+          2048
+        ]
+      }
+    }
+  },
+  "errors": {}
+}

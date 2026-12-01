@@ -1,10 +1,10 @@
 {
   "schema": "sparkinkling.atlas-engine-source/v1",
-  "note": "Enntity/atlas inkling2/rc-0.5.5-20261130: builds on 0.5.4 (ecae990e6) by keeping batched DFlash2 ctx_kv_project active for generic DFlash (Inkling 2 Mini) when ctx_q4 and small_m_gemv are enabled, eliminating per-sequence serial fc/fused_kv weight re-reads across C2-C128.",
+  "note": "Enntity/atlas inkling2/rc-0.5.6-20261201: builds on 0.5.5 (d69f6adfb) with ATLAS_KV_WINDOW_PINS, decoupling pinned sliding-window prefix-cache snapshots from live decode slots (--max-num-seqs) so multi-turn agent swarms keep more warm conversations cached while high fan-out profiles reclaim unused pin memory for global BF16 KV.",
   "repository": "https://github.com/Enntity/atlas.git",
-  "branch": "inkling2/rc-0.5.5-20261130",
-  "commit": "d69f6adfb7d1feb48a91fd18d1d7a4cab3ca9993",
-  "tree": "f1da73c33b1e9abddd4d1acea3cd89217a1cbd67",
+  "branch": "inkling2/rc-0.5.6-20261201",
+  "commit": "393c70853863e2d3c96aa96d78edb1d87c6ec3bf",
+  "tree": "ebcb1f5ab1fddeeb946f4fdd77d8810e96af5931",
   "kernel_target": "inkling-2-mini",
   "model_type": "inkling2_loop",
   "license": "AGPL-3.0-only"
