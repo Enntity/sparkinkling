@@ -156,11 +156,14 @@ class Launch(unittest.TestCase):
         self.assertEqual(env['ATLAS_DFLASH_ASYNC_UPLOADS'], '1')
         swarm = json.loads((HERE/'profiles'/'swarm.json').read_text())
         _, swarm_env = serve.launch({'MODEL_PATH': CHECKPOINT, 'DRAFTER_PATH': DRAFTER}, swarm)
-        self.assertEqual(swarm_env['ATLAS_MTP_MAX_SEQS'], '64')
+        self.assertEqual(swarm_env['ATLAS_MTP_MAX_SEQS'], '48')
+        self.assertEqual(swarm_env['ATLAS_DFLASH_CTX_WINDOW'], '2048')
+        self.assertEqual(swarm_env['ATLAS_KV_WINDOW_PINS'], '96')
         swarm128 = json.loads((HERE/'profiles'/'swarm128.json').read_text())
         _, swarm128_env = serve.launch({'MODEL_PATH': CHECKPOINT, 'DRAFTER_PATH': DRAFTER}, swarm128)
         self.assertEqual(swarm128_env['ATLAS_MTP_MAX_SEQS'], '128')
         self.assertEqual(swarm128_env['ATLAS_DFLASH_CTX_WINDOW'], '2048')
+        self.assertEqual(swarm128_env['ATLAS_KV_WINDOW_PINS'], '64')
 
     def test_prefix_caching_with_pinned_snapshots(self):
         for mode in ('strict', 'spark'):
@@ -194,8 +197,8 @@ class Launch(unittest.TestCase):
         # (requests, request limit, GPU memory share): every profile but swarm/swarm128 serves the
         # model's whole 1,048,576-token window; swarm profiles trade length for requests.
         shapes = {'default': ('8', '1048576', '0.80'), 'max': ('32', '1048576', '0.90'),
-                  'saver': ('8', '1048576', '0.60'), 'swarm': ('64', '131072', '0.88'),
-                  'swarm128': ('128', '131072', '0.88')}
+                  'saver': ('8', '1048576', '0.60'), 'swarm': ('48', '262144', '0.90'),
+                  'swarm128': ('128', '131072', '0.90')}
         for name, (seqs, window, util) in shapes.items():
             p = json.loads((HERE/'profiles'/f'{name}.json').read_text())
             argv = serve.launch({'MODEL_PATH': CHECKPOINT, 'DRAFTER_PATH': DRAFTER}, p)[0]
@@ -207,7 +210,10 @@ class Launch(unittest.TestCase):
     def test_max_is_the_largest_share_and_saver_the_smallest(self):
         share = {p.stem: float(flag(json.loads(p.read_text())['server_argv'], '--gpu-memory-utilization'))
                  for p in (HERE/'profiles').glob('*.json')}
-        self.assertEqual(max(share, key=share.get), 'max')
+        top = max(share.values())
+        self.assertEqual(share['max'], top)
+        self.assertEqual(share['swarm'], top)
+        self.assertEqual(share['swarm128'], top)
         self.assertEqual(min(share, key=share.get), 'saver')
 
     def test_ambient_engine_settings_do_not_reach_the_engine(self):

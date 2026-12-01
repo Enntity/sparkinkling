@@ -2,7 +2,7 @@
  "schema": "sparkinkling.atlas-install-profile/v1",
  "model": "inkling-2-mini",
  "status": "development",
- "note": "Inkling 2 Mini on one DGX Spark (TP=1), engine install/atlas-source.json. BF16 KV, window-bounded: the 40 sliding-window layer visits keep only the rows their last 1,024 tokens need, so context costs the 8 global visits' 32 KiB a token. Swarm128: maximum agent fan-out on one Spark: 128 concurrent requests of up to 131,072 tokens each at utilization 0.88, with DFlash2 context window set to 2,048 (ATLAS_DFLASH_CTX_WINDOW=2048) to reclaim ~9.8 GB for the KV pool (~665K pure BF16 KV tokens in Spark mode), 264 prefix-cache snapshots with chain eviction (ATLAS_GLM_PC_EVICT=1), and batched DFlash2 speculative decoding across all 128 live requests. Not for a Spark that runs other services.",
+ "note": "Inkling 2 Mini on one DGX Spark (TP=1), engine install/atlas-source.json. BF16 KV, window-bounded: the 40 sliding-window layer visits keep only the rows their last 1,024 tokens need, so context costs the 8 global visits' 32 KiB a token. Swarm128: maximum simultaneous fan-out on one Spark: 128 live GPU decode slots of up to 131,072 tokens each at utilization 0.90, DFlash2 context window 2,048 (ATLAS_DFLASH_CTX_WINDOW=2048), and 64 pinned sliding-window prefix-cache snapshots (ATLAS_KV_WINDOW_PINS=64, decoupling paused snapshot pins from live bursts to push the pure BF16 global KV pool past 1M tokens in Spark mode while keeping 64 paused branches plus shared prefixes warm), 264 host conv-state snapshots with chain eviction (ATLAS_GLM_PC_EVICT=1), and batched DFlash2 speculative decoding across all 128 live slots (>1,200 tok/s sustained). Not for a Spark that runs other services.",
  "environment": {
   "CUDA_CACHE_PATH": "/atlas-cuda-cache",
   "LD_LIBRARY_PATH": "/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64",
@@ -13,12 +13,13 @@
   "ATLAS_GLM_PC_BRANCH_MIN": "512",
   "ATLAS_BF16_GEMM_CUTLASS": "1",
   "ATLAS_DFLASH_CTX_WINDOW": "2048",
+  "ATLAS_KV_WINDOW_PINS": "64",
   "RUST_LOG": "info"
  },
  "server_argv": [
   "serve",
   "--model-from-path=${model}",
-  "--gpu-memory-utilization=0.88",
+  "--gpu-memory-utilization=0.90",
   "--kernel-target=inkling-2-mini",
   "--kv-cache-dtype=bf16",
   "--max-prefill-tokens=8192",

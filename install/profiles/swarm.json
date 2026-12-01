@@ -2,7 +2,7 @@
  "schema": "sparkinkling.atlas-install-profile/v1",
  "model": "inkling-2-mini",
  "status": "development",
- "note": "Inkling 2 Mini on one DGX Spark (TP=1), engine install/atlas-source.json. BF16 KV, window-bounded: the 40 sliding-window layer visits keep only the rows their last 1,024 tokens need, so context costs the 8 global visits' 32 KiB a token. Swarm: many concurrent conversations at once: 64 concurrent requests of up to 131,072 tokens each at utilization 0.88 (large pure BF16 KV pool for multi-turn coding swarms), 264 prefix-cache snapshots with chain eviction (ATLAS_GLM_PC_EVICT=1), and batched DFlash2 speculative decoding across all 64 live requests. For 128 concurrent agents, use sibling profile swarm128. Not for a Spark that runs other services.",
+ "note": "Inkling 2 Mini on one DGX Spark (TP=1), engine install/atlas-source.json. BF16 KV, window-bounded: the 40 sliding-window layer visits keep only the rows their last 1,024 tokens need, so context costs the 8 global visits' 32 KiB a token. Swarm: built for real multi-turn coding agent swarms (agents alternate between tool execution and generation): 48 live GPU decode slots with up to 262,144 tokens per conversation at utilization 0.90, 96 pinned sliding-window prefix-cache snapshots (ATLAS_KV_WINDOW_PINS=96) so up to 96 paused multi-turn conversations stay prefix-cache-warm across tool turns, DFlash2 context window 2,048 (ATLAS_DFLASH_CTX_WINDOW=2048) to widen the global BF16 KV pool (~1.6M tokens in Spark mode), 264 host conv-state snapshots with chain eviction (ATLAS_GLM_PC_EVICT=1), and batched DFlash2 speculative decoding across all 48 live slots. For 128 simultaneous live bursts, use sibling profile swarm128. Not for a Spark that runs other services.",
  "environment": {
   "CUDA_CACHE_PATH": "/atlas-cuda-cache",
   "LD_LIBRARY_PATH": "/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64",
@@ -12,12 +12,14 @@
   "ATLAS_GLM_PC_BRANCH": "1",
   "ATLAS_GLM_PC_BRANCH_MIN": "512",
   "ATLAS_BF16_GEMM_CUTLASS": "1",
+  "ATLAS_DFLASH_CTX_WINDOW": "2048",
+  "ATLAS_KV_WINDOW_PINS": "96",
   "RUST_LOG": "info"
  },
  "server_argv": [
   "serve",
   "--model-from-path=${model}",
-  "--gpu-memory-utilization=0.88",
+  "--gpu-memory-utilization=0.90",
   "--kernel-target=inkling-2-mini",
   "--kv-cache-dtype=bf16",
   "--max-prefill-tokens=8192",
@@ -26,9 +28,9 @@
   "--oom-guard-mb=4096",
   "--request-timeout=3600",
   "--tool-max-tokens=32768",
-  "--max-num-seqs=64",
-  "--max-batch-size=64",
-  "--max-seq-len=131072",
+  "--max-num-seqs=48",
+  "--max-batch-size=48",
+  "--max-seq-len=262144",
   "--default-chat-template-kwargs={\"reasoning_effort\":\"low\"}",
   "--no-tui"
  ]
