@@ -78,3 +78,9 @@ Measure the baseline on the same Spark, and put its receipts in `raw/` too.
   `128×8K` fan-out probe) and `knapcio/Inkling-2-Mini-1x-DGX-Spark` (`v2.9.8`
   @ `426bc92`, SGLang + DFlash2) on SparkModelBench, `swarm_real_bench.py`,
   `burst_swarm128.py`, and uncached `short-c128`, all on one clean DGX Spark.
+- [`2026-12-02-sparkmodelbench-v2`](2026-12-02-sparkmodelbench-v2/RESULT.md):
+  SparkModelBench v2 backfill of 12-task RigMark Quality (`9/12` Spark/Strict,
+  `10/12` knapcio/Frankengine), 24-query 16K–128K 2-hop needles (`23/24`
+  Spark/Strict vs `22/24` Frankengine vs `21/24` knapcio), short + 32K
+  prompt-logprob fidelity (`+0.0082 / +0.0032` nats on Spark vs Strict/knapcio
+  reference), and SparkIndex v2 (`81.5 / 78.7 / 74.7 / 68.0`).
