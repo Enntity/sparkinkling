@@ -75,33 +75,35 @@ Beside it, measured **on the same Spark and suite** in each
 engine's best published 1× DGX Spark config (with `CTX=270336` so RigMark's
 256K prefill fits): [`Alexintosh/Frankengine`](https://github.com/Alexintosh/Frankengine)
 (`main` @ `c56083ff`, TP=1 flagship FP8 preset — **lossy** FP8 KV + FP8 dense +
-NVFP4 LM head, Vision ON) and
+NVFP4 LM head, Vision ON),
 [`knapcio/Inkling-2-Mini-1x-DGX-Spark`](https://github.com/knapcio/Inkling-2-Mini-1x-DGX-Spark)
-(`v2.9.8` @ `426bc92`, SGLang + DFlash2 + overlays — text default
-`MM=0`): [serving head-to-head receipts](results/2026-12-01-competitors/RESULT.md) ·
+(`v2.9.8` @ `426bc92`, SGLang + DFlash2 + overlays — text default `MM=0`), and
+[`thefullctx/bare-engine`](https://github.com/thefullctx/bare-engine) (`v0.4.0`
+prebuilt GB10 Rust/`sm_121a` CUDA binary, Mode B `--drafter dflash2 --fp8-dense --batch-lanes 8 --max-seq-len 262144 --ssd-cache-gb 32`): [v2 quality & fidelity receipts](results/2026-12-02-sparkmodelbench-v2/RESULT.md) · [serving head-to-head receipts](results/2026-12-01-competitors/RESULT.md) ·
 [Public Leaderboard](https://enntity.github.io/sparkmodelbench/).
 
 ### SparkModelBench v2 (quality, fidelity, single-stream, prefill & C1–C8)
 
-| | Spark 0.5.6 | knapcio v2.9.8 | Strict 0.5.6 | Frankengine FP8 *(lossy)* |
-|---|---:|---:|---:|---:|
-| KV precision | **Pure BF16** | Packed KV12S | **Pure BF16** | Lossy FP8 E4M3 |
-| Vision (default) | **ON** | OFF (`MM=0`) | **ON** | **ON** |
-| **SparkIndex v2 (0–100)** | **81.5** | 78.7 | 74.7 | 68.0 |
-| RigMark Quality (12 tasks, `n=1`) | 9/12 (227.9 s) | **10/12** (427.7 s) | 9/12 (312.8 s) | **10/12** (**212.6 s**) |
-| 2-hop Needles (16K–128K, 24 queries) | **23/24** | 21/24 *(3/6 @128K)* | **23/24** | 22/24 |
-| Fidelity · short / 32K NLL (Δ vs ref) | **1.1035 / 0.4453** (`+0.008` / `+0.003`) | **1.0945 / 0.4421** (`-0.001` / `0.000`) | **1.0960 / 0.4421** (`+0.001` / `0.000`) | 404 *(unverified)* |
-| Code decode, tok/s | 90.4 | 98.1 | 67.0 | **107.7** |
-| Prose decode | 60.1 | 60.4 | 41.3 | **70.3** |
-| Structured decode | 133.5 | 148.2 | 103.1 | **156.2** |
-| Cold prefill 8K, tok/s (TTFT) | **7,684** (1.07 s) | 5,771 (1.42 s) | 6,599 (1.24 s) | 404 *(6,605 chat†)* |
-| 32K | **6,772** (4.84 s) | 5,440 (6.02 s) | 5,938 (5.52 s) | 404 *(6,771 chat†)* |
-| 128K | **4,612** (28.42 s) | 3,936 (33.30 s) | 4,210 (31.14 s) | 404 *(5,180 @157K chat†)* |
-| 256K | **3,249** (80.69 s) | 2,795 (93.78 s) | 3,033 (86.43 s) | 404 |
-| Same prompt sent again, 32K / 256K, TTFT | **0.12 / 0.23 s** | 1.69 / 4.64 s | **0.12** / 0.25 s | **0.045 s** @39K chat† / N/A |
-| Code, aggregate at 1 / 2 / 4 / 8 requests | 65.9 / 95.1 / 116.7 / 189.7 | 69.4 / **99.1 / 151.3 / 244.1** | 46.8 / 67.3 / 89.2 / 154.5 | **81.0** / 78.4 / 124.6 / 215.7 |
-| Decode gates / Task probe (`30` math + `10` tools) | **15/15** · **40/40** | **15/15** · **40/40** | **15/15** · **40/40** | 14/15 · **40/40** |
-| Longest request | **1,048,576** | 270,336 as run | **1,048,576** | 270,336 as run *(1M opt-in)* |
+| | Spark 0.5.6 | knapcio v2.9.8 | Strict 0.5.6 | Frankengine FP8 *(lossy)* | BARE v0.4.0 *(FP8 dense)* |
+|---|---:|---:|---:|---:|---:|
+| KV precision | **Pure BF16** | Packed KV12S | **Pure BF16** | Lossy FP8 E4M3 | **Pure BF16** |
+| Vision (default) | **ON** | OFF (`MM=0`) | **ON** | **ON** | ON |
+| **SparkIndex (0–100)** | **89.4** | 88.6 | 81.5 | 69.9 | 63.6 |
+| RigMark Quality (12 tasks, `n=1`) | 9/12 (227.9 s) | **10/12** (427.7 s) | 9/12 (312.8 s) | **10/12** (**212.6 s**) | **10/12** (317.7 s) |
+| 2-hop Needles (16K–128K, 24 queries) | 23/24 | 21/24 *(3/6 @128K)* | 23/24 | 22/24 | **24/24** |
+| Fidelity · short / 32K NLL (Δ vs ref) | **1.1035 / 0.4453** (`+0.008` / `+0.003`) | **1.0945 / 0.4421** (`-0.001` / `0.000`) | **1.0960 / 0.4421** (`+0.001` / `0.000`) | 404 *(unverified)* | omitted *(unverified)* |
+| Code decode, tok/s | 90.4 | 98.1 | 67.0 | **107.7** | 71.7 |
+| Prose decode | 60.1 | 60.4 | 41.3 | **70.3** | 39.4 |
+| Structured decode | 133.5 | 148.2 | 103.1 | **156.2** | 116.6 |
+| Cold prefill 8K, tok/s (TTFT) | **7,684** (1.07 s) | 5,771 (1.42 s) | 6,599 (1.24 s) | 404 *(6,605 chat†)* | 404 *(3,694 cmpl†)* |
+| 32K | **6,772** (4.84 s) | 5,440 (6.02 s) | 5,938 (5.52 s) | 404 *(6,771 chat†)* | 404 *(3,293 cmpl†)* |
+| 128K | **4,612** (28.42 s) | 3,936 (33.30 s) | 4,210 (31.14 s) | 404 *(5,180 @157K chat†)* | 404 |
+| 256K | **3,249** (80.69 s) | 2,795 (93.78 s) | 3,033 (86.43 s) | 404 | 404 |
+| Same prompt sent again, 32K / 256K, TTFT | **0.12 / 0.23 s** | 1.69 / 4.64 s | **0.12** / 0.25 s | **0.045 s** @39K chat† / N/A | 11.4 s cmpl† / N/A |
+| Staggered C4 (`4×15.5K`, 1s stagger), wall | 24.99 s | **22.76 s** | 30.69 s | 39.50 s | 43.70 s |
+| Code, aggregate at 1 / 2 / 4 / 8 requests | 65.9 / 95.1 / 116.7 / 189.7 | 69.4 / **99.1 / 151.3 / 244.1** | 46.8 / 67.3 / 89.2 / 154.5 | **81.0** / 78.4 / 124.6 / 215.7 | 50.6 / 62.8 / 92.3 / 127.5 |
+| Decode gates / Task probe (`30` math + `10` tools) | **15/15** · **40/40** | **15/15** · **40/40** | **15/15** · **40/40** | 14/15 · **40/40** | **15/15** · — |
+| Longest request | **1,048,576** | 270,336 as run | **1,048,576** | 270,336 as run *(1M opt-in)* | 262,144 as run |
 
 ### Multi-agent coding swarms & high concurrency (same Spark, `reasoning_effort=low`)
 
