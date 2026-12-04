@@ -1,0 +1,423 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- The page runs the recorded model-written code (SVG markup, canvas sketches). This policy
+     keeps that code off the network in any browser; render.py also aborts every request. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' file:; style-src 'unsafe-inline'; img-src data: blob:">
+<style>
+  :root { --bg:#07060d; --panel:#0f0d1a; --line:#241f3a; --mag:#ff3df2; --cy:#2ff3ff; --yel:#ffe14d; --grn:#5dff8f; --red:#ff4d5e; --dim:#7d78a0; --txt:#ece9ff; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; width:1920px; height:1080px; background:var(--bg); color:var(--txt); overflow:hidden;
+    font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+  .mono { font-family:Menlo, "SF Mono", Monaco, monospace; }
+  #hud { position:absolute; left:0; top:0; width:1920px; height:64px; background:linear-gradient(#141127,#0c0a18); border-bottom:2px solid var(--line);
+    display:flex; align-items:center; padding:0 24px; gap:28px; }
+  #hud .brand { font-family:Futura, "Helvetica Neue", sans-serif; font-weight:700; letter-spacing:2.5px; font-size:20px; color:var(--cy); text-shadow:0 0 12px rgba(47,243,255,.55); white-space:nowrap; }
+  #hud .brand b { color:var(--mag); text-shadow:0 0 12px rgba(255,61,242,.6); }
+  #hud .scene { flex:1; font-family:Futura, sans-serif; font-weight:700; letter-spacing:1.5px; font-size:19px; color:var(--yel); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .metric { text-align:right; white-space:nowrap; }
+  .metric .k { font-size:11px; letter-spacing:2px; color:var(--dim); font-weight:700; }
+  .metric .v { font-family:Menlo, monospace; font-size:26px; font-weight:700; color:var(--txt); line-height:28px; min-width:90px; }
+  .metric.hot .v { color:var(--grn); text-shadow:0 0 14px rgba(93,255,143,.5); }
+  .metric.spd .v { color:var(--yel); }
+  #foot { position:absolute; left:0; bottom:0; width:1920px; height:40px; border-top:2px solid var(--line); background:#0c0a18; display:flex; align-items:center; padding:0 24px;
+    font-size:15px; letter-spacing:1px; color:var(--dim); justify-content:space-between; }
+  #foot b { color:var(--txt); font-weight:600; }
+  #stage { position:absolute; left:0; top:64px; width:1920px; height:976px; }
+  .scene-root { position:absolute; inset:0; display:none; }
+  .grid { position:absolute; left:16px; top:12px; width:1888px; height:952px; display:grid; grid-template-columns:repeat(8,1fr); grid-template-rows:repeat(6,1fr); gap:8px; }
+  .tile { position:relative; background:var(--panel); border:2px solid var(--line); border-radius:6px; overflow:hidden; }
+  .tile.live { border-color:#4a3f86; }
+  .tile.done { border-color:rgba(93,255,143,.75); }
+  .tile.cut { border-color:rgba(255,225,77,.7); }
+  .tile.bad { border-color:var(--red); }
+  .tile .lbl { position:absolute; left:0; right:0; bottom:0; padding:2px 6px; font-size:10.5px; letter-spacing:.3px; color:#d8d4f5; background:rgba(7,6,13,.72); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tile .num { position:absolute; left:5px; top:3px; font-family:Menlo, monospace; font-size:10px; color:var(--dim); z-index:3; text-shadow:0 0 3px #000; }
+  .tile .think { position:absolute; inset:16px 8px 20px 8px; font-family:Menlo, monospace; font-size:8.5px; line-height:11px; color:#6d6796; white-space:pre-wrap; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; }
+  .tile .svgbox { position:absolute; inset:0 0 0 0; display:flex; align-items:center; justify-content:center; background:#0b0916; }
+  .tile .svgbox svg { width:100%; height:100%; display:block; }
+  .tile pre.code { position:absolute; inset:14px 6px 18px 6px; margin:0; font-family:Menlo, monospace; font-size:7.6px; line-height:9.6px; color:#8be9c0; white-space:pre; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; }
+  .tile pre.code.fix { color:#ffd27a; }
+  .tile canvas.sk { position:absolute; left:0; top:0; width:100%; height:100%; display:none; }
+  .tile .flash { position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; z-index:4; }
+  .tile .err { position:absolute; left:0; right:0; top:0; padding:3px 6px 3px 26px; font-family:Menlo, monospace; font-size:9px; line-height:11px; color:#fff; background:rgba(255,77,94,.92); display:none; z-index:5; max-height:48px; overflow:hidden; }
+  .tile .tag { position:absolute; right:5px; top:3px; font-family:Menlo, monospace; font-size:9.5px; font-weight:700; z-index:6; display:none; padding:0 4px; border-radius:3px; }
+  .tile .tag.ok { color:#06220f; background:var(--grn); }
+  .tile .tag.fixed { color:#2a1d00; background:var(--yel); }
+  .card { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:radial-gradient(ellipse at 50% 40%, #1b1240 0%, #07060d 70%); z-index:50; }
+  .card h1 { font-family:Futura, sans-serif; font-weight:700; font-size:128px; letter-spacing:6px; margin:0; color:var(--txt); text-shadow:0 0 40px rgba(255,61,242,.7), 0 0 90px rgba(47,243,255,.35); }
+  .card h1 span { color:var(--mag); }
+  .card h2 { font-family:Futura, sans-serif; font-weight:500; font-size:44px; letter-spacing:5px; margin:26px 0 0; color:var(--cy); }
+  .card p { font-size:26px; color:var(--dim); letter-spacing:2px; margin:34px 0 0; }
+  .card .rows { margin-top:40px; display:grid; grid-template-columns:auto auto; gap:14px 40px; text-align:left; font-size:26px; }
+  .card .rows .a { color:var(--yel); font-family:Futura, sans-serif; letter-spacing:2px; }
+  .card .rows .b { font-family:Menlo, monospace; color:var(--txt); }
+  .banner { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); background:rgba(7,6,13,.9); border:3px solid var(--mag); border-radius:14px; padding:26px 54px; text-align:center; z-index:40; display:none; box-shadow:0 0 60px rgba(255,61,242,.45); }
+  .banner .big { font-family:Futura, sans-serif; font-weight:700; font-size:64px; letter-spacing:4px; color:var(--txt); white-space:nowrap; }
+  .banner .big span { color:var(--grn); }
+  .banner .small { font-family:Menlo, monospace; font-size:24px; color:var(--cy); margin-top:10px; white-space:nowrap; }
+  /* cycles */
+  #arenaWrap { position:absolute; left:16px; top:12px; width:1348px; height:760px; border:2px solid #4a3f86; border-radius:6px; background:#05040a; overflow:hidden; }
+  #arena { position:absolute; left:0; top:0; width:1344px; height:756px; }
+  #cgrid { position:absolute; left:16px; top:12px; width:1348px; height:952px; display:grid; grid-template-columns:repeat(8,1fr); grid-template-rows:repeat(6,1fr); gap:6px; }
+  #cgrid .tile pre.code { font-size:6.6px; line-height:8.4px; inset:26px 5px 4px 5px; }
+  #cgrid .tile .res { position:absolute; left:0; right:0; top:0; height:22px; padding:3px 6px; font-family:Menlo, monospace; font-size:10px; color:#fff; background:#1a1533; white-space:nowrap; overflow:hidden; display:flex; gap:6px; align-items:center; }
+  #cgrid .tile .res i { width:10px; height:10px; border-radius:2px; display:inline-block; flex:none; }
+  #strip { position:absolute; left:16px; top:784px; width:1348px; height:180px; border:2px solid var(--line); border-radius:6px; background:var(--panel); padding:14px 20px; display:flex; gap:36px; align-items:center; }
+  #strip .bigstat .k { font-size:13px; letter-spacing:3px; color:var(--dim); font-weight:700; }
+  #strip .bigstat .v { font-family:Menlo, monospace; font-size:74px; font-weight:700; line-height:80px; }
+  #roster { flex:1; display:grid; grid-template-columns:repeat(24, 1fr); gap:5px; }
+  #roster div { height:54px; border-radius:4px; opacity:.95; position:relative; }
+  #roster div.dead { opacity:.16; }
+  #side { position:absolute; left:1380px; top:12px; width:524px; height:952px; border:2px solid var(--line); border-radius:6px; background:var(--panel); padding:22px 24px; }
+  #side h3 { font-family:Futura, sans-serif; font-size:34px; letter-spacing:3px; margin:0; color:var(--mag); text-shadow:0 0 16px rgba(255,61,242,.5); }
+  #side .how { font-size:17.5px; line-height:25px; color:#b9b4dc; margin-top:12px; }
+  #side .gen { font-family:Futura, sans-serif; font-weight:700; font-size:72px; letter-spacing:2px; margin-top:14px; color:var(--txt); line-height:78px; white-space:nowrap; }
+  #side .gen small { font-size:32px; color:var(--dim); letter-spacing:2px; }
+  #side .phase { font-family:Menlo, monospace; font-size:19px; color:var(--cy); margin-top:6px; height:52px; line-height:26px; }
+  #side .ct { font-size:13px; letter-spacing:3px; color:var(--dim); font-weight:700; margin-top:20px; }
+  #chart { position:relative; margin-top:10px; font-family:Menlo, monospace; font-size:17px; line-height:31px; color:var(--txt); height:318px; }
+  #chart .row { display:flex; align-items:center; gap:10px; white-space:nowrap; }
+  #chart .row i { width:14px; height:14px; border-radius:3px; flex:none; }
+  #chart .row .r { width:26px; color:var(--dim); text-align:right; }
+  #chart .row .n { flex:1; overflow:hidden; text-overflow:ellipsis; }
+  #chart .row .p { color:var(--grn); font-weight:700; }
+  #chart .wait { color:var(--dim); }
+  #chart .bar { flex:1; background:linear-gradient(var(--cy), #1479c9); border-radius:5px 5px 0 0; position:relative; min-height:2px; }
+  #chart .bar.cur { background:linear-gradient(var(--grn), #129c5a); }
+  #chart .bar span { position:absolute; left:0; right:0; top:-30px; text-align:center; font-family:Menlo, monospace; font-size:21px; font-weight:700; color:var(--txt); }
+  #chart .bar em { position:absolute; left:0; right:0; bottom:-30px; text-align:center; font-style:normal; font-size:15px; color:var(--dim); letter-spacing:1px; }
+  #winners { margin-top:18px; border-top:2px solid var(--line); padding-top:12px; font-family:Menlo, monospace; font-size:13.5px; line-height:25px; color:#cfcaf2; white-space:nowrap; }
+  #winners i { width:12px; height:12px; border-radius:2px; display:inline-block; margin-right:8px; }
+</style>
+</head>
+<body>
+<div id="hud">
+  <div class="brand">SPARK<b>INKLING</b> 0.5.6 · SWARM MODE</div>
+  <div class="scene" id="sceneTitle"></div>
+  <div class="metric"><div class="k">LIVE AGENTS</div><div class="v" id="mAgents">0</div></div>
+  <div class="metric hot"><div class="k">TOKENS / SEC</div><div class="v" id="mRate">0</div></div>
+  <div class="metric"><div class="k">TOKENS</div><div class="v" id="mTokens">0</div></div>
+  <div class="metric"><div class="k">RUN CLOCK</div><div class="v" id="mClock">0:00</div></div>
+  <div class="metric spd"><div class="k">PLAYBACK</div><div class="v" id="mSpeed">1×</div></div>
+</div>
+<div id="stage">
+  <div class="scene-root" id="sPel"><div class="grid" id="pelGrid"></div><div class="banner" id="pelBanner"><div class="big"></div><div class="small"></div></div></div>
+  <div class="scene-root" id="sArc"><div class="grid" id="arcGrid"></div><div class="banner" id="arcBanner"><div class="big"></div><div class="small"></div></div></div>
+  <div class="scene-root" id="sCyc">
+    <div id="arenaWrap"><canvas id="arena" width="1344" height="756"></canvas></div>
+    <div id="cgrid"></div>
+    <div id="strip">
+      <div class="bigstat"><div class="k">ALIVE</div><div class="v" id="cAlive">48</div></div>
+      <div class="bigstat"><div class="k">TICK</div><div class="v" id="cTick" style="color:var(--yel)">0</div></div>
+      <div id="roster"></div>
+    </div>
+    <div id="side">
+      <h3>LIGHT-CYCLE LEAGUE</h3>
+      <div class="how">48 agents each write a bot from a different doctrine. All 48 fight in one arena. After every round each agent reads how it died and the winner's code, then rewrites its bot.</div>
+      <div class="gen" id="cGen">ROUND 1 <small>/ 5</small></div>
+      <div class="phase" id="cPhase"></div>
+      <div class="ct">LEAGUE TABLE · ONE POINT PER BOT OUTLASTED</div>
+      <div id="chart"></div>
+      <div id="winners"></div>
+    </div>
+  </div>
+  <div class="card" id="titleCard"><h1 style="font-size:112px;white-space:nowrap">MANY AGENTS. <span>ONE SPARK.</span></h1><h2>THREE LIVE SWARM DEMOS</h2><p>Inkling 2 Mini · SparkInkling 0.5.6 swarm mode · one NVIDIA DGX Spark</p></div>
+  <div class="card" id="endCard"><h1 style="font-size:96px">ONE SPARK. <span>ONE SWARM.</span></h1><div class="rows" id="endRows"></div><p>github.com/Enntity/sparkinkling</p></div>
+</div>
+<div id="foot"><div id="footL"></div><div id="footR"></div></div>
+<script src="data.js"></script>
+<script>
+"use strict";
+const D = window.DATA, FPS = 30;
+const $ = (id) => document.getElementById(id);
+// ?cut=duo: pelicans + arcade only, scenes timed to 2-second bars (120 BPM) for the soundtrack
+const DUO = new URLSearchParams(location.search).get('cut') === 'duo';
+if (DUO) { delete D.cycles; $('titleCard').querySelector('h2').textContent = '48 PELICANS · 48 INSTANT CANVAS APPS'; }
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const hue = (i) => `hsl(${(i * 37) % 360} 100% ${54 + (i % 3) * 9}%)`;
+
+// ---- token timelines -------------------------------------------------------
+function timeline(agents) {
+  const ts = [], spans = [];
+  for (const a of agents) for (const t of a.turns) {
+    const scale = t.events.length ? t.tokens / t.events.length : 1;
+    for (const e of t.events) ts.push([e[0], scale]);
+    spans.push([t.t_start, t.t_end]);
+  }
+  ts.sort((x, y) => x[0] - y[0]);
+  const times = ts.map(x => x[0]), cum = [0];
+  for (const x of ts) cum.push(cum[cum.length - 1] + x[1]);
+  const idx = (T) => { let lo = 0, hi = times.length; while (lo < hi) { const m = (lo + hi) >> 1; if (times[m] <= T) lo = m + 1; else hi = m; } return lo; };
+  return {
+    tokens: (T) => cum[idx(T)],
+    rate: (T, w = 2) => (cum[idx(T)] - cum[idx(T - w)]) / Math.min(w, Math.max(T, 0.25)),
+    live: (T) => spans.reduce((n, s) => n + (s[0] <= T && T < s[1] ? 1 : 0), 0),
+    end: Math.max(...spans.map(s => s[1])),
+  };
+}
+// incremental text accumulation per turn (frames are rendered in order)
+function cursor(turn) { return { turn, i: 0, c: '', r: '', seen: 0 }; }
+function advance(cur, T) {
+  const ev = cur.turn.events; let changed = false;
+  while (cur.i < ev.length && ev[cur.i][0] <= T) { const e = ev[cur.i++]; if (e[1] === 'c') cur.c += e[2]; else cur.r += e[2]; changed = true; }
+  return changed;
+}
+function hud(title, tl, T, speed) {
+  $('sceneTitle').textContent = title;
+  $('mAgents').textContent = tl ? tl.live(T) : '–';
+  $('mRate').textContent = tl ? fmt(tl.rate(T)) : '–';
+  $('mTokens').textContent = tl ? fmt(tl.tokens(T)) : '–';
+  const s = Math.max(0, Math.floor(T));
+  $('mClock').textContent = tl ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '–';
+  $('mSpeed').textContent = speed ? `${speed}×` : '–';
+}
+function show(id) { for (const s of ['sPel', 'sArc', 'sCyc']) $(s).style.display = s === id ? 'block' : 'none'; }
+function banner(el, on, big, small) { el.style.display = on ? 'block' : 'none'; if (on) { el.querySelector('.big').innerHTML = big; el.querySelector('.small').innerHTML = small; } }
+
+// ---- scene 1: pelicans -----------------------------------------------------
+const PEL = (() => {
+  if (!D.pelicans) return null;
+  const A = D.pelicans.agents, tl = timeline(A), SPEED = 4, HOLD = DUO ? 8 : 5.5;
+  const tiles = A.map((a, i) => {
+    const el = document.createElement('div'); el.className = 'tile';
+    el.innerHTML = `<div class="svgbox"></div><div class="think"></div><div class="num">${String(i + 1).padStart(2, '0')}</div><div class="lbl">${esc(a.label)}</div>`;
+    $('pelGrid').appendChild(el);
+    return { el, box: el.querySelector('.svgbox'), think: el.querySelector('.think'), cur: cursor(a.turns[0]), last: -1 };
+  });
+  const streamDur = tl.end / SPEED, LEAD = DUO ? 32 - streamDur : 0;
+  return {
+    dur: LEAD + streamDur + HOLD,
+    events: [...A.map((a, i) => ({ t: LEAD + a.turns[0].t_end / SPEED, kind: a.turns[0].finish === 'stop' ? 'pel_done' : 'pel_cut', i })), { t: LEAD + streamDur, kind: 'pel_banner' }],
+    draw(v0) {
+      show('sPel');
+      const v = v0 - LEAD, T = Math.max(0, Math.min(v * SPEED, tl.end + 0.01));
+      hud('① 48 PELICANS ON BICYCLES, DRAWN AS SVG', tl, T, v < streamDur ? SPEED : null);
+      tiles.forEach((t) => {
+        const turn = t.cur.turn;
+        advance(t.cur, T);
+        if (t.cur.i !== t.last) {
+          t.last = t.cur.i;
+          const c = t.cur.c, k = c.indexOf('<svg');
+          if (k >= 0) {
+            const cut = c.lastIndexOf('>');
+            if (cut > k) { t.box.innerHTML = c.slice(k, cut + 1); t.think.style.display = 'none'; const sv = t.box.querySelector('svg'); if (sv) sv.setAttribute('preserveAspectRatio', 'xMidYMid slice'); }
+          } else { t.think.textContent = t.cur.r.slice(-260); }
+        }
+        const done = T >= turn.t_end;
+        t.el.className = 'tile ' + (done ? (turn.finish === 'stop' ? 'done' : 'cut') : (T >= turn.t_start ? 'live' : ''));
+      });
+      const s = D.pelicans.stats;
+      banner($('pelBanner'), DUO ? (v >= streamDur && v < streamDur + 4.5) : v > streamDur + 1.8, `48 PELICANS · <span>${fmt(s.completion_tokens)}</span> TOKENS · ${fmt(s.wall_s)} s`,
+        `${fmt(s.tok_per_s)} tokens/sec across 48 live agents · ${s.complete_svgs} of 48 finished inside the 3,000-token cap`);
+    },
+  };
+})();
+
+// ---- scene 2: arcade -------------------------------------------------------
+const ARC = (() => {
+  if (!D.arcade) return null;
+  const A = D.arcade.agents, tl = timeline(A), HOLD = DUO ? 12 : 9;
+  const lastT = Math.max(tl.end, ...A.map(a => a.checks[a.checks.length - 1].t_end));
+  const SPEED = DUO ? lastT / 24 : 3, streamDur = lastT / SPEED;
+  const tiles = A.map((a, i) => {
+    const el = document.createElement('div'); el.className = 'tile';
+    el.innerHTML = `<canvas class="sk" width="480" height="300"></canvas><pre class="code"></pre><div class="flash"></div><div class="err"></div><div class="tag"></div><div class="num">${String(i + 1).padStart(2, '0')}</div><div class="lbl">${esc(a.label)}</div>`;
+    $('arcGrid').appendChild(el);
+    return { a, el, cv: el.querySelector('canvas'), pre: el.querySelector('pre'), flash: el.querySelector('.flash'), err: el.querySelector('.err'), tag: el.querySelector('.tag'),
+      curs: a.turns.map(cursor), fn: null, bootV: null, dead: false, frames: 0, last: '' };
+  });
+  return {
+    dur: streamDur + HOLD,
+    events: [...A.map((a, i) => ({ t: a.checks[a.checks.length - 1].t_end / SPEED, kind: a.ok ? 'arc_boot' : 'arc_fail', i })), { t: streamDur, kind: 'arc_banner' }],
+    draw(v) {
+      show('sArc');
+      const T = Math.min(v * SPEED, lastT + 0.01);
+      const running = tiles.filter(t => t.fn).length;
+      hud(D.arcade.stats.repaired ? '② INSTANT ARCADE: 48 DEMOS, WRITTEN AND FIXED LIVE' : '② INSTANT ARCADE: 48 CANVAS DEMOS WRITTEN LIVE', tl, T, v < streamDur ? (Number.isInteger(SPEED) ? SPEED : SPEED.toFixed(1)) : null);
+      for (const t of tiles) {
+        const a = t.a;
+        // which turn are we in?
+        let k = 0; while (k + 1 < a.turns.length && T >= a.turns[k + 1].t_start) k++;
+        const cur = t.curs[k], chk = a.checks[k];
+        advance(cur, T);
+        const final = k === a.turns.length - 1;
+        if (final && a.ok && T >= chk.t_end) {
+          if (!t.fn && !t.dead) {
+            try { t.fn = new Function(a.code + '\n;return frame;')(); t.ctx = t.cv.getContext('2d'); t.bootV = v; } catch (e) { t.dead = true; }
+            t.cv.style.display = 'block'; t.pre.style.display = 'none'; t.err.style.display = 'none';
+            t.tag.style.display = 'block'; t.tag.className = 'tag ' + (k > 0 ? 'fixed' : 'ok'); t.tag.textContent = k > 0 ? 'FIXED ✓' : 'RUNNING ✓';
+            t.el.className = 'tile done';
+          }
+          if (t.fn) {
+            try { t.fn(t.ctx, 480, 300, t.frames / FPS, 1 / FPS); t.frames++; } catch (e) { t.fn = null; t.dead = true; }
+            t.flash.style.opacity = Math.max(0, 0.85 - (v - t.bootV) / 0.35);
+          }
+        } else {
+          const lines = cur.c.split('\n'); const txt = lines.slice(-15).join('\n');
+          if (txt !== t.last) { t.pre.textContent = txt; t.last = txt; }
+          t.pre.className = 'code' + (k > 0 ? ' fix' : '');
+          const failedNow = T >= chk.t_end && !chk.ok;
+          const prevFail = k > 0 ? a.checks[k - 1] : null;
+          const showErr = failedNow ? chk : (prevFail && cur.i < 12 ? prevFail : null);
+          t.err.style.display = showErr ? 'block' : 'none';
+          if (showErr) t.err.textContent = '✗ ' + showErr.error;
+          t.el.className = 'tile ' + (showErr ? 'bad' : (T >= a.turns[0].t_start ? 'live' : ''));
+        }
+      }
+      const s = D.arcade.stats;
+      banner($('arcBanner'), DUO ? (v >= streamDur && v < streamDur + 4) : (v > streamDur + 3.5 && v < streamDur + 7.5), `<span>${s.working}</span> OF 48 DEMOS RUNNING · ${fmt(s.all_done_s)} s`,
+        `${s.first_try} worked first try` + (s.repaired ? ` · ${s.repaired} fixed from their own error message` : '') + ` · every one run and checked in a sandbox · ${fmt(s.completion_tokens)} tokens`);
+    },
+  };
+})();
+
+// ---- scene 3: light cycles -------------------------------------------------
+const CYC = (() => {
+  if (!D.cycles) return null;
+  const C = D.cycles, A = C.agents, G = C.generations, N = A.length, tl = timeline(A), CELL = 12, GW = C.W, GH = C.H;
+  const DV = { U: [0, -1], D: [0, 1], L: [-1, 0], R: [1, 0] };
+  const ctx = $('arena').getContext('2d');
+  const tiles = A.map((a, i) => {
+    const el = document.createElement('div'); el.className = 'tile';
+    el.innerHTML = `<div class="res"><i style="background:${hue(i)}"></i><span></span></div><pre class="code"></pre>`;
+    $('cgrid').appendChild(el);
+    return { el, pre: el.querySelector('pre'), res: el.querySelector('.res span'), curs: a.turns.map(cursor), last: '' };
+  });
+  const roster = A.map((a, i) => { const d = document.createElement('div'); d.style.background = hue(i); $('roster').appendChild(d); return d; });
+  // schedule
+  const seg = []; let v0 = 0;
+  G.forEach((g, gi) => {
+    const wReal = g.t_battle - g.t_write, wDur = gi === 0 ? 6 : 4.2;
+    const ticks = g.battle.ticks.length, bDur = Math.min(gi === G.length - 1 ? 16 : 9, Math.max(4, ticks / 30));
+    seg.push({ gi, kind: 'write', v0, v1: v0 + wDur, speed: wReal / wDur }); v0 += wDur;
+    seg.push({ gi, kind: 'battle', v0, v1: v0 + bDur, tps: ticks / bDur }); v0 += bDur;
+    seg.push({ gi, kind: 'hold', v0, v1: v0 + (gi === G.length - 1 ? 5 : 2.6) }); v0 = seg[seg.length - 1].v1;
+  });
+  let sim = null;
+  function resetSim(gi) {
+    const b = G[gi].battle;
+    sim = { gi, tick: 0, pos: b.starts.map(s => ({ x: s.x, y: s.y })), alive: new Array(N).fill(true), nAlive: N, bursts: [] };
+    ctx.fillStyle = '#05040a'; ctx.fillRect(0, 0, 1344, 756);
+    ctx.strokeStyle = 'rgba(74,63,134,.18)'; ctx.lineWidth = 1;
+    for (let x = 0; x <= GW; x += 4) { ctx.beginPath(); ctx.moveTo(x * CELL, 0); ctx.lineTo(x * CELL, 756); ctx.stroke(); }
+    for (let y = 0; y <= GH; y += 4) { ctx.beginPath(); ctx.moveTo(0, y * CELL); ctx.lineTo(1344, y * CELL); ctx.stroke(); }
+    b.starts.forEach((s, i) => { ctx.fillStyle = hue(i); ctx.fillRect(s.x * CELL + 1, s.y * CELL + 1, CELL - 2, CELL - 2); });
+    roster.forEach(r => r.className = '');
+  }
+  function stepTo(gi, tick) {
+    if (!sim || sim.gi !== gi || sim.tick > tick) resetSim(gi);
+    const b = G[gi].battle;
+    while (sim.tick < tick && sim.tick < b.ticks.length) {
+      const row = b.ticks[sim.tick];
+      for (let i = 0; i < N; i++) {
+        const ch = row[i]; if (ch === '.') continue;
+        const p = sim.pos[i];
+        if (DV[ch]) { p.x += DV[ch][0]; p.y += DV[ch][1]; ctx.fillStyle = hue(i); ctx.fillRect(p.x * CELL + 0.5, p.y * CELL + 0.5, CELL - 1, CELL - 1); }
+        else { sim.alive[i] = false; sim.nAlive--; roster[i].className = 'dead'; sim.bursts.push({ x: p.x, y: p.y, t: sim.tick, i }); }
+      }
+      sim.tick++;
+    }
+  }
+  const head = $('arenaWrap');
+  const overlay = document.createElement('canvas'); overlay.width = 1344; overlay.height = 756; overlay.style.cssText = 'position:absolute;left:0;top:0;width:1344px;height:756px';
+  head.appendChild(overlay); const octx = overlay.getContext('2d');
+  function drawHeads(tickF) {
+    octx.clearRect(0, 0, 1344, 756);
+    for (let i = 0; i < N; i++) if (sim.alive[i]) {
+      const p = sim.pos[i]; octx.shadowColor = hue(i); octx.shadowBlur = 16; octx.fillStyle = '#fff';
+      octx.fillRect(p.x * CELL, p.y * CELL, CELL, CELL);
+    }
+    octx.shadowBlur = 0;
+    for (const bu of sim.bursts) {
+      const age = tickF - bu.t; if (age > 14) continue;
+      octx.strokeStyle = `rgba(255,255,255,${Math.max(0, 1 - age / 14)})`; octx.lineWidth = 3;
+      octx.beginPath(); octx.arc(bu.x * CELL + 6, bu.y * CELL + 6, 6 + age * 2.4, 0, 6.283); octx.stroke();
+    }
+  }
+  const nm = (i) => `${String(i + 1).padStart(2, '0')} ${A[i].label}`;
+  function chart(upto) {
+    if (upto < 0) { $('chart').innerHTML = '<div class="wait">round 1 has not been fought yet</div>'; $('winners').innerHTML = ''; return; }
+    const g = G[upto];
+    $('chart').innerHTML = g.table.slice(0, 10).map((i, r) => `<div class="row"><span class="r">${r + 1}</span><i style="background:${hue(i)}"></i><span class="n">${esc(nm(i))}</span><span class="p">${g.points[i]}</span></div>`).join('');
+    $('winners').innerHTML = G.slice(0, upto + 1).map((x, k) => `<div><i style="background:${hue(x.winner)}"></i>R${k + 1} · ${esc(A[x.winner].label)} · last alive, ${fmt(x.max_survived)} ticks</div>`).join('');
+  }
+  const causeText = (r) => r.winner ? 'WON' : ({ wall: 'hit a trail', border: 'left the grid', 'head-on': 'head-on', exception: 'code threw', timeout: 'too slow' })[r.death.cause];
+  return {
+    dur: v0,
+    draw(v) {
+      show('sCyc');
+      const s = seg.find(x => v < x.v1) || seg[seg.length - 1], g = G[s.gi], gi = s.gi;
+      $('cGen').innerHTML = `ROUND ${gi + 1} <small>/ ${G.length}</small>`;
+      if (s.kind === 'write') {
+        const T = g.t_write + (v - s.v0) * s.speed;
+        hud('③ LIGHT-CYCLE LEAGUE: WRITE, FIGHT, REWRITE', tl, T, Math.round(s.speed));
+        $('cgrid').style.display = 'grid'; $('arenaWrap').style.display = 'none'; $('strip').style.display = 'none';
+        $('cPhase').textContent = gi === 0 ? '48 agents, 48 doctrines: writing their first bots…' : `48 agents read their death reports and rewrite (turn ${gi + 1} of one conversation each)`;
+        chart(gi - 1);
+        tiles.forEach((t, i) => {
+          const cur = t.curs[gi]; advance(cur, T);
+          const txt = cur.c.split('\n').slice(-14).join('\n');
+          if (txt !== t.last) { t.pre.textContent = txt; t.last = txt; }
+          if (gi === 0) t.res.textContent = nm(i);
+          else { const r = G[gi - 1].battle.results[i]; t.res.textContent = `#${G[gi - 1].rank[i]} ${A[i].label} · ${r.survived}t`; }
+          t.el.className = 'tile ' + (T >= cur.turn.t_end ? 'done' : 'live');
+        });
+      } else {
+        $('cgrid').style.display = 'none'; $('arenaWrap').style.display = 'block'; $('strip').style.display = 'flex';
+        const total = g.battle.ticks.length;
+        const tickF = s.kind === 'battle' ? Math.min(total, (v - s.v0) * s.tps) : total;
+        stepTo(gi, Math.floor(tickF)); drawHeads(s.kind === 'battle' ? tickF : total + 30);
+        hud('③ LIGHT-CYCLE LEAGUE: WRITE, FIGHT, REWRITE', tl, g.t_battle, null);
+        $('mAgents').textContent = '0'; $('mRate').textContent = '0'; $('mSpeed').textContent = 'BATTLE';
+        $('cAlive').textContent = sim.nAlive; $('cTick').textContent = Math.floor(tickF);
+        $('cPhase').textContent = s.kind === 'battle' ? `battle royale · all 48 bots, one arena` : `${A[g.winner].label} (bot ${String(g.winner + 1).padStart(2, '0')}) wins round ${gi + 1}`;
+        chart(s.kind === 'hold' ? gi : gi - 1);
+      }
+    },
+  };
+})();
+
+// ---- title, end, master timeline -------------------------------------------
+const TITLE = { dur: DUO ? 4 : 3.6, draw() { show(null); hud('', null, 0, null); } };
+const END = { dur: 6, draw() { show(null); hud('', null, 0, null); } };
+(function endRows() {
+  const rows = [];
+  if (D.pelicans) rows.push(['48 PELICANS', `${fmt(D.pelicans.stats.completion_tokens)} tokens in ${fmt(D.pelicans.stats.wall_s)} s · ${fmt(D.pelicans.stats.tok_per_s)} tok/s`]);
+  if (D.arcade) rows.push(['INSTANT ARCADE', `${D.arcade.stats.working} of 48 demos running in ${fmt(D.arcade.stats.all_done_s)} s`]);
+  if (D.cycles) { const s = D.cycles.stats; rows.push(['BOT LEAGUE', `${D.cycles.generations.length} rounds · ${s.requests} bot rewrites · ${fmt(s.completion_tokens)} tokens out, ${fmt(s.prompt_tokens)} in (${Math.round(100 * s.cached_prompt_tokens / s.prompt_tokens)}% from cache)`]); }
+  let tot = 0; for (const k of ['pelicans', 'arcade', 'cycles']) if (D[k]) tot += D[k].stats.completion_tokens;
+  rows.push([rows.length === 3 ? 'ALL THREE' : 'BOTH RUNS', `${fmt(tot)} tokens written by one DGX Spark`]);
+  $('endRows').innerHTML = rows.map(r => `<div class="a">${r[0]}</div><div class="b">${r[1]}</div>`).join('');
+})();
+const SCENES = [TITLE, PEL, ARC, CYC, END].filter(Boolean);
+const only = new URLSearchParams(location.search).get('only');
+const LIST = only ? SCENES.filter((s, i) => only.split(',').includes(String(i))) : SCENES;
+window.TOTAL_FRAMES = Math.ceil(LIST.reduce((n, s) => n + s.dur, 0) * FPS);
+// scene starts and run events in video seconds, for the soundtrack (render.py --timeline)
+window.TIMELINE = (() => {
+  const names = new Map([[TITLE, 'title'], [PEL, 'pelicans'], [ARC, 'arcade'], [CYC, 'cycles'], [END, 'end']]), scenes = [], events = []; let t0 = 0;
+  for (const s of LIST) { scenes.push({ name: names.get(s), start: t0, dur: s.dur }); for (const e of s.events || []) events.push({ ...e, t: t0 + e.t }); t0 += s.dur; }
+  return { fps: FPS, frames: window.TOTAL_FRAMES, scenes, events: events.sort((a, b) => a.t - b.t) };
+})();
+const day = (D.pelicans || D.arcade || D.cycles).started_utc.slice(0, 10);
+$('footL').innerHTML = `Recorded live <b>${day}</b> on <b>one NVIDIA DGX Spark</b> · Inkling 2 Mini (Thinking Machines) on the Atlas engine · SparkInkling 0.5.6 swarm profile: 48 live slots × 262K context`;
+$('footR').innerHTML = `Replay of the run's own token timestamps · speed shown top right`;
+window.renderFrame = (f) => {
+  let v = f / FPS;
+  for (const s of LIST) {
+    if (v < s.dur || s === LIST[LIST.length - 1]) {
+      $('titleCard').style.display = s === TITLE ? 'flex' : 'none';
+      $('endCard').style.display = s === END ? 'flex' : 'none';
+      s.draw(Math.min(v, s.dur));
+      return;
+    }
+    v -= s.dur;
+  }
+};
+</script>
+</body>
+</html>

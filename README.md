@@ -318,6 +318,15 @@ matched text with it off at one and two requests (`8/8` in both modes;
 
 `DRAFTER=none` turns the drafter off.
 
+## Swarm demos
+
+[`demo/swarm`](demo/swarm/README.md) has three demos that send 48 agents at
+one Spark at once: 48 pelicans on bicycles drawn as SVG, 48 canvas apps
+written and checked in a sandbox, and a light-cycle league whose bots are
+rewritten after every round. It also has the player that turns a run's trace
+into a video. The recorded runs are in
+[`results/2026-12-03-swarm-demos`](results/2026-12-03-swarm-demos/RESULT.md).
+
 ## Reproduce our numbers
 
 Every figure above has its commands, unedited receipts and checksums under

@@ -84,3 +84,7 @@ Measure the baseline on the same Spark, and put its receipts in `raw/` too.
   Spark/Strict vs `22/24` Frankengine vs `21/24` knapcio), short + 32K
   prompt-logprob fidelity (`+0.0082 / +0.0032` nats on Spark vs Strict/knapcio
   reference), and SparkIndex v2 (`81.5 / 78.7 / 74.7 / 68.0`).
+- [`2026-12-03-swarm-demos`](2026-12-03-swarm-demos/RESULT.md): three recorded
+  demos of 48 agents on 0.5.6's `swarm` profile (48 pelicans drawn as SVG, 48
+  canvas apps written and checked in 75 s, a five-round light-cycle league),
+  with their traces and the earlier runs that day. Demos, not benchmarks.
