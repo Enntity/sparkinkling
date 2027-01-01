@@ -153,6 +153,10 @@ def launch(environ, profile):
     env.update(SPARKINKLING_MODE=mode, SPARKINKLING_DRAFTER=drafter, SPARKINKLING_LOOPCD=loopcd)
     if mode == 'spark':
         env.update(SPARK_ENV)
+    else:
+        # The BM256 expert prefill can change greedy choices on long inputs.
+        # Keep Strict on Atlas's BM128 path, including with drafting disabled.
+        env['ATLAS_NO_INKLING2_MOE_BM256'] = '1'
     args = _memory_share(environ, [str(a).replace('${model}', model) for a in args])
     if loopcd != 'off':
         args.append(f'--loopcd={loopcd}')
