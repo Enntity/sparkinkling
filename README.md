@@ -59,6 +59,12 @@ Spark reads about half the bytes a token reads in Strict and decodes faster
 in every measured cell. Strict is there when you want the checkpoint's own
 numerics. [The modes in detail](docs/MODES.md).
 
+Strict uses 128-row tiles for routed NVFP4 expert prefill. The faster
+256-row path can change greedy answers on long prompts. This applies with
+or without DFlash2. The checkpoint, BF16 attention and KV cache, context
+limits and draft settings stay the same. Spark keeps the 256-row path.
+The 0.5.6 measurements below predate this change.
+
 ## Performance
 
 Measured on the 0.5.6 release image (`7912e49a6796`) with

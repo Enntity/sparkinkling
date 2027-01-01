@@ -120,6 +120,22 @@ class Launch(unittest.TestCase):
         with self.assertRaises(ValueError):
             launch(SPARKINKLING_DRAFTER='dspark')  # removed in 0.5.0
 
+    def test_strict_prefill_uses_bm128_independently_of_drafting(self):
+        key = 'ATLAS_NO_INKLING2_MOE_BM256'
+        for path in sorted((HERE / 'profiles').glob('*.json')):
+            for drafter in serve.DRAFTERS:
+                with self.subTest(profile=path.stem, drafter=drafter):
+                    settings = json.loads(path.read_text())
+                    base = {'MODEL_PATH': CHECKPOINT, 'DRAFTER_PATH': DRAFTER,
+                            'SPARKINKLING_DRAFTER': drafter}
+                    _, strict = serve.launch({**base, 'SPARKINKLING_MODE': 'strict',
+                                              key: '0'}, settings)
+                    _, spark = serve.launch({**base, 'SPARKINKLING_MODE': 'spark',
+                                             key: '1'}, settings)
+                    self.assertEqual(strict[key], '1')
+                    self.assertNotIn(key, spark)
+                    self.assertNotIn('ATLAS_NO_INKLING2_SMALL_BF16', strict)
+
     def test_strict_drafts_for_up_to_two_requests(self):
         argv, env = launch(SPARKINKLING_MODE='strict')
         self.assertIn('--dflash', argv)
